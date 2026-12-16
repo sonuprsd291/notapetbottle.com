@@ -13,7 +13,7 @@ jobs:
       - run: |
           mkdir -p out/css && cd out
           UA='Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 Chrome/131 Safari/537.36'
-          for p in "home:/" "contact:/contact/" "impact:/impact/" "our-products:/our-products/" "material:/material/" "guide:/guide/"; do
+          for p in "home:/" "contact:/contact/" "impact:/impact/" "our-products:/our-products/" "material:/material/" "guide:/guide/" "post:/alternatives-to-plastic-water-bottles/" "post2:/what-is-pla-used-for/" "catguide:/category/guide/" "privacy:/privacy-policy/" "pdw:/our-products/packaged-drinking-water/"; do
             n=${p%%:*}; u=${p#*:}
             curl -fsSL -A "$UA" "https://www.notapetbottle.com${u}?nocache=$(date +%s)" -o "$n.html" && echo "$n $(wc -c < $n.html)"
           done
