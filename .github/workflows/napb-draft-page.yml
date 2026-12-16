@@ -1,0 +1,36 @@
+name: notapetbottle.com create draft page (no Elementor)
+
+# Creates or updates a DRAFT page only. Draft pages are not public and do not touch the live page.
+on:
+  push:
+    branches: [claude/project-thread-shin0s]
+    paths: [rebuild/*.html, .github/scripts/wp_draft_page.py, .github/workflows/napb-draft-page.yml]
+  workflow_dispatch:
+
+concurrency:
+  group: napb-draft-page
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  draft:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Create/update draft
+        env:
+          WPU: ${{ secrets.WP_USER || secrets.WP_USERNAME || secrets.WP_ADMIN_USER || secrets.WP_ADMIN_USERNAME }}
+          WPP: ${{ secrets.WP_APP_PASSWORD || secrets.WP_APPLICATION_PASSWORD || secrets.WP_PASSWORD || secrets.WP_ADMIN_PASSWORD || secrets.WP_ADMIN_SECRET }}
+        run: python3 .github/scripts/wp_draft_page.py rebuild/pla-bottles-in-india.html pla-bottles-in-india-blocks-draft "PLA Bottles in India (block version, draft)"
+      - name: Push result to branch wp-draft-result
+        if: always()
+        env:
+          TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          mkdir -p out && cd out && git init -q && git checkout -q -b wp-draft-result && git add -A -f
+          git -c user.name=draft -c user.email=draft@users.noreply.github.com commit -qm "Draft result $(date -u +%FT%TZ)" || exit 0
+          git push -q -f "https://x-access-token:${TOKEN}@github.com/${REPO}.git" wp-draft-result
