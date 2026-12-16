@@ -1,0 +1,127 @@
+            wp_clear_scheduled_hook(self::HEARTBEAT_HOOK);
+        }
+    }
+
+    private static function idempotency_key($request)
+    {
+        if (!($request instanceof WP_REST_Request)) {
+            return '';
+        }
+        $data = method_exists($request, 'get_json_params') ? $request->get_json_params() : array();
+        $id = is_array($data) && isset($data['request_id']) ? $data['request_id'] : '';
+        return is_string($id) && 1 === preg_match('/\A[a-f0-9]{16,64}\z/D', $id) ? md5($id) : '';
+    }
+
+    private static function idempotent_response($request)
+    {
+        $id = self::idempotency_key($request);
+        if ('' === $id) {
+            return null;
+        }
+        $cached = get_transient('wpsm_idem_' . $id);
+        if (!is_array($cached) || !isset($cached['status'], $cached['body'])) {
+            return null;
+        }
+        $response = new WP_REST_Response($cached['body'], (int) $cached['status']);
+        $response->header('X-WPSM-Replayed', '1');
+        $response->header('Cache-Control', 'no-store, private');
+        return $response;
+    }
+
+    private static function remember_idempotent($request, $response)
+    {
+        if (!($response instanceof WP_REST_Response)) {
+            return $response;
+        }
+        $id = self::idempotency_key($request);
+        if ('' === $id) {
+            return $response;
+        }
+        $status = (int) $response->get_status();
+        if ($status < 200 || $status >= 300) {
+            return $response;
+        }
+        set_transient('wpsm_idem_' . $id, array('status' => $status, 'body' => $response->get_data()), 10 * MINUTE_IN_SECONDS);
+        return $response;
+    }
+
+    /* ------------------------------------------------------------------
+     * Key fallback doors.
+     *
+     * Some WAFs stop /wp-json/ early, while the normal front controller and
+     * admin-ajax.php stay reachable. Both doors dispatch into the very same
+     * REST callbacks, so permissions, JSON validation and the response shape
+     * have exactly one implementation.
+     * ------------------------------------------------------------------ */
+
+    private static function fallback_operations()
+    {
+        return array(
+            'ping'       => array('GET', 'ping'),
+            'connection' => array('DELETE', 'connection'),
+            'heartbeat'  => array('POST', 'heartbeat'),
+            'guard'      => array('POST', 'guard'),
+            'admins'     => array('POST', 'admins'),
+            'posts'      => array('POST', 'posts'),
+            'update'     => array('POST', 'update'),
+        );
+    }
+
+    public static function fallback_request($wp = null)
+    {
+        if (defined('REST_REQUEST') && REST_REQUEST) {
+            return;
+        }
+        if (!isset($_GET['wpsm_api']) || '1' !== (string) $_GET['wpsm_api']) {
+            return;
+        }
+        self::serve_fallback();
+    }
+
+    public static function fallback_ajax()
+    {
+        self::serve_fallback();
+    }
+
+    private static function serve_fallback()
+    {
+        nocache_headers();
+        $operations = self::fallback_operations();
+        $op = isset($_GET['op']) ? sanitize_key((string) $_GET['op']) : 'ping';
+        if (!isset($operations[$op])) {
+            status_header(404);
+            header('Content-Type: application/json; charset=utf-8');
+            echo wp_json_encode(array('code' => 'wpsm_fallback_unknown', 'message' => 'Невідомий маршрут.', 'data' => array('status' => 404)));
+            exit;
+        }
+        list($method, $route) = $operations[$op];
+        rest_get_server();
+        $request = new WP_REST_Request($method, '/wpsm/v1/' . $route);
+        $params = array_merge($_GET, $_POST);
+        unset($params['wpsm_api'], $params['op'], $params['action']);
+        $content_type = isset($_SERVER['CONTENT_TYPE']) ? strtolower((string) $_SERVER['CONTENT_TYPE']) : '';
+        if (false !== strpos($content_type, 'application/json')) {
+            $body = file_get_contents('php://input');
+            $json = json_decode((string) $body, true);
+            if (is_array($json)) {
+                $params = array_merge($params, $json);
+            }
+            $request->set_header('Content-Type', 'application/json');
+            $request->set_body((string) $body);
+        }
+        $request->set_query_params($_GET);
+        $request->set_body_params($_POST);
+        $request->set_param('op', $op);
+        foreach ($params as $name => $value) {
+            $request->set_param($name, $value);
+        }
+        $key = isset($_SERVER['HTTP_X_WPSM_KEY']) ? (string) $_SERVER['HTTP_X_WPSM_KEY'] : '';
+        if ('' === $key && isset($params['key']) && is_string($params['key'])) {
+            $key = $params['key'];
+        }
+        if ('' !== $key) {
+            $request->set_header('X-WPSM-Key', $key);
+        }
+        $response = rest_do_request($request);
+        status_header($response->get_status());
+        header('Content-Type: application/json; charset=utf-8');

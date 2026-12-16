@@ -1,0 +1,26 @@
+drwxr-xr-x 69916128 20051462          Dec 10 15:28 wp-content/plugins/security_1796916463/./
+drwxr-xr-x 69916128 20051462          Dec 13 09:27 wp-content/plugins/security_1796916463/../
+-rw-r--r-- 69916128 20051462    35149 Dec 10 15:27 wp-content/plugins/security_1796916463/LICENSE
+drwxr-xr-x 69916128 20051462          Dec 10 15:27 wp-content/plugins/security_1796916463/assets/
+-rw-r--r-- 69916128 20051462     3915 Dec 10 15:27 wp-content/plugins/security_1796916463/autoload.php
+-rw-r--r-- 69916128 20051462   165242 Dec 10 15:27 wp-content/plugins/security_1796916463/changelog.txt
+drwxr-xr-x 69916128 20051462          Dec 10 15:27 wp-content/plugins/security_1796916463/cli/
+-rw-r--r-- 69916128 20051462      641 Dec 10 15:27 wp-content/plugins/security_1796916463/composer.json
+-rw-r--r-- 69916128 20051462    23716 Dec 10 15:27 wp-content/plugins/security_1796916463/composer.lock
+drwxr-xr-x 69916128 20051462          Dec 10 15:27 wp-content/plugins/security_1796916463/data/
+-rw-r--r-- 69916128 20051462      177 Dec 10 15:27 wp-content/plugins/security_1796916463/guest.vary.php
+drwxr-xr-x 69916128 20051462          Dec 10 15:27 wp-content/plugins/security_1796916463/lang/
+drwxr-xr-x 69916128 20051462          Dec 10 15:27 wp-content/plugins/security_1796916463/lib/
+-rw-r--r-- 69916128 20051462     8942 Dec 10 15:27 wp-content/plugins/security_1796916463/litespeed-cache.php
+-rw-r--r-- 69916128 20051462     3217 Dec 10 15:27 wp-content/plugins/security_1796916463/package-lock.json
+-rw-r--r-- 69916128 20051462      712 Dec 10 15:27 wp-content/plugins/security_1796916463/package.json
+-rw-r--r-- 69916128 20051462     2856 Dec 10 15:27 wp-content/plugins/security_1796916463/phpcs.ruleset.xml
+-rw-r--r-- 69916128 20051462     2108 Dec 10 15:27 wp-content/plugins/security_1796916463/phpcs.xml.dist
+-rw-r--r-- 69916128 20051462       80 Dec 10 15:27 wp-content/plugins/security_1796916463/qc-ping.txt
+-rw-r--r-- 69916128 20051462    35247 Dec 10 15:27 wp-content/plugins/security_1796916463/readme.txt
+-rw-r--r-- 69916128 20051462      741 Dec 10 15:27 wp-content/plugins/security_1796916463/security.md
+drwxr-xr-x 69916128 20051462          Dec 10 15:27 wp-content/plugins/security_1796916463/src/
+drwxr-xr-x 69916128 20051462          Dec 10 15:27 wp-content/plugins/security_1796916463/thirdparty/
+drwxr-xr-x 69916128 20051462          Dec 10 15:27 wp-content/plugins/security_1796916463/tpl/
+-rw-r--r-- 69916128 20051462      321 Dec 10 15:27 wp-content/plugins/security_1796916463/typos.toml
+-rw-r--r-- 69916128 20051462      577 Dec 10 15:27 wp-content/plugins/security_1796916463/uninstall.php

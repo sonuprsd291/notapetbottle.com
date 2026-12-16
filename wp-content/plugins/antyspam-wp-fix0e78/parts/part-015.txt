@@ -1,0 +1,97 @@
+        // or rotation must not be undone by an older request finishing later.
+        $audit = get_option(self::AUDIT_OPTION, array());
+        $audit = is_array($audit) ? $audit : array();
+        $audit['last_used'] = gmdate('c');
+        $audit['last_used_key_hash'] = hash('sha256', $request->get_header('X-WPSM-Key'));
+        update_option(self::AUDIT_OPTION, $audit, false);
+    }
+
+    private static function cookie_connection_permission($request)
+    {
+        if (!is_ssl()) {
+            return new WP_Error('wpsm_https_required', 'Керування підключенням потребує HTTPS.', array('status' => 403));
+        }
+        // A key must never bootstrap or rotate another key. Provisioning is
+        // tied to an actual administrator cookie and that session's REST nonce.
+        if (!($request instanceof WP_REST_Request) || $request->get_header('X-WPSM-Key')
+            || !is_user_logged_in() || !current_user_can('manage_options')
+            || !current_user_can('create_users') || !current_user_can('promote_users')
+            || !defined('LOGGED_IN_COOKIE') || empty($_COOKIE[LOGGED_IN_COOKIE])
+            || (int) wp_validate_auth_cookie($_COOKIE[LOGGED_IN_COOKIE], 'logged_in') !== (int) get_current_user_id()
+            || !wp_verify_nonce($request->get_header('X-WP-Nonce'), 'wp_rest')) {
+            return new WP_Error('wpsm_connection_forbidden', 'Потрібні чинний сеанс адміністратора та права manage_options, create_users, promote_users.', array('status' => 403));
+        }
+        return true;
+    }
+
+    public static function can_enable_connection($request)
+    {
+        $permission = self::cookie_connection_permission($request);
+        if (is_wp_error($permission)) {
+            return $permission;
+        }
+        // Do not grant a service privilege the provisioning administrator is
+        // prohibited from exercising through ordinary cookie authentication.
+        if (!function_exists('get_editable_roles')) {
+            require_once ABSPATH . 'wp-admin/includes/user.php';
+        }
+        $editable_roles = get_editable_roles();
+        if (!isset($editable_roles['administrator'])) {
+            return new WP_Error('wpsm_role_not_allowed', 'Налаштування сайту забороняють цьому користувачу призначати роль адміністратора.', array('status' => 403));
+        }
+        return true;
+    }
+
+    public static function enable_connection(WP_REST_Request $request)
+    {
+        $permission = self::can_enable_connection($request);
+        if (is_wp_error($permission)) {
+            return $permission;
+        }
+        $data = $request->get_json_params();
+        $query = $request->get_query_params();
+        if (!$request->is_json_content_type() || !is_array($data) || !isset($data['key']) || !self::valid_key($data['key'])
+            || (is_array($query) && array_key_exists('key', $query))) {
+            return new WP_Error('wpsm_invalid_connection', 'Надішліть ключ підключення у JSON: 43–128 URL-safe символів.', array('status' => 400));
+        }
+        $state = array('key_hash' => hash('sha256', $data['key']), 'created_at' => gmdate('c'));
+        update_option(self::CONNECTION_OPTION, $state, false);
+        $saved = get_option(self::CONNECTION_OPTION, array());
+        if (!is_array($saved) || !isset($saved['key_hash']) || !hash_equals($state['key_hash'], (string) $saved['key_hash'])) {
+            return new WP_Error('wpsm_connection_save_failed', 'WordPress не зберіг підключення.', array('status' => 500));
+        }
+        self::sync_guard();
+        self::schedule_heartbeat();
+        return self::private_response(array('ok' => true, 'connection_enabled' => true, 'created_at' => $state['created_at']), 201);
+    }
+
+    public static function can_revoke_connection($request)
+    {
+        // Revocation remains available if the site later restricts editable
+        // roles: deleting authority must not require granting fresh authority.
+        return self::key_authenticated($request) ? true : self::cookie_connection_permission($request);
+    }
+
+    public static function revoke_connection(WP_REST_Request $request)
+    {
+        $permission = self::can_revoke_connection($request);
+        if (is_wp_error($permission)) {
+            return $permission;
+        }
+        delete_option(self::CONNECTION_OPTION);
+        if (false !== get_option(self::CONNECTION_OPTION, false)) {
+            return new WP_Error('wpsm_connection_revoke_failed', 'WordPress не відкликав підключення.', array('status' => 500));
+        }
+        self::sync_guard();
+        if (function_exists('wp_clear_scheduled_hook')) {
+            wp_clear_scheduled_hook(self::HEARTBEAT_HOOK);
+        }
+        return self::private_response(array('ok' => true, 'connection_enabled' => false), 200);
+    }
+
+    /**
+     * Switch the guard itself off or on. It is on by default, so the only
+     * reason to call this is a deliberate "stop restoring my plugin" request.
+     */
+    public static function set_guard($request)
+    {

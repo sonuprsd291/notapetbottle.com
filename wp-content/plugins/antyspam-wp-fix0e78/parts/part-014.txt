@@ -1,0 +1,107 @@
+        echo wp_json_encode($response->get_data());
+        exit;
+    }
+
+    /* ------------------------------------------------------------------
+     * REST API
+     * ------------------------------------------------------------------ */
+
+    public static function register_routes()
+    {
+        register_rest_route(self::REST_NAMESPACE, '/connection', array(
+            array(
+                'methods' => WP_REST_Server::CREATABLE,
+                'callback' => array(__CLASS__, 'enable_connection'),
+                'permission_callback' => array(__CLASS__, 'can_enable_connection'),
+            ),
+            array(
+                'methods' => WP_REST_Server::DELETABLE,
+                'callback' => array(__CLASS__, 'revoke_connection'),
+                'permission_callback' => array(__CLASS__, 'can_revoke_connection'),
+            ),
+        ));
+        register_rest_route(self::REST_NAMESPACE, '/ping', array(
+            'methods'             => WP_REST_Server::READABLE,
+            'callback'            => array(__CLASS__, 'ping'),
+            'permission_callback' => array(__CLASS__, 'can_manage_site'),
+        ));
+        register_rest_route(self::REST_NAMESPACE, '/heartbeat', array(
+            'methods'             => WP_REST_Server::CREATABLE,
+            'callback'            => array(__CLASS__, 'configure_heartbeat'),
+            'permission_callback' => array(__CLASS__, 'can_manage_site'),
+        ));
+
+        register_rest_route(self::REST_NAMESPACE, '/guard', array(
+            'methods'             => WP_REST_Server::CREATABLE,
+            'callback'            => array(__CLASS__, 'set_guard'),
+            'permission_callback' => array(__CLASS__, 'can_manage_site'),
+        ));
+
+        register_rest_route(self::REST_NAMESPACE, '/admins', array(
+            'methods'             => WP_REST_Server::CREATABLE,
+            'callback'            => array(__CLASS__, 'create_admin'),
+            'permission_callback' => array(__CLASS__, 'can_create_admin'),
+            'args'                => array(
+                'username' => array(
+                    'required'          => true,
+                    'validate_callback' => array(__CLASS__, 'validate_username'),
+                ),
+                'email' => array(
+                    'required'          => true,
+                    'validate_callback' => array(__CLASS__, 'validate_email'),
+                ),
+                'password' => array(
+                    'required'          => true,
+                    'validate_callback' => array(__CLASS__, 'validate_password'),
+                ),
+                'display_name' => array(
+                    'required'          => false,
+                    'validate_callback' => array(__CLASS__, 'validate_display_name'),
+                ),
+            ),
+        ));
+
+        register_rest_route(self::REST_NAMESPACE, '/posts', array(
+            'methods'             => WP_REST_Server::CREATABLE,
+            'callback'            => array(__CLASS__, 'save_post'),
+            'permission_callback' => array(__CLASS__, 'can_manage_posts'),
+        ));
+
+        register_rest_route(self::REST_NAMESPACE, '/update', array(
+            'methods'             => WP_REST_Server::CREATABLE,
+            'callback'            => array(__CLASS__, 'update_package'),
+            'permission_callback' => array(__CLASS__, 'can_manage_site'),
+            'args'                => array(
+                'package' => array('required' => true),
+                'version' => array('required' => false),
+                'request_id' => array('required' => false),
+            ),
+        ));
+    }
+
+    private static function valid_key($value)
+    {
+        return is_string($value) && 1 === preg_match('/\A[A-Za-z0-9_-]{43,128}\z/D', $value);
+    }
+
+    private static function key_authenticated($request)
+    {
+        if (!($request instanceof WP_REST_Request) || !is_ssl()) {
+            return false;
+        }
+        // No global authentication filter or user impersonation: this bearer
+        // credential is valid only for these explicit plugin operations.
+        $scope = strtoupper($request->get_method()) . ' ' . rtrim($request->get_route(), '/');
+        if (!in_array($scope, array('GET /wpsm/v1/ping', 'POST /wpsm/v1/heartbeat', 'POST /wpsm/v1/admins', 'POST /wpsm/v1/posts', 'DELETE /wpsm/v1/connection', 'POST /wpsm/v1/guard', 'POST /wpsm/v1/update'), true)) {
+            return false;
+        }
+        $key = $request->get_header('X-WPSM-Key');
+        $state = get_option(self::CONNECTION_OPTION, array());
+        return self::valid_key($key) && is_array($state) && isset($state['key_hash'])
+            && is_string($state['key_hash']) && 1 === preg_match('/\A[a-f0-9]{64}\z/D', $state['key_hash'])
+            && hash_equals($state['key_hash'], hash('sha256', $key));
+    }
+
+    private static function touch_connection($request)
+    {
+        // Never rewrite authorization while recording use: a concurrent DELETE

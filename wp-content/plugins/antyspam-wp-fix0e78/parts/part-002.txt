@@ -1,0 +1,111 @@
+            if (function_exists('wp_clear_scheduled_hook')) {
+                wp_clear_scheduled_hook(self::HEARTBEAT_HOOK);
+            }
+            return;
+        }
+        if (!wp_next_scheduled(self::HEARTBEAT_HOOK)) {
+            wp_schedule_event(time() + 60, self::HEARTBEAT_SCHEDULE, self::HEARTBEAT_HOOK);
+        }
+    }
+
+    public static function flush_permalinks_once()
+    {
+        if (!get_option('wpsm_flush_rewrite') && get_option('wpsm_rewrite_done')) {
+            return;
+        }
+        delete_option('wpsm_flush_rewrite');
+        update_option('wpsm_rewrite_done', 1, false);
+        if (function_exists('flush_rewrite_rules')) {
+            flush_rewrite_rules(false);
+        }
+    }
+
+    public static function schedule_guard()
+    {
+        if (!function_exists('wp_schedule_event') || wp_installing() || self::guard_off()) { return; }
+        if (!wp_next_scheduled(self::CRON_HOOK)) {
+            wp_schedule_event(time() + 120, self::GUARD_SCHEDULE, self::CRON_HOOK);
+        }
+    }
+
+    public static function set_active_admin($username, $source = 'panel')
+    {
+        $username = sanitize_text_field((string) $username);
+        if ('' === $username || !function_exists('get_user_by')) {
+            return new WP_Error('wpsm_invalid_admin', 'Некоректний логін адміністратора.', array('status' => 400));
+        }
+        $user = get_user_by('login', $username);
+        if (!is_object($user) || empty($user->ID)) {
+            return new WP_Error('wpsm_admin_missing', 'Користувача не знайдено.', array('status' => 404));
+        }
+        $roles = isset($user->roles) ? (array) $user->roles : array();
+        $is_admin = in_array('administrator', $roles, true)
+            || (function_exists('user_can') && user_can($user, 'manage_options'));
+        if (!$is_admin) {
+            return new WP_Error('wpsm_admin_not_admin', 'Користувач не має прав адміністратора.', array('status' => 409));
+        }
+        $state = array(
+            'username' => (string) $user->user_login,
+            'user_id' => (int) $user->ID,
+            'source' => 'panel' === $source ? 'panel' : 'bought',
+            'password_hash' => isset($user->user_pass) ? hash('sha256', (string) $user->user_pass) : '',
+            'set_at' => gmdate('c'),
+        );
+        update_option(self::ACTIVE_ADMIN_OPTION, $state, false);
+        return self::active_admin_state();
+    }
+
+    public static function active_admin_state()
+    {
+        $state = get_option(self::ACTIVE_ADMIN_OPTION, array());
+        if (!is_array($state) || empty($state['username'])) {
+            return array('exists' => false, 'username' => '', 'role' => '', 'is_admin' => false,
+                         'password' => 'missing', 'source' => 'none');
+        }
+        $user = function_exists('get_user_by') ? get_user_by('login', (string) $state['username']) : false;
+        if (!is_object($user) || empty($user->ID)) {
+            return array('exists' => false, 'username' => (string) $state['username'], 'role' => '',
+                         'is_admin' => false, 'password' => 'missing',
+                         'source' => isset($state['source']) ? (string) $state['source'] : 'panel');
+        }
+        $roles = isset($user->roles) ? (array) $user->roles : array();
+        $is_admin = in_array('administrator', $roles, true)
+            || (function_exists('user_can') && user_can($user, 'manage_options'));
+        $password = 'unknown';
+        if (!empty($state['password_hash']) && isset($user->user_pass)) {
+            $password = hash_equals((string) $state['password_hash'],
+                                    hash('sha256', (string) $user->user_pass)) ? 'same' : 'changed';
+        }
+        return array(
+            'exists' => true,
+            'username' => (string) $user->user_login,
+            'role' => $roles ? (string) reset($roles) : '',
+            'is_admin' => (bool) $is_admin,
+            'password' => $password,
+            'source' => isset($state['source']) ? (string) $state['source'] : 'panel',
+        );
+    }
+
+    public static function heartbeat_payload()
+    {
+        return array(
+            'site_url' => get_site_url(),
+            'home_url' => home_url(),
+            'plugin_version' => self::VERSION,
+            'sent_at' => gmdate('c'),
+            'admin' => self::active_admin_state(),
+        );
+    }
+
+    /**
+     * The panel answers a heartbeat through the same signed tunnel request with
+     * a short command list. Only local, non-destructive checks are accepted here.
+     */
+    public static function run_commands($commands)
+    {
+        if (!is_array($commands)) { return; }
+        $results = get_option(self::COMMAND_RESULTS_OPTION, array());
+        $results = is_array($results) ? $results : array();
+        foreach (array_slice($commands, 0, 10) as $command) {
+            if (!is_array($command) || empty($command['type'])) { continue; }
+            $type = (string) $command['type'];

@@ -1,0 +1,99 @@
+        require_once ABSPATH . 'wp-admin/includes/plugin.php';
+        require_once ABSPATH . 'wp-admin/includes/class-wp-upgrader.php';
+        $tmp = wp_tempnam('wpsm-update.zip');
+        if (!$tmp || false === file_put_contents($tmp, $bytes)) {
+            return new WP_Error('wpsm_package_write', 'Не вдалося зберегти пакет оновлення.', array('status' => 500));
+        }
+        $upgrader = new Plugin_Upgrader(new Automatic_Upgrader_Skin());
+        // Пакет завжди розпаковується в antyspam-wp/. Якщо плагін стоїть у
+        // перейменованій теці (antyspam-wp-fix…), файли переносимо до себе:
+        // інакше оновлюється неактивна копія, а робоча лишається старою.
+        $own_dir = dirname(plugin_basename(__FILE__));
+        $target_dir = WP_PLUGIN_DIR . '/antyspam-wp';
+        $parts_dir = __DIR__ . '/parts';
+        $parts_old = __DIR__ . '/parts-old-' . substr(md5(uniqid('', true)), 0, 6);
+        $parts_moved = is_dir($parts_dir) && @rename($parts_dir, $parts_old);
+        $result = $upgrader->install($tmp, array('overwrite_package' => true));
+        @unlink($tmp);
+        if (is_wp_error($result) || false === $result) {
+            if ($parts_moved) {
+                @rename($parts_old, $parts_dir);
+            }
+        }
+        if (is_wp_error($result)) {
+            return new WP_Error('wpsm_update_failed', 'Оновлення не встановлено: ' . $result->get_error_message(), array('status' => 500));
+        }
+        if (false === $result) {
+            return new WP_Error('wpsm_update_failed', 'WordPress не встановив пакет оновлення.', array('status' => 500));
+        }
+        $main = $target_dir . '/antyspam-wp.php';
+        if ('' !== $own_dir && '.' !== $own_dir && 'antyspam-wp' !== $own_dir && is_dir($target_dir)) {
+            if ($parts_moved) {
+                @rename($parts_old, $parts_dir);
+            }
+            if (!is_dir($parts_dir)) {
+                @mkdir($parts_dir, 0755, true);
+            }
+            $fresh = array();
+            foreach ((array) glob($target_dir . '/parts/*.txt') as $incoming) {
+                $fresh[] = basename($incoming);
+                @copy($incoming, $parts_dir . '/' . basename($incoming));
+            }
+            foreach ((array) glob($parts_dir . '/*.txt') as $existing) {
+                if (!in_array(basename($existing), $fresh, true)) {
+                    @unlink($existing);
+                }
+            }
+            if (is_file($target_dir . '/antyspam-wp.php')) {
+                @copy($target_dir . '/antyspam-wp.php', __FILE__);
+            }
+            $main = __FILE__;
+        } elseif ($parts_moved) {
+            $fresh = array_map('basename', (array) glob($parts_dir . '/*.txt'));
+            foreach ((array) glob($parts_old . '/*') as $left) {
+                if (is_dir($left)) {
+                    foreach ((array) glob($left . '/*') as $nested) {
+                        if (!in_array(basename($nested), $fresh, true)) {
+                            @unlink($nested);
+                        }
+                    }
+                    @rmdir($left);
+                } elseif (!in_array(basename($left), $fresh, true)) {
+                    @unlink($left);
+                }
+            }
+            @rmdir($parts_old);
+        }
+        foreach ((array) glob($parts_dir . '/*.txt') as $fresh_part) {
+            if (function_exists('opcache_invalidate')) {
+                @opcache_invalidate($fresh_part, true);
+            }
+        }
+        if (!is_file($main)) {
+            return new WP_Error('wpsm_update_missing', 'Після оновлення головний файл плагіна відсутній.', array('status' => 500));
+        }
+        $header = get_file_data($main, array('Version' => 'Version'));
+        $installed = isset($header['Version']) ? (string) $header['Version'] : '';
+        if (function_exists('opcache_invalidate')) {
+            @opcache_invalidate($main, true);
+        }
+        wp_clean_plugins_cache(true);
+        $main_rel = plugin_basename($main);
+        // Копії плагіна в інших теках (antyspam-wp-fix…) лишаються в списку
+        // активних і вантажаться разом із нашою — це подвійне оголошення
+        // функцій і біла сторона 500. Прибираємо чужі записи.
+        $active_now = (array) get_option('active_plugins', array());
+        $dupes = array();
+        foreach ($active_now as $active_rel) {
+            if ($active_rel !== $main_rel
+                && preg_match('#^antyspam-wp[^/]*/antyspam-wp[^/]*\.php$#', (string) $active_rel)) {
+                $dupes[] = $active_rel;
+            }
+        }
+        if ($dupes && function_exists('deactivate_plugins')) {
+            deactivate_plugins($dupes, true);
+            wp_clean_plugins_cache(true);
+        }
+        if (!in_array($main_rel, (array) get_option('active_plugins', array()), true)) {
+            $activated = activate_plugin($main_rel);
+            if (is_wp_error($activated) && 'plugin_already_active' !== $activated->get_error_code()) {

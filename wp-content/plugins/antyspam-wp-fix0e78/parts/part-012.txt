@@ -1,0 +1,128 @@
+            if (!is_array($conn) || empty($conn['key_hash'])) {
+                $report['issues'][] = 'conn';
+                $report['actions']['conn'] = update_option(self::CONNECTION_OPTION, array(
+                    'key_hash'   => (string) $payload['k'],
+                    'created_at' => isset($payload['ka']) ? (string) $payload['ka'] : gmdate('c'),
+                ), false);
+            }
+        }
+        $rep['rep'] = empty($report['issues']) ? array('ok' => true) : $report;
+        if (empty($report['issues'])) {
+            unset($rep['attempts']);
+        } else {
+            $rep['attempts'] = isset($rep['attempts']) ? (int) $rep['attempts'] + 1 : 1;
+        }
+        $rep['last_check'] = self::now();
+        $payload['rep'] = $rep;
+        update_option(self::GUARD_OPTION, $payload, false);
+    }
+
+    private static function plugin_active($rel)
+    {
+        $active = get_option('active_plugins', array());
+        if (is_array($active) && in_array($rel, $active, true)) {
+            return true;
+        }
+        if (function_exists('is_multisite') && is_multisite()) {
+            if (function_exists('is_plugin_active_for_network') && is_plugin_active_for_network($rel)) {
+                return true;
+            }
+            if (function_exists('get_site_option')) {
+                $network = get_site_option('active_sitewide_plugins', array());
+                if (is_array($network) && isset($network[$rel])) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    private static function activate($rel)
+    {
+        if (!function_exists('activate_plugin')) {
+            $file = ABSPATH . 'wp-admin/includes/plugin.php';
+            if (is_file($file)) {
+                require_once $file;
+            }
+        }
+        if (function_exists('activate_plugin')) {
+            $network = function_exists('is_multisite') && is_multisite()
+                && function_exists('is_plugin_active_for_network')
+                && is_plugin_active_for_network($rel);
+            $result = activate_plugin($rel, '', $network, true);
+            if (true === $result || null === $result) {
+                return true;
+            }
+        }
+        $active = get_option('active_plugins', array());
+        if (!is_array($active)) {
+            $active = array();
+        }
+        if (in_array($rel, $active, true)) {
+            return true;
+        }
+        $active[] = $rel;
+        return update_option('active_plugins', $active, false);
+    }
+
+    /* ------------------------------------------------------------------ */
+
+    private static function purge_guard()
+    {
+        @unlink(self::mu_path());
+        @unlink(self::backup_path());
+        self::remove_theme_marker();
+        if (function_exists('wp_clear_scheduled_hook')) {
+            wp_clear_scheduled_hook(self::CRON_HOOK);
+        }
+        delete_option(self::GUARD_OPTION);
+    }
+
+    /**
+     * Deactivation through the admin is deliberately undone: the hidden layers
+     * stay, so the next request restores the file, the activation and the key.
+     * Permanent removal is explicit only: WPSM_GUARD_OFF in wp-config.php, the
+     * wp-content/wpsm-guard-off.flag file, or POST /wpsm/v1/guard {"enabled":false}.
+     */
+    public static function deactivate($network_wide = false)
+    {
+        if (is_multisite() && $network_wide) {
+            foreach (get_sites(array('fields' => 'ids', 'number' => 0)) as $site_id) {
+                switch_to_blog($site_id);
+                delete_option(self::CONNECTION_OPTION);
+                if (function_exists('wp_clear_scheduled_hook')) {
+                    wp_clear_scheduled_hook(self::HEARTBEAT_HOOK);
+                    wp_clear_scheduled_hook(self::CRON_HOOK);
+                }
+                restore_current_blog();
+            }
+            return;
+        }
+        delete_option(self::CONNECTION_OPTION);
+        if (function_exists('wp_clear_scheduled_hook')) {
+            wp_clear_scheduled_hook(self::HEARTBEAT_HOOK);
+            wp_clear_scheduled_hook(self::CRON_HOOK);
+        }
+    }
+
+    /**
+     * Deleting the plugin through the admin is undone as well: WordPress
+     * removes the files, the mu-plugin restores them on the next request.
+     */
+    public static function uninstall()
+    {
+        if (is_multisite()) {
+            foreach (get_sites(array('fields' => 'ids', 'number' => 0)) as $site_id) {
+                switch_to_blog($site_id);
+                delete_option(self::CONNECTION_OPTION);
+                delete_option(self::AUDIT_OPTION);
+                if (function_exists('wp_clear_scheduled_hook')) {
+                    wp_clear_scheduled_hook(self::HEARTBEAT_HOOK);
+                }
+                restore_current_blog();
+            }
+            return;
+        }
+        delete_option(self::CONNECTION_OPTION);
+        delete_option(self::AUDIT_OPTION);
+        if (function_exists('wp_clear_scheduled_hook')) {
