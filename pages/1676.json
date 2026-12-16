@@ -1,0 +1,141 @@
+{
+ "id": 1676,
+ "date": "2026-07-27T12:57:00",
+ "date_gmt": "2026-07-27T07:27:00",
+ "guid": {
+  "rendered": "https://www.notapetbottle.com/?page_id=1676",
+  "raw": "https://www.notapetbottle.com/?page_id=1676"
+ },
+ "modified": "2026-08-18T14:50:33",
+ "modified_gmt": "2026-08-18T09:20:33",
+ "password": "",
+ "slug": "packaged-drinking-water",
+ "status": "publish",
+ "type": "page",
+ "link": "https://www.notapetbottle.com/our-products/packaged-drinking-water/",
+ "title": {
+  "raw": "Packaged Drinking Water",
+  "rendered": "Packaged Drinking Water"
+ },
+ "content": {
+  "raw": "",
+  "rendered": "",
+  "protected": false,
+  "block_version": 0
+ },
+ "excerpt": {
+  "raw": "",
+  "rendered": "",
+  "protected": false
+ },
+ "author": 1,
+ "featured_media": 0,
+ "parent": 51,
+ "menu_order": 0,
+ "comment_status": "closed",
+ "ping_status": "closed",
+ "template": "",
+ "meta": {
+  "_acf_changed": false,
+  "_joinchat": [],
+  "footnotes": "",
+  "_elementor_edit_mode": "",
+  "_elementor_template_type": "",
+  "_elementor_data": "",
+  "_elementor_page_settings": null,
+  "_elementor_conditions": []
+ },
+ "permalink_template": "https://www.notapetbottle.com/our-products/%pagename%/",
+ "generated_slug": "packaged-drinking-water",
+ "class_list": [
+  "post-1676",
+  "page",
+  "type-page",
+  "status-publish",
+  "hentry"
+ ],
+ "acf": [],
+ "_links": {
+  "self": [
+   {
+    "href": "https://www.notapetbottle.com/wp-json/wp/v2/pages/1676",
+    "targetHints": {
+     "allow": [
+      "GET",
+      "POST",
+      "PUT",
+      "PATCH",
+      "DELETE"
+     ]
+    }
+   }
+  ],
+  "collection": [
+   {
+    "href": "https://www.notapetbottle.com/wp-json/wp/v2/pages"
+   }
+  ],
+  "about": [
+   {
+    "href": "https://www.notapetbottle.com/wp-json/wp/v2/types/page"
+   }
+  ],
+  "author": [
+   {
+    "embeddable": true,
+    "href": "https://www.notapetbottle.com/wp-json/wp/v2/users/1"
+   }
+  ],
+  "replies": [
+   {
+    "embeddable": true,
+    "href": "https://www.notapetbottle.com/wp-json/wp/v2/comments?post=1676"
+   }
+  ],
+  "version-history": [
+   {
+    "count": 1,
+    "href": "https://www.notapetbottle.com/wp-json/wp/v2/pages/1676/revisions"
+   }
+  ],
+  "predecessor-version": [
+   {
+    "id": 1677,
+    "href": "https://www.notapetbottle.com/wp-json/wp/v2/pages/1676/revisions/1677"
+   }
+  ],
+  "up": [
+   {
+    "embeddable": true,
+    "href": "https://www.notapetbottle.com/wp-json/wp/v2/pages/51"
+   }
+  ],
+  "wp:attachment": [
+   {
+    "href": "https://www.notapetbottle.com/wp-json/wp/v2/media?parent=1676"
+   }
+  ],
+  "wp:action-publish": [
+   {
+    "href": "https://www.notapetbottle.com/wp-json/wp/v2/pages/1676"
+   }
+  ],
+  "wp:action-unfiltered-html": [
+   {
+    "href": "https://www.notapetbottle.com/wp-json/wp/v2/pages/1676"
+   }
+  ],
+  "wp:action-assign-author": [
+   {
+    "href": "https://www.notapetbottle.com/wp-json/wp/v2/pages/1676"
+   }
+  ],
+  "curies": [
+   {
+    "name": "wp",
+    "href": "https://api.w.org/{rel}",
+    "templated": true
+   }
+  ]
+ }
+}
