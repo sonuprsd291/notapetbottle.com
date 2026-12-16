@@ -25,8 +25,9 @@ if 'error' in res:
 after = call('GET', f'/pages/{pid}?context=edit&_fields=id,status,link,meta,content')
 em = (after.get('meta') or {}).get('_elementor_edit_mode')
 print('status', after['status'], 'edit_mode now', repr(em), 'raw_len', len(after['content']['raw']))
-tr = call('DELETE', f'/pages/{draft}', ok_fail=True)
-print('draft trashed:', tr.get('status') if isinstance(tr, dict) else tr)
+if draft:
+    tr = call('DELETE', f'/pages/{draft}', ok_fail=True)
+    print('draft trashed:', tr.get('status') if isinstance(tr, dict) else tr)
 time.sleep(5)
 req = urllib.request.Request(after['link'] + f'?nocache={int(time.time())}', headers={'User-Agent': 'Mozilla/5.0'})
 html = urllib.request.urlopen(req, timeout=60).read().decode('utf-8', 'replace')
