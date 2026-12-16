@@ -30,7 +30,7 @@ jobs:
           LFTP_PASSWORD: ${{ secrets.NAPB_FTP_PASSWORD }}
         run: |
           HOST="${NAPB_FTP_SERVER:-91.108.107.204}"
-          mkdir -p q/site/wp-content/themes q/site/wp-content/mu-plugins
+          mkdir -p q/site/wp-content/themes q/site/wp-content/mu-plugins q/site/wp-content/plugins q/site/wp-content/uploads
           cat > cmds.lftp <<'LFTP'
           set ftp:ssl-force true
           set ftp:ssl-protect-data true
