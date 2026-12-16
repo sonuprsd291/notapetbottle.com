@@ -1,0 +1,68 @@
+name: notapetbottle.com read-only snapshot
+
+# Downloads a copy of the notapetbottle.com site files for a malware scan.
+# READ-ONLY: this job never uploads, changes or deletes anything on the server.
+# Media files are skipped; PHP/JS/config/.htaccess etc. are copied.
+# The copy is stored as a private workflow artifact for 1 day (it contains wp-config.php).
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/napb-snapshot.yml
+      - .napb-snapshot-trigger
+  workflow_dispatch:
+
+concurrency:
+  group: napb-snapshot
+  cancel-in-progress: true
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Check secrets
+        env:
+          U: ${{ secrets.NAPB_FTP_USERNAME }}
+          P: ${{ secrets.NAPB_FTP_PASSWORD }}
+        run: |
+          if [ -z "$U" ] || [ -z "$P" ]; then
+            echo "::error::Add repo secrets NAPB_FTP_USERNAME and NAPB_FTP_PASSWORD first."
+            exit 1
+          fi
+
+      - name: Install lftp
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+
+      - name: Mirror site files (download only)
+        env:
+          NAPB_FTP_SERVER: ${{ secrets.NAPB_FTP_SERVER }}
+          FTP_USER: ${{ secrets.NAPB_FTP_USERNAME }}
+          LFTP_PASSWORD: ${{ secrets.NAPB_FTP_PASSWORD }}
+        run: |
+          HOST="${NAPB_FTP_SERVER:-91.108.107.204}"
+          mkdir -p snapshot/site
+          cat > cmds.lftp <<'LFTP'
+          set ftp:ssl-force true
+          set ftp:ssl-protect-data true
+          set ssl:verify-certificate no
+          set net:max-retries 3
+          set net:timeout 30
+          set net:reconnect-interval-base 5
+          set ftp:list-options -a
+          pwd > snapshot/ftp-root.txt
+          find -l . > snapshot/listing-full.txt
+          mirror --verbose=1 --parallel=4 --no-perms --exclude-glob .git/ --exclude-glob wp-content/cache/ --exclude-glob wp-content/litespeed/ --exclude-glob wp-content/ai1wm-backups/ --exclude-glob wp-content/updraft/ -x '\.(jpe?g|png|gif|webp|avif|svg|bmp|tiff?|ico|heic|mp4|mov|webm|m4v|avi|mp3|wav|ogg|pdf|psd|woff2?|ttf|eot|otf|wpress)$' -x '\.(zip|tar|gz|tgz|rar|7z|sql)$' . snapshot/site
+          LFTP
+          lftp -c "open --env-password -u \"$FTP_USER\" \"$HOST\"; source cmds.lftp"
+          echo "Files downloaded: $(find snapshot/site -type f | wc -l)"
+          du -sh snapshot/site
+
+      - name: Upload snapshot (private artifact, 1 day)
+        uses: actions/upload-artifact@v4
+        with:
+          name: napb-snapshot
+          path: snapshot/
+          retention-days: 1
+          include-hidden-files: true
