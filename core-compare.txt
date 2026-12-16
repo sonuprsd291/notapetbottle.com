@@ -1,0 +1,9 @@
+SAME     wp-includes/template.php
+SAME     wp-includes/load.php
+SAME     wp-includes/post.php
+SAME     wp-settings.php
+SAME     wp-load.php
+SAME     index.php
+SAME     wp-blog-header.php
+SAME     wp-includes/class-wp-xmlrpc-server.php
+SAME     wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php
