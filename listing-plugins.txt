@@ -1,0 +1,34 @@
+drwxr-xr-x 69916128 20051462          Dec 13 09:27 wp-content/plugins/./
+drwxr-xr-x 69916128 20051462          Dec  8 11:12 wp-content/plugins/../
+drwxr-xr-x 69916128 20051462          Dec  7 21:20 wp-content/plugins/advanced-custom-fields-pro/
+drwxr-xr-x 69916128 20051462          Oct 17 02:25 wp-content/plugins/animation-addons-for-elementor/
+drwxr-xr-x 69916128 20051462          May 13  2026 wp-content/plugins/animation-addons-for-elementor-pro/
+drwxr-xr-x 69916128 20051462          Dec 12 19:28 wp-content/plugins/antyspam-wp-fix0e78/
+drwxr-xr-x 69916128 20051462          Dec 10 05:05 wp-content/plugins/cache-optimizer/
+drwxr-xr-x 69916128 20051462          Dec  4 00:55 wp-content/plugins/creame-whatsapp-me/
+drwxr-xr-x 69916128 20051462          Dec  8 19:57 wp-content/plugins/csc-replace-helper/
+drwxr-xr-x 69916128 20051462          Nov 28 10:13 wp-content/plugins/dbs-seo-connector/
+drwxr-xr-x 69916128 20051462          Jul 27 09:28 wp-content/plugins/duplicate-post/
+drwxr-xr-x 69916128 20051462          Nov 20 00:52 wp-content/plugins/elementor/
+drwxr-xr-x 69916128 20051462          May 12  2026 wp-content/plugins/elementor-pro/
+drwxr-xr-x 69916128 20051462          Aug 29 10:37 wp-content/plugins/gosmtp/
+drwxr-xr-x 69916128 20051462          Aug 29 10:36 wp-content/plugins/gosmtp-pro/
+drwxr-xr-x 69916128 20051462          Aug 26 11:41 wp-content/plugins/gravity-form-datalayer/
+drwxr-xr-x 69916128 20051462          Sep 14 07:32 wp-content/plugins/gravity-forms-spreadsheet-addon/
+drwxr-xr-x 69916128 20051462          Dec  8 19:57 wp-content/plugins/gravityforms/
+drwxr-xr-x 69916128 20051462          Sep 14 04:48 wp-content/plugins/gravityformsakismet/
+drwxr-xr-x 69916128 20051462          Aug  3 10:52 wp-content/plugins/header-footer-code-manager/
+-rw-r--r-- 69916128 20051462       28 May 12  2026 wp-content/plugins/index.php
+drwxr-xr-x 69916128 20051462          Dec 13 09:27 wp-content/plugins/insert-headers-and-footers/
+drwxr-xr-x 69916128 20051462          Dec  8 12:20 wp-content/plugins/lunar-monitor/
+drwxr-xr-x 69916128 20051462          Sep 14 04:49 wp-content/plugins/marquee-addons-for-elementor/
+-rw-r--r-- 69916128 20051462        0 Dec 13 09:26 wp-content/plugins/post.1797153975.php
+drwxr-xr-x 69916128 20051462          Dec 10 15:28 wp-content/plugins/security_1796916463/
+drwxr-xr-x 69916128 20051462          Oct 13 02:07 wp-content/plugins/seo-by-rank-math/
+drwxr-xr-x 69916128 20051462          Jul 27 07:40 wp-content/plugins/seo-by-rank-math-pro/
+drwxr-xr-x 69916128 20051462          Dec 13 09:29 wp-content/plugins/seo-lite-assistant/
+drwxr-xr-x 69916128 20051462          Dec  8 10:53 wp-content/plugins/site-tools-99bce48726a3541a/
+drwxr-xr-x 69916128 20051462          May 30  2026 wp-content/plugins/unlimited-elements-for-elementor-premium/
+drwxr-xr-x 69916128 20051462          Nov 21 00:49 wp-content/plugins/wp-file-manager/
+drwxr-xr-x 69916128 20051462          Oct 16 02:22 wp-content/plugins/wp-mail-logging/
+drwxr-xr-x 69916128 20051462          Aug 29 10:22 wp-content/plugins/wp-mail-smtp-pro/

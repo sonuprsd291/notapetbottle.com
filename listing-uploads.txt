@@ -1,0 +1,24 @@
+drwxr-xr-x 69916128 20051462          Dec 13 09:27 wp-content/uploads/./
+drwxr-xr-x 69916128 20051462          Dec  8 11:12 wp-content/uploads/../
+drwxr-xr-x 69916128 20051462          Nov 30 18:37 wp-content/uploads/2026/
+drwxr-xr-x 69916128 20051462          Jun 26 10:55 wp-content/uploads/ac_assets/
+drwxr-xr-x 69916128 20051462          Nov 20 00:53 wp-content/uploads/elementor/
+-rw-r--r-- 69916128 20051462     2306 Dec  8 19:57 wp-content/uploads/img-a15dd3.jpg
+drwxr-xr-x 69916128 20051462          May 12  2026 wp-content/uploads/liquid_temp/
+drwxr-xr-x 69916128 20051462          May 12  2026 wp-content/uploads/merlin-wp/
+drwxr-xr-x 69916128 20051462          Dec 16 07:31 wp-content/uploads/rank-math/
+drwxr-xr-x 69916128 20051462          May 15  2026 wp-content/uploads/redux/
+drwxr-xr-x 69916128 20051462          May 16  2026 wp-content/uploads/styler/
+drwxr-xr-x 69916128 20051462          May 30  2026 wp-content/uploads/uael_uploads/
+drwxr-xr-x 69916128 20051462          Jun 26 10:55 wp-content/uploads/unlimited_elements_cache/
+drwxr-xr-x 69916128 20051462          May 29  2026 wp-content/uploads/wc-logs/
+-rw-r--r-- 69916128 20051462     6322 May 12  2026 wp-content/uploads/woocommerce-placeholder-1024x1024.webp
+-rw-r--r-- 69916128 20051462     1078 May 12  2026 wp-content/uploads/woocommerce-placeholder-150x150.webp
+-rw-r--r-- 69916128 20051462     1746 May 12  2026 wp-content/uploads/woocommerce-placeholder-300x300.webp
+-rw-r--r-- 69916128 20051462     4432 May 12  2026 wp-content/uploads/woocommerce-placeholder-768x768.webp
+-rw-r--r-- 69916128 20051462     9892 May 12  2026 wp-content/uploads/woocommerce-placeholder.webp
+drwxr-xr-x 69916128 20051462          May 12  2026 wp-content/uploads/woocommerce_uploads/
+drwxr-xr-x 69916128 20051462          May 16  2026 wp-content/uploads/woolentor-addons/
+drwxr-xr-x 69916128 20051462          Aug 26 11:37 wp-content/uploads/wp-file-manager-pro/
+drwxr-xr-x 69916128 20051462          May 12  2026 wp-content/uploads/wpcf7_uploads/
+drwxr-xr-x 69916128 20051462          Dec 13 09:27 wp-content/uploads/wpcode/

@@ -1,0 +1,11 @@
+drwxr-xr-x 69916128 20051462          Dec  8 11:12 wp-content/./
+drwxr-xr-x 69916128 20051462          Dec 16 07:37 wp-content/../
+-rw-r--r-- 69916128 20051462       28 May 12  2026 wp-content/index.php
+drwxr-xr-x 69916128 20051462          May 16  2026 wp-content/litespeed/
+-rw-r--r-- 69916128 20051462        0 Dec  8 11:12 wp-content/mb_convert.php
+drwxr-xr-x 69916128 20051462          Dec 15 16:31 wp-content/mu-plugins/
+drwxr-xr-x 69916128 20051462          Dec 13 09:27 wp-content/plugins/
+drwxr-xr-x 69916128 20051462          Dec 12 16:15 wp-content/themes/
+drwxr-xr-x 69916128 20051462          Dec 13 09:27 wp-content/upgrade/
+drwxr-xr-x 69916128 20051462          Dec  5 06:19 wp-content/upgrade-temp-backup/
+drwxr-xr-x 69916128 20051462          Dec 13 09:27 wp-content/uploads/

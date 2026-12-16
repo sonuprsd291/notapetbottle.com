@@ -1,0 +1,30 @@
+drwxr-xr-x 69916128 20051462          Dec 16 07:37 ./
+drwxr-xr-x 69916128 20051462          Dec 16 07:37 ../
+-rw-r--r-- 69916128 20051462      591 May 13  2026 .htaccess
+-rw-r--r-- 69916128 20051462      714 May 12  2026 .htaccess.bk
+drwxr-xr-x 69916128 20051462          May 12  2026 .private/
+drwxrwxrwx 69916128 20051462          Aug 26 11:38 .tmb/
+-rw-r--r-- 69916128 20051462        0 Dec  8 11:13 dba_insertion.php
+-rw-r--r-- 69916128 20051462    16369 May 12  2026 default.php
+-rw-r--r-- 69916128 20051462       53 Jul 31 08:55 google9953a0b6d3a2c2e9.html
+-rw-r--r-- 69916128 20051462      405 May 12  2026 index.php
+-rw-r--r-- 69916128 20051462    19903 Aug 26 06:54 license.txt
+-rw-r--r-- 69916128 20051462    13631 Aug 22 09:04 llms.txt
+-rw-r--r-- 69916128 20051462     7407 Nov 19 00:49 readme.html
+-rw-r--r-- 69916128 20051462     7718 Aug 26 06:54 wp-activate.php
+drwxr-xr-x 69916128 20051462          Aug 10 13:31 wp-admin/
+-rw-r--r-- 69916128 20051462      351 May 12  2026 wp-blog-header.php
+-rw-r--r-- 69916128 20051462     2323 May 12  2026 wp-comments-post.php
+-rw-r--r-- 69916128 20051462     3339 May 12  2026 wp-config-sample.php
+-rw-r--r-- 69916128 20051462     3505 May 13  2026 wp-config.php
+drwxr-xr-x 69916128 20051462          Dec  8 11:12 wp-content/
+-rw-r--r-- 69916128 20051462     5617 May 12  2026 wp-cron.php
+drwxr-xr-x 69916128 20051462          Aug 26 06:54 wp-includes/
+-rw-r--r-- 69916128 20051462     2493 May 12  2026 wp-links-opml.php
+-rw-r--r-- 69916128 20051462     3937 May 12  2026 wp-load.php
+-rw-r--r-- 69916128 20051462    52536 Aug 26 06:54 wp-login.php
+-rw-r--r-- 69916128 20051462     8727 May 12  2026 wp-mail.php
+-rw-r--r-- 69916128 20051462    33152 Aug 26 06:54 wp-settings.php
+-rw-r--r-- 69916128 20051462    35093 Oct 29 09:34 wp-signup.php
+-rw-r--r-- 69916128 20051462     5396 Aug 26 06:54 wp-trackback.php
+-rw-r--r-- 69916128 20051462     3205 May 12  2026 xmlrpc.php
