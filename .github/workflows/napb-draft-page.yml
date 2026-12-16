@@ -4,7 +4,7 @@ name: notapetbottle.com create draft page (no Elementor)
 on:
   push:
     branches: [claude/project-thread-shin0s]
-    paths: [rebuild/*.html, .github/scripts/wp_draft_page.py, .github/workflows/napb-draft-page.yml]
+    paths: [rebuild/next-draft.json, .github/scripts/wp_draft_page.py, .github/workflows/napb-draft-page.yml]
   workflow_dispatch:
 
 concurrency:
@@ -24,7 +24,7 @@ jobs:
         env:
           WPU: ${{ secrets.WP_USER || secrets.WP_USERNAME || secrets.WP_ADMIN_USER || secrets.WP_ADMIN_USERNAME }}
           WPP: ${{ secrets.WP_APP_PASSWORD || secrets.WP_APPLICATION_PASSWORD || secrets.WP_PASSWORD || secrets.WP_ADMIN_PASSWORD || secrets.WP_ADMIN_SECRET }}
-        run: python3 .github/scripts/wp_draft_page.py rebuild/pla-bottles-in-india.html pla-bottles-in-india-blocks-draft "PLA Bottles in India (block version, draft)"
+        run: python3 .github/scripts/wp_draft_page.py "$(jq -r .src rebuild/next-draft.json)" "$(jq -r .slug rebuild/next-draft.json)" "$(jq -r .title rebuild/next-draft.json)"
       - name: Push result to branch wp-draft-result
         if: always()
         env:
