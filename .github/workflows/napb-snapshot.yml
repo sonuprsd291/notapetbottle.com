@@ -2,7 +2,7 @@ name: notapetbottle.com read-only snapshot
 
 # Downloads a copy of the notapetbottle.com site files for a malware scan.
 # READ-ONLY: this job never uploads, changes or deletes anything on the server.
-# Media files are skipped; PHP/JS/config/.htaccess etc. are copied.
+# wp-content/uploads and media files are skipped; PHP/JS/config/.htaccess etc. are copied.
 # The copy is stored as a private workflow artifact for 1 day (it contains wp-config.php).
 
 on:
@@ -52,8 +52,9 @@ jobs:
           set net:reconnect-interval-base 5
           set ftp:list-options -a
           pwd > snapshot/ftp-root.txt
-          find -l . > snapshot/listing-full.txt
-          mirror --verbose=1 --parallel=4 --no-perms --exclude-glob .git/ --exclude-glob wp-content/cache/ --exclude-glob wp-content/litespeed/ --exclude-glob wp-content/ai1wm-backups/ --exclude-glob wp-content/updraft/ -x '\.(jpe?g|png|gif|webp|avif|svg|bmp|tiff?|ico|heic|mp4|mov|webm|m4v|avi|mp3|wav|ogg|pdf|psd|woff2?|ttf|eot|otf|wpress)$' -x '\.(zip|tar|gz|tgz|rar|7z|sql)$' . snapshot/site
+          cls -la > snapshot/listing-root.txt
+          cls -la wp-content/ > snapshot/listing-wp-content.txt
+          mirror --verbose=1 --parallel=4 --no-perms --exclude-glob .git/ --exclude-glob wp-content/uploads/ --exclude-glob wp-content/cache/ --exclude-glob wp-content/litespeed/ --exclude-glob wp-content/ai1wm-backups/ --exclude-glob wp-content/updraft/ -x '\.(jpe?g|png|gif|webp|avif|svg|bmp|tiff?|ico|heic|mp4|mov|webm|m4v|avi|mp3|wav|ogg|pdf|psd|woff2?|ttf|eot|otf|wpress)$' -x '\.(zip|tar|gz|tgz|rar|7z|sql)$' . snapshot/site
           LFTP
           lftp -c "open --env-password -u \"$FTP_USER\" \"$HOST\"; source cmds.lftp"
           echo "Files downloaded: $(find snapshot/site -type f | wc -l)"
