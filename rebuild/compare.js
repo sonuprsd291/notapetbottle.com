@@ -4,7 +4,7 @@ const fs = require('fs'), path = require('path');
 const [orig, conv, cssdir, outp, W] = process.argv.slice(2);
 const width = parseInt(W || '1440');
 const origHtml = fs.readFileSync(orig, 'utf8');
-let blocks = fs.readFileSync(conv, 'utf8').replace(/<!-- \/?wp:[^>]*-->\n?/g, '');
+let blocks = fs.readFileSync(conv, 'utf8').replace(/<!-- \/?wp:[^>]*-->\n?/g, '').replace(/class="wp-block-group /g, 'class="wp-block-group is-layout-flow wp-block-group-is-layout-flow ');
 // replace shortcode text with the original rendered form markup
 const formMatch = origHtml.match(/<div class=['"]gf_browser[\s\S]*?<\/form>\s*<\/div>/);
 blocks = blocks.replace(/\[gravityform[^\]]*\]/g, formMatch ? formMatch[0] : '<div>FORM</div>');
@@ -30,7 +30,7 @@ fs.writeFileSync(outp + '-conv.html', convHtml);
       return r.continue();
     });
     await p.setContent(html, { waitUntil: 'load', timeout: 60000 }).catch(e => console.log('load', e.message));
-    await p.addStyleTag({ content: '.elementor-invisible{visibility:visible!important;opacity:1!important}.elementor-popup-modal,.joinchat{display:none!important}' });
+    await p.addStyleTag({ content: ':root :where(.is-layout-flow) > *{margin-block-start:24px;margin-block-end:0}:root :where(.is-layout-flow) > :first-child{margin-block-start:0}.elementor-invisible{visibility:visible!important;opacity:1!important}.elementor-popup-modal,.joinchat{display:none!important}' });
     await p.waitForTimeout(800);
     const info = await p.evaluate(() => {
       const el = document.querySelector(".napb-el, [data-elementor-type=wp-page], [data-elementor-type=wp-post]");

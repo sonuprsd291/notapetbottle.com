@@ -179,7 +179,12 @@ font_import = ("@import url('https://fonts.googleapis.com/css2?" + '&'.join('fam
 reset = """.site-main:has(.napb-el) .page-header{display:none}
 .site-main:has(.napb-el),.site-main:has(.napb-el) .page-content{max-width:none!important;width:100%!important;padding:0!important;margin:0!important}
 .napb-el .wp-block-group{box-sizing:border-box}
-:where(.napb-el .wp-block-group)>*{margin-block-start:0}
+.napb-el .is-layout-flow>*{margin-block-start:0}
+.napb-el .is-layout-flow>.e-con{margin-block-start:var(--margin-block-start)}
+.napb-el .is-layout-flow>p{margin-block-end:.9rem}
+.napb-el .is-layout-flow>:is(h1,h2,h3,h4,h5,h6){margin-block:.5rem 1rem}
+.napb-el .is-layout-flow>.elementor-heading-title{margin:0}
+.napb-el .is-layout-flow>table{margin-block-end:15px}
 .napb-el figure.wp-block-image{margin:0}
 """
 style = '<style>\n' + font_import + reset + '\n'.join(css) + '\n</style>'
