@@ -1,0 +1,37 @@
+name: notapetbottle.com WP REST report (read-only)
+
+# Read-only: GET requests only. Lists users, plugins, posts (flags gambling words), pages.
+# Pushes CSVs to branch wp-report.
+on:
+  push:
+    branches: [main]
+    paths: [.napb-wp-report-trigger, .github/scripts/wp_report.py]
+  workflow_dispatch:
+
+concurrency:
+  group: napb-wp-report
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read-only REST report
+        env:
+          WPU: ${{ secrets.WP_USER || secrets.WP_USERNAME || secrets.WP_ADMIN_USER || secrets.WP_ADMIN_USERNAME }}
+          WPP: ${{ secrets.WP_APP_PASSWORD || secrets.WP_APPLICATION_PASSWORD || secrets.WP_PASSWORD || secrets.WP_ADMIN_PASSWORD || secrets.WP_ADMIN_SECRET }}
+        run: python3 .github/scripts/wp_report.py
+      - name: Push report to branch wp-report
+        if: always()
+        env:
+          TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          mkdir -p out && cd out && git init -q && git checkout -q -b wp-report && git add -A -f
+          git -c user.name=report -c user.email=report@users.noreply.github.com commit -qm "WP report $(date -u +%FT%TZ)" || exit 0
+          git push -q -f "https://x-access-token:${TOKEN}@github.com/${REPO}.git" wp-report
