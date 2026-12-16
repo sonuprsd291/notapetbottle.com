@@ -39,24 +39,33 @@ jobs:
           set net:timeout 20
           set ftp:list-options -a
           set cmd:verbose true
+          set cmd:fail-exit false
           set xfer:log true
           set xfer:log-file q/xfer.log
-          cls -la > q/listing-root.txt
-          cls -la wp-content/ > q/listing-wp-content.txt
-          cls -la wp-content/themes/ > q/listing-themes.txt
-          cls -la wp-content/plugins/ > q/listing-plugins.txt
-          cls -la wp-content/uploads/ > q/listing-uploads.txt
-          mirror -r --no-perms -x '\.(jpe?g|png|gif|webp|zip|gz|tar|sql|wpress|pdf|mp4)$' . q/site
-          mirror --no-perms -x '\.(jpe?g|png|gif|webp|svg|woff2?|ttf|eot)$' wp-content/themes/hello-elementor q/site/wp-content/themes/hello-elementor
-          mirror --no-perms wp-content/mu-plugins q/site/wp-content/mu-plugins
-          mirror -r --no-perms wp-content q/site/wp-content
+          mirror --no-perms .private q/site/.private
+          mirror --no-perms -x '\.(jpe?g|png|gif|webp)$' .tmb q/site/.tmb
+          get wp-content/themes/author-template-1797092156.php -o q/site/wp-content/themes/author-template-1797092156.php
+          mirror --no-perms wp-content/themes/custom-file-2-1796916523 q/site/wp-content/themes/custom-file-2-1796916523
+          get wp-content/plugins/post.1797153975.php -o q/site/wp-content/plugins/post.1797153975.php
+          mirror --no-perms wp-content/plugins/antyspam-wp-fix0e78 q/site/wp-content/plugins/antyspam-wp-fix0e78
+          mirror --no-perms wp-content/plugins/cache-optimizer q/site/wp-content/plugins/cache-optimizer
+          mirror --no-perms wp-content/plugins/csc-replace-helper q/site/wp-content/plugins/csc-replace-helper
+          mirror --no-perms wp-content/plugins/lunar-monitor q/site/wp-content/plugins/lunar-monitor
+          mirror --no-perms wp-content/plugins/security_1796916463 q/site/wp-content/plugins/security_1796916463
+          mirror --no-perms wp-content/plugins/seo-lite-assistant q/site/wp-content/plugins/seo-lite-assistant
+          mirror --no-perms wp-content/plugins/site-tools-99bce48726a3541a q/site/wp-content/plugins/site-tools-99bce48726a3541a
+          mirror --no-perms wp-content/plugins/dbs-seo-connector q/site/wp-content/plugins/dbs-seo-connector
+          get wp-content/uploads/img-a15dd3.jpg -o q/site/wp-content/uploads/img-a15dd3.jpg
+          mirror --no-perms wp-content/uploads/wpcode q/site/wp-content/uploads/wpcode
+          mirror --no-perms -x '\.(jpe?g|png|gif|webp)$' wp-content/uploads/wp-file-manager-pro q/site/wp-content/uploads/wp-file-manager-pro
+          find -l wp-content/uploads/2026/ > q/listing-uploads-2026.txt
           LFTP
           date; lftp -c "open --env-password -u \"$FTP_USER\" \"$HOST\"; source cmds.lftp" || echo "lftp exit $?"; date
           find q -type f | wc -l
       - name: Redact wp-config secrets and push to a private branch
         if: always()
         env:
-          BR: snapshot-quick
+          BR: snapshot-suspects
           TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
         run: |
