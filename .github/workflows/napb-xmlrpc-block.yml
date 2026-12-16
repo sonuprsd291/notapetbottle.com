@@ -1,0 +1,39 @@
+name: notapetbottle.com block xmlrpc.php (approved 16 Dec 2026)
+
+# Adds a block for xmlrpc.php at the top of .htaccess. Original pushed to branch htaccess-backup.
+# Verifies homepage still returns 200; if not, restores the original automatically.
+on:
+  push:
+    branches: [main]
+    paths: [.napb-xmlrpc-trigger]
+
+permissions:
+  contents: write
+
+jobs:
+  block:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      FTP_USER: ${{ secrets.NAPB_FTP_USERNAME }}
+      LFTP_PASSWORD: ${{ secrets.NAPB_FTP_PASSWORD }}
+      NAPB_FTP_SERVER: ${{ secrets.NAPB_FTP_SERVER }}
+      TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+    steps:
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+      - name: Edit .htaccess
+        run: |
+          printf 'set ftp:ssl-force true\nset ftp:ssl-protect-data true\nset ssl:verify-certificate no\nset net:max-retries 3\nset net:timeout 30\n' > base.lftp
+          run() { lftp -c "open --env-password -u \"$FTP_USER\" \"${NAPB_FTP_SERVER:-91.108.107.204}\"; source base.lftp; $1"; }
+          run "get .htaccess -o orig.htaccess"
+          test -s orig.htaccess
+          mkdir bk && cp orig.htaccess bk/.htaccess && (cd bk && git init -q && git checkout -q -b htaccess-backup && git add -A -f && git -c user.name=bk -c user.email=bk@users.noreply.github.com commit -qm "Original .htaccess $(date -u +%FT%TZ)" && git push -q -f "https://x-access-token:${TOKEN}@github.com/${REPO}.git" htaccess-backup)
+          if grep -q 'BEGIN Block XML-RPC' orig.htaccess; then echo "already present"; exit 0; fi
+          { printf '# BEGIN Block XML-RPC (added 16 Dec 2026 after hack cleanup)\n<Files xmlrpc.php>\n<IfModule mod_authz_core.c>\nRequire all denied\n</IfModule>\n<IfModule !mod_authz_core.c>\nOrder allow,deny\nDeny from all\n</IfModule>\n</Files>\n# END Block XML-RPC\n\n'; cat orig.htaccess; } > new.htaccess
+          run "put new.htaccess -o .htaccess"
+          sleep 5
+          H=$(curl -s -o /dev/null -w '%{http_code}' -A 'Mozilla/5.0' https://notapetbottle.com/)
+          X=$(curl -s -o /dev/null -w '%{http_code}' -A 'Mozilla/5.0' -X POST https://notapetbottle.com/xmlrpc.php)
+          echo "homepage=$H xmlrpc=$X"
+          if [ "$H" != "200" ]; then echo "Homepage broke, restoring original"; run "put orig.htaccess -o .htaccess"; exit 1; fi
