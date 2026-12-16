@@ -30,7 +30,7 @@ jobs:
           LFTP_PASSWORD: ${{ secrets.NAPB_FTP_PASSWORD }}
         run: |
           HOST="${NAPB_FTP_SERVER:-91.108.107.204}"
-          mkdir -p q/site/wp-content/themes q/site/wp-content/mu-plugins q/site/wp-content/plugins q/site/wp-content/uploads
+          mkdir -p q/site/wp-content/plugins/advanced-custom-fields-pro q/site/wp-includes/rest-api/endpoints
           cat > cmds.lftp <<'LFTP'
           set ftp:ssl-force true
           set ftp:ssl-protect-data true
@@ -42,30 +42,38 @@ jobs:
           set cmd:fail-exit false
           set xfer:log true
           set xfer:log-file q/xfer.log
-          mirror --no-perms .private q/site/.private
-          mirror --no-perms -x '\.(jpe?g|png|gif|webp)$' .tmb q/site/.tmb
-          get wp-content/themes/author-template-1797092156.php -o q/site/wp-content/themes/author-template-1797092156.php
-          mirror --no-perms wp-content/themes/custom-file-2-1796916523 q/site/wp-content/themes/custom-file-2-1796916523
-          get wp-content/plugins/post.1797153975.php -o q/site/wp-content/plugins/post.1797153975.php
-          mirror --no-perms wp-content/plugins/antyspam-wp-fix0e78 q/site/wp-content/plugins/antyspam-wp-fix0e78
-          mirror --no-perms wp-content/plugins/cache-optimizer q/site/wp-content/plugins/cache-optimizer
-          mirror --no-perms wp-content/plugins/csc-replace-helper q/site/wp-content/plugins/csc-replace-helper
-          mirror --no-perms wp-content/plugins/lunar-monitor q/site/wp-content/plugins/lunar-monitor
-          mirror --no-perms wp-content/plugins/security_1796916463 q/site/wp-content/plugins/security_1796916463
-          mirror --no-perms wp-content/plugins/seo-lite-assistant q/site/wp-content/plugins/seo-lite-assistant
-          mirror --no-perms wp-content/plugins/site-tools-99bce48726a3541a q/site/wp-content/plugins/site-tools-99bce48726a3541a
-          mirror --no-perms wp-content/plugins/dbs-seo-connector q/site/wp-content/plugins/dbs-seo-connector
-          get wp-content/uploads/img-a15dd3.jpg -o q/site/wp-content/uploads/img-a15dd3.jpg
-          mirror --no-perms wp-content/uploads/wpcode q/site/wp-content/uploads/wpcode
-          mirror --no-perms -x '\.(jpe?g|png|gif|webp)$' wp-content/uploads/wp-file-manager-pro q/site/wp-content/uploads/wp-file-manager-pro
-          find -l wp-content/uploads/2026/ > q/listing-uploads-2026.txt
+          get wp-content/plugins/advanced-custom-fields-pro/acf.php -o q/site/wp-content/plugins/advanced-custom-fields-pro/acf.php
+          get wp-includes/version.php -o q/site/wp-includes/version.php
+          get wp-includes/template.php -o q/site/wp-includes/template.php
+          get wp-includes/load.php -o q/site/wp-includes/load.php
+          get wp-includes/post.php -o q/site/wp-includes/post.php
+          get wp-settings.php -o q/site/wp-settings.php
+          get wp-load.php -o q/site/wp-load.php
+          get index.php -o q/site/index.php
+          get wp-blog-header.php -o q/site/wp-blog-header.php
+          get wp-includes/class-wp-xmlrpc-server.php -o q/site/wp-includes/class-wp-xmlrpc-server.php
+          get wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php -o q/site/wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php
+          find -l wp-content/plugins/gravityforms > q/pl-gravityforms.txt
+          find -l wp-content/plugins/insert-headers-and-footers > q/pl-insert-headers-and-footers.txt
+          find -l wp-content/plugins/duplicate-post > q/pl-duplicate-post.txt
+          find -l wp-content/themes > q/themes.txt
+          find -l wp-content/upgrade > q/upgrade.txt
+          find -l wp-content/upgrade-temp-backup > q/upgrade-temp-backup.txt
           LFTP
           date; lftp -c "open --env-password -u \"$FTP_USER\" \"$HOST\"; source cmds.lftp" || echo "lftp exit $?"; date
           find q -type f | wc -l
+      - name: Diff core files against clean WordPress
+        if: always()
+        run: |
+          V=$(grep -oP "wp_version = '\K[^']+" q/site/wp-includes/version.php 2>/dev/null || echo 7.1.5)
+          curl -sSfL -o wp.zip "https://wordpress.org/wordpress-$V.zip" && unzip -q wp.zip
+          for f in wp-includes/template.php wp-includes/load.php wp-includes/post.php wp-settings.php wp-load.php index.php wp-blog-header.php wp-includes/class-wp-xmlrpc-server.php wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php; do
+            if [ -f "q/site/$f" ]; then diff -u "wordpress/$f" "q/site/$f" > /dev/null && echo "SAME     $f" || { echo "DIFFERENT $f"; diff -u "wordpress/$f" "q/site/$f" | head -80 >> q/core-diff.txt; }; fi
+          done | tee q/core-compare.txt
       - name: Redact wp-config secrets and push to a private branch
         if: always()
         env:
-          BR: snapshot-suspects
+          BR: snapshot-suspects2
           TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
         run: |
