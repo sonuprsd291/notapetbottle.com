@@ -1,0 +1,21 @@
+{
+ "post": "posts",
+ "page": "pages",
+ "attachment": "media",
+ "nav_menu_item": "menu-items",
+ "wp_block": "blocks",
+ "wp_template": "templates",
+ "wp_template_part": "template-parts",
+ "wp_global_styles": "global-styles",
+ "wp_navigation": "navigation",
+ "wp_font_family": "font-families",
+ "wp_font_face": "font-families/(?P<font_family_id>[\\d]+)/font-faces",
+ "e-floating-buttons": "e-floating-buttons",
+ "elementor_library": "elementor_library",
+ "elementor_snippet": "elementor_snippet",
+ "wcf-addons-template": "wcf-addons-template",
+ "video-story": "video-story",
+ "aae_live_event": "aae_live_event",
+ "rm_content_editor": "rm_content_editor",
+ "rank_math_schema": "rank_math_schema"
+}

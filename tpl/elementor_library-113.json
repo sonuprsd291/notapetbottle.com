@@ -1,0 +1,115 @@
+{
+ "id": 113,
+ "date": "2026-05-13T06:58:05",
+ "date_gmt": "2026-05-13T06:58:05",
+ "guid": {
+  "rendered": "https://notapetbottle.com/?post_type=elementor_library&#038;p=113",
+  "raw": "https://notapetbottle.com/?post_type=elementor_library&#038;p=113"
+ },
+ "modified": "2026-11-13T17:36:56",
+ "modified_gmt": "2026-11-13T12:06:56",
+ "password": "",
+ "slug": "elementor-footer-113",
+ "status": "publish",
+ "type": "elementor_library",
+ "link": "https://www.notapetbottle.com/?elementor_library=elementor-footer-113",
+ "title": {
+  "raw": "Main Footer",
+  "rendered": "Main Footer"
+ },
+ "author": 1,
+ "featured_media": 0,
+ "template": "",
+ "meta": {
+  "_acf_changed": false,
+  "_joinchat": [],
+  "_elementor_edit_mode": "builder",
+  "_elementor_template_type": "footer",
+  "_elementor_data": "[{\"id\":\"5500692\",\"elType\":\"container\",\"settings\":{\"flex_direction\":\"column\",\"content_width\":\"full\",\"aae_anim_s_cus\":\"top top\",\"aae_anim_e_cus\":\"bottom top\",\"wcf_a_transform_origin\":\"top center -50\",\"aae_ani_custom_props\":[],\"wcf_pin_area_start_custom\":\"top top\",\"wcf_pin_area_end_custom\":\"bottom top\",\"aae_header_sticky_start_position\":300,\"wcf_enable_cursor_hover_effect_text\":\"View\",\"wcf_advanced_tooltip_content\":\"I am a tooltip\"},\"elements\":[{\"id\":\"c0e1162\",\"elType\":\"widget\",\"settings\":{\"text\":\"Divider\",\"color\":\"#7A7A7A45\",\"aae_anim_s_cus\":\"top top\",\"aae_anim_e_cus\":\"bottom top\",\"wcf_a_transform_origin\":\"top center -50\",\"aae_ani_custom_props\":[],\"wcf_advanced_tooltip_content\":\"I am a tooltip\",\"__globals__\":{\"color\":\"\"}},\"elements\":[],\"widgetType\":\"divider\"}],\"isInner\":false},{\"id\":\"48ecada\",\"elType\":\"container\",\"settings\":{\"flex_direction\":\"row\",\"flex_gap\":{\"unit\":\"px\",\"size\":0,\"column\":\"0\",\"row\":\"0\"},\"aae_anim_s_cus\":\"top top\",\"aae_anim_e_cus\":\"bottom top\",\"wcf_a_transform_origin\":\"top center -50\",\"aae_ani_custom_props\":[],\"wcf_pin_area_start_custom\":\"top top\",\"wcf_pin_area_end_custom\":\"bottom top\",\"aae_header_sticky_start_position\":300,\"wcf_enable_cursor_hover_effect_text\":\"View\",\"wcf_advanced_tooltip_content\":\"I am a tooltip\",\"content_width\":\"full\",\"width\":{\"unit\":\"%\",\"size\":95,\"sizes\":[]},\"background_background\":\"classic\",\"background_color\":\"#02010100\",\"padding\":{\"unit\":\"px\",\"top\":\"26\",\"right\":\"26\",\"bottom\":\"26\",\"left\":\"26\",\"isLinked\":true},\"flex_gap_mobile\":{\"column\":\"10\",\"row\":\"10\",\"isLinked\":true,\"unit\":\"px\",\"size\":10},\"padding_mobile\":{\"unit\":\"px\",\"top\":\"20\",\"right\":\"20\",\"bottom\":\"20\",\"left\":\"20\",\"isLinked\":true}},\"elements\":[{\"id\":\"0e8e7d2\",\"elType\":\"container\",\"settings\":{\"flex_direction\":\"column\",\"content_width\":\"full\",\"width\":{\"unit\":\"%\",\"size\":40},\"flex_justify_content\":\"flex-start\",\"aae_anim_s_cus\":\"top top\",\"aae_anim_e_cus\":\"bottom top\",\"wcf_a_transform_origin\":\"top center -50\",\"aae_ani_custom_props\":[],\"wcf_pin_area_start_custom\":\"top top\",\"wcf_pin_area_end_custom\":\"bottom top\",\"aae_header_sticky_start_position\":300,\"wcf_enable_cursor_hover_effect_text\":\"View\",\"wcf_advanced_tooltip_content\":\"I am a tooltip\",\"flex_align_items\":\"flex-start\",\"flex_gap\":{\"column\":\"20\",\"row\":\"20\",\"isLinked\":true,\"unit\":\"px\",\"size\":20},\"padding\":{\"unit\":\"px\",\"top\":\"10\",\"right\":\"50\",\"bottom\":\"10\",\"left\":\"10\",\"isLinked\":false},\"padding_mobile\":{\"unit\":\"px\",\"top\":\"10\",\"right\":\"10\",\"bottom\":\"10\",\"left\":\"10\",\"isLinked\":true}},\"elements\":[{\"id\":\"b6f4c73\",\"elType\":\"widget\",\"settings\":{\"__dynamic__\":{\"image\":\"[elementor-tag id=\\\"\\\" name=\\\"site-logo\\\" settings=\\\"%7B%7D\\\"]\"},\"_element_width\":\"initial\",\"_element_custom_width\":{\"unit\":\"%\",\"size\":30,\"sizes\":[]},\"_element_custom_width_mobile\":{\"unit\":\"%\",\"size\":50,\"sizes\":[]},\"aae_anim_s_cus\":\"top top\",\"aae_anim_e_cus\":\"bottom top\",\"wcf_a_transform_origin\":\"top center -50\",\"aae_ani_custom_props\":[]},\"elements\":[],\"widgetType\":\"theme-site-logo\"},{\"id\":\"8ddd73e\",\"elType\":\"widget\",\"settings\":{\"title\":\"A water company that would rather not exist. Until then \\u2014 we'll do this the way it should always have been done.\",\"header_size\":\"p\",\"aae_anim_txt_s_cus\":\"top top\",\"aae_anim_txt_e_cus\":\"bottom top\",\"aae_anim_invert_s\":\"top 85%\",\"aae_anim_invert_e\":\"bottom center\",\"text_transform_origin\":\"top center -50\",\"spin_text_start\":\"top 50%\",\"spin_text_end\":\"bottom 30%\",\"spin_text_toggle_action\":\"play none none reverse\",\"typography_typography\":\"custom\",\"typography_font_size\":{\"unit\":\"px\",\"size\":14,\"sizes\":[]},\"typography_line_height\":{\"unit\":\"em\",\"size\":1.4,\"sizes\":[]},\"aae_anim_s_cus\":\"top top\",\"aae_anim_e_cus\":\"bottom top\",\"wcf_a_transform_origin\":\"top center -50\",\"aae_ani_custom_props\":[],\"wcf_advanced_tooltip_content\":\"I am a tooltip\",\"__globals__\":{\"title_color\":\"globals\\/colors?id=text\"}},\"elements\":[],\"widgetType\":\"heading\"},{\"id\":\"8dc7c4d\",\"elType\":\"widget\",\"settings\":{\"social_icon_list\":[{\"social_icon\":{\"value\":\"fab fa-instagram\",\"library\":\"fa-brands\"},\"_id\":\"52a2eee\",\"link\":{\"url\":\"https:\\/\\/www.instagram.com\\/iamnotapetbottle\",\"is_external\":\"true\",\"nofollow\":\"\",\"custom_attributes\":\"\"}}],\"icon_color\":\"custom\",\"icon_size\":{\"unit\":\"px\",\"size\":21,\"sizes\":[]},\"icon_spacing\":{\"unit\":\"px\",\"size\":0,\"sizes\":[]},\"aae_anim_s_cus\":\"top top\",\"aae_anim_e_cus\":\"bottom top\",\"wcf_a_transform_origin\":\"top center -50\",\"aae_ani_custom_props\":[],\"__globals__\":{\"icon_primary_color\":\"globals\\/colors?id=0114459\",\"icon_secondary_color\":\"globals\\/colors?id=8a62a19\"}},\"elements\":[],\"widgetType\":\"social-icons\"}],\"isInner\":true},{\"id\":\"595e20e\",\"elType\":\"container\",\"settings\":{\"flex_direction\":\"column\",\"content_width\":\"full\",\"width\":{\"unit\":\"%\",\"size\":30},\"flex_justify_content\":\"flex-start\",\"aae_anim_s_cus\":\"top top\",\"aae_anim_e_cus\":\"bottom top\",\"wcf_a_transform_origin\":\"top center -50\",\"aae_ani_custom_props\":[],\"wcf_pin_area_start_custom\":\"top top\",\"wcf_pin_area_end_custom\":\"bottom top\",\"aae_header_sticky_start_position\":300,\"wcf_enable_cursor_hover_effect_text\":\"View\",\"wcf_advanced_tooltip_content\":\"I am a tooltip\",\"flex_gap_mobile\":{\"column\":\"5\",\"row\":\"5\",\"isLinked\":true,\"unit\":\"px\",\"size\":5}},\"elements\":[{\"id\":\"2fc4acd\",\"elType\":\"widget\",\"settings\":{\"title\":\"Company\",\"aae_anim_txt_s_cus\":\"top top\",\"aae_anim_txt_e_cus\":\"bottom top\",\"aae_anim_invert_s\":\"top 85%\",\"aae_anim_invert_e\":\"bottom center\",\"text_transform_origin\":\"top center -50\",\"spin_text_start\":\"top 50%\",\"spin_text_end\":\"bottom 30%\",\"spin_text_toggle_action\":\"play none none reverse\",\"aae_anim_s_cus\":\"top top\",\"aae_anim_e_cus\":\"bottom top\",\"wcf_a_transform_origin\":\"top center -50\",\"aae_ani_custom_props\":[],\"wcf_advanced_tooltip_content\":\"I am a tooltip\",\"__globals__\":{\"typography_typography\":\"\",\"title_color\":\"globals\\/colors?id=a25c371\"},\"header_size\":\"h6\",\"typography_font_family\":\"Inter Tight\",\"typography_font_size\":{\"unit\":\"px\",\"size\":20,\"sizes\":[]},\"typography_font_weight\":\"800\",\"title_color\":\"#1A1A1A\"},\"elements\":[],\"widgetType\":\"heading\"},{\"id\":\"7d3740a\",\"elType\":\"widget\",\"settings\":{\"menu_name\":\"Menu\",\"aae_anim_s_cus\":\"top top\",\"aae_anim_e_cus\":\"bottom top\",\"wcf_a_transform_origin\":\"top center -50\",\"aae_ani_custom_props\":[],\"wcf_advanced_tooltip_content\":\"I am a tooltip\",\"menu\":\"main-menu\",\"align_items\":\"start\",\"color_menu_item\":\"#0A0A0A\",\"pointer_width\":{\"unit\":\"px\",\"size\":0,\"sizes\":[]},\"padding_horizontal_menu_item\":{\"unit\":\"px\",\"size\":11,\"sizes\":[]},\"__globals__\":{\"color_menu_item\":\"globals\\/colors?id=8a62a19\",\"menu_typography_typography\":\"globals\\/typography?id=primary\"},\"layout\":\"vertical\",\"padding_vertical_menu_item\":{\"unit\":\"px\",\"size\":5,\"sizes\":[]},\"padding_horizontal_dropdown_item\":{\"unit\":\"px\",\"size\":0,\"sizes\":[]},\"padding_vertical_dropdown_item\":{\"unit\":\"px\",\"size\":0,\"sizes\":[]},\"dropdown\":\"none\"},\"elements\":[],\"widgetType\":\"nav-menu\"}],\"isInner\":true},{\"id\":\"79bf4b5\",\"elType\":\"container\",\"settings\":{\"flex_direction\":\"column\",\"content_width\":\"full\",\"width\":{\"unit\":\"%\",\"size\":30},\"flex_justify_content\":\"flex-start\",\"aae_anim_s_cus\":\"top top\",\"aae_anim_e_cus\":\"bottom top\",\"wcf_a_transform_origin\":\"top center -50\",\"aae_ani_custom_props\":[],\"wcf_pin_area_start_custom\":\"top top\",\"wcf_pin_area_end_custom\":\"bottom top\",\"aae_header_sticky_start_position\":300,\"wcf_enable_cursor_hover_effect_text\":\"View\",\"wcf_advanced_tooltip_content\":\"I am a tooltip\",\"flex_gap_mobile\":{\"column\":\"5\",\"row\":\"5\",\"isLinked\":true,\"unit\":\"px\",\"size\":5}},\"elements\":[{\"id\":\"906a69b\",\"elType\":\"widget\",\"settings\":{\"title\":\"Information\",\"aae_anim_txt_s_cus\":\"top top\",\"aae_anim_txt_e_cus\":\"bottom top\",\"aae_anim_invert_s\":\"top 85%\",\"aae_anim_invert_e\":\"bottom center\",\"text_transform_origin\":\"top center -50\",\"spin_text_start\":\"top 50%\",\"spin_text_end\":\"bottom 30%\",\"spin_text_toggle_action\":\"play none none reverse\",\"aae_anim_s_cus\":\"top top\",\"aae_anim_e_cus\":\"bottom top\",\"wcf_a_transform_origin\":\"top center -50\",\"aae_ani_custom_props\":[],\"wcf_advanced_tooltip_content\":\"I am a tooltip\",\"__globals__\":{\"typography_typography\":\"globals\\/typography?id=babc1c6\",\"title_color\":\"globals\\/colors?id=a25c371\"},\"header_size\":\"h6\"},\"elements\":[],\"widgetType\":\"heading\"},{\"id\":\"d091373\",\"elType\":\"widget\",\"settings\":{\"menu_name\":\"Menu\",\"aae_anim_s_cus\":\"top top\",\"aae_anim_e_cus\":\"bottom top\",\"wcf_a_transform_origin\":\"top center -50\",\"aae_ani_custom_props\":[],\"wcf_advanced_tooltip_content\":\"I am a tooltip\",\"menu\":\"info\",\"align_items\":\"start\",\"color_menu_item\":\"#0A0A0A\",\"pointer_width\":{\"unit\":\"px\",\"size\":0,\"sizes\":[]},\"padding_horizontal_menu_item\":{\"unit\":\"px\",\"size\":11,\"sizes\":[]},\"__globals__\":{\"color_menu_item\":\"globals\\/colors?id=8a62a19\",\"menu_typography_typography\":\"globals\\/typography?id=primary\"},\"layout\":\"vertical\",\"padding_vertical_menu_item\":{\"unit\":\"px\",\"size\":5,\"sizes\":[]},\"padding_horizontal_dropdown_item\":{\"unit\":\"px\",\"size\":0,\"sizes\":[]},\"padding_vertical_dropdown_item\":{\"unit\":\"px\",\"size\":0,\"sizes\":[]},\"dropdown\":\"none\"},\"elements\":[],\"widgetType\":\"nav-menu\"}],\"isInner\":true},{\"id\":\"e3b4475\",\"elType\":\"container\",\"settings\":{\"flex_direction\":\"column\",\"content_width\":\"full\",\"width\":{\"unit\":\"%\",\"size\":30},\"flex_justify_content\":\"flex-start\",\"aae_anim_s_cus\":\"top top\",\"aae_anim_e_cus\":\"bottom top\",\"wcf_a_transform_origin\":\"top center -50\",\"aae_ani_custom_props\":[],\"wcf_pin_area_start_custom\":\"top top\",\"wcf_pin_area_end_custom\":\"bottom top\",\"aae_header_sticky_start_position\":300,\"wcf_enable_cursor_hover_effect_text\":\"View\",\"wcf_advanced_tooltip_content\":\"I am a tooltip\",\"flex_gap_mobile\":{\"column\":\"5\",\"row\":\"5\",\"isLinked\":true,\"unit\":\"px\",\"size\":5}},\"elements\":[{\"id\":\"b073cbd\",\"elType\":\"widget\",\"settings\":{\"title\":\"Contact\",\"aae_anim_txt_s_cus\":\"top top\",\"aae_anim_txt_e_cus\":\"bottom top\",\"aae_anim_invert_s\":\"top 85%\",\"aae_anim_invert_e\":\"bottom center\",\"text_transform_origin\":\"top center -50\",\"spin_text_start\":\"top 50%\",\"spin_text_end\":\"bottom 30%\",\"spin_text_toggle_action\":\"play none none reverse\",\"aae_anim_s_cus\":\"top top\",\"aae_anim_e_cus\":\"bottom top\",\"wcf_a_transform_origin\":\"top center -50\",\"aae_ani_custom_props\":[],\"wcf_advanced_tooltip_content\":\"I am a tooltip\",\"__globals__\":{\"typography_typography\":\"globals\\/typography?id=babc1c6\",\"title_color\":\"globals\\/colors?id=a25c371\"},\"header_size\":\"h6\"},\"elements\":[],\"widgetType\":\"heading\"},{\"id\":\"55f1b21\",\"elType\":\"widget\",\"settings\":{\"icon_list\":[{\"text\":\"+91 93308 93308\",\"selected_icon\":{\"value\":\"fas fa-phone-alt\",\"library\":\"fa-solid\"},\"_id\":\"1a28a0c\",\"link\":{\"url\":\"tel:9193308 93308\",\"is_external\":\"\",\"nofollow\":\"\",\"custom_attributes\":\"\"}},{\"text\":\"info@notapetbottle.com\",\"selected_icon\":{\"value\":\"fas fa-mail-bulk\",\"library\":\"fa-solid\"},\"_id\":\"1488003\",\"link\":{\"url\":\"mailto:info@notapetbottle.com\",\"is_external\":\"\",\"nofollow\":\"\",\"custom_attributes\":\"\"}},{\"text\":\"Unit No.-582, Vegas Mall, Sector -14, Dwarka, New Delhi-110074\",\"selected_icon\":{\"value\":\"fas fa-map-marker-alt\",\"library\":\"fa-solid\"},\"_id\":\"60cbf56\"}],\"space_between\":{\"unit\":\"px\",\"size\":13,\"sizes\":[]},\"icon_typography_typography\":\"custom\",\"icon_typography_font_family\":\"Roboto Slab\",\"icon_typography_font_weight\":\"600\",\"aae_anim_s_cus\":\"top top\",\"aae_anim_e_cus\":\"bottom top\",\"wcf_a_transform_origin\":\"top center -50\",\"aae_ani_custom_props\":[],\"__globals__\":{\"icon_typography_typography\":\"\",\"text_color\":\"globals\\/colors?id=8a62a19\"},\"icon_typography_font_size\":{\"unit\":\"px\",\"size\":14,\"sizes\":[]}},\"elements\":[],\"widgetType\":\"icon-list\"}],\"isInner\":true}],\"isInner\":false},{\"id\":\"7adfc58\",\"elType\":\"container\",\"settings\":{\"flex_direction\":\"row\",\"flex_gap\":{\"unit\":\"px\",\"size\":0,\"column\":\"0\",\"row\":\"0\"},\"aae_anim_s_cus\":\"top top\",\"aae_anim_e_cus\":\"bottom top\",\"wcf_a_transform_origin\":\"top center -50\",\"aae_ani_custom_props\":[],\"wcf_pin_area_start_custom\":\"top top\",\"wcf_pin_area_end_custom\":\"bottom top\",\"aae_header_sticky_start_position\":300,\"wcf_enable_cursor_hover_effect_text\":\"View\",\"wcf_advanced_tooltip_content\":\"I am a tooltip\",\"content_width\":\"full\",\"width\":{\"unit\":\"%\",\"size\":95,\"sizes\":[]},\"background_background\":\"classic\",\"background_color\":\"#02010100\",\"padding\":{\"unit\":\"px\",\"top\":\"26\",\"right\":\"26\",\"bottom\":\"26\",\"left\":\"26\",\"isLinked\":true},\"padding_mobile\":{\"unit\":\"px\",\"top\":\"10\",\"right\":\"10\",\"bottom\":\"10\",\"left\":\"10\",\"isLinked\":true}},\"elements\":[{\"id\":\"68cb835\",\"elType\":\"container\",\"settings\":{\"flex_direction\":\"column\",\"content_width\":\"full\",\"width\":{\"unit\":\"%\",\"size\":100},\"flex_justify_content\":\"flex-start\",\"aae_anim_s_cus\":\"top top\",\"aae_anim_e_cus\":\"bottom top\",\"wcf_a_transform_origin\":\"top center -50\",\"aae_ani_custom_props\":[],\"wcf_pin_area_start_custom\":\"top top\",\"wcf_pin_area_end_custom\":\"bottom top\",\"aae_header_sticky_start_position\":300,\"wcf_enable_cursor_hover_effect_text\":\"View\",\"wcf_advanced_tooltip_content\":\"I am a tooltip\",\"flex_align_items\":\"flex-start\",\"flex_gap\":{\"column\":\"20\",\"row\":\"20\",\"isLinked\":true,\"unit\":\"px\",\"size\":20},\"padding\":{\"unit\":\"px\",\"top\":\"10\",\"right\":\"10\",\"bottom\":\"10\",\"left\":\"10\",\"isLinked\":false},\"padding_mobile\":{\"unit\":\"px\",\"top\":\"10\",\"right\":\"10\",\"bottom\":\"10\",\"left\":\"10\",\"isLinked\":true}},\"elements\":[{\"id\":\"53bf8fc\",\"elType\":\"widget\",\"settings\":{\"title\":\"Not A Pet Bottle.\",\"header_size\":\"p\",\"typography_typography\":\"custom\",\"typography_font_family\":\"Inter Tight\",\"typography_font_size\":{\"unit\":\"vw\",\"size\":10,\"sizes\":[]},\"typography_font_weight\":\"800\",\"__globals__\":{\"typography_typography\":\"\",\"title_color\":\"globals\\/colors?id=8a62a19\"},\"aae_anim_txt_s_cus\":\"top top\",\"aae_anim_txt_e_cus\":\"bottom top\",\"aae_anim_invert_s\":\"top 85%\",\"aae_anim_invert_e\":\"bottom center\",\"text_transform_origin\":\"top center -50\",\"spin_text_start\":\"top 50%\",\"spin_text_end\":\"bottom 30%\",\"spin_text_toggle_action\":\"play none none reverse\",\"typography_font_size_mobile\":{\"unit\":\"px\",\"size\":65,\"sizes\":[]},\"_element_width_mobile\":\"inherit\",\"aae_anim_s_cus\":\"top top\",\"aae_anim_e_cus\":\"bottom top\",\"wcf_a_transform_origin\":\"top center -50\",\"aae_ani_custom_props\":[],\"typography_font_size_tablet\":{\"unit\":\"vw\",\"size\":\"\",\"sizes\":[]}},\"elements\":[],\"widgetType\":\"heading\"}],\"isInner\":true}],\"isInner\":false},{\"id\":\"ba7e9c7\",\"elType\":\"container\",\"settings\":{\"flex_direction\":\"column\",\"content_width\":\"full\",\"aae_anim_s_cus\":\"top top\",\"aae_anim_e_cus\":\"bottom top\",\"wcf_a_transform_origin\":\"top center -50\",\"aae_ani_custom_props\":[],\"wcf_pin_area_start_custom\":\"top top\",\"wcf_pin_area_end_custom\":\"bottom top\",\"aae_header_sticky_start_position\":300,\"wcf_enable_cursor_hover_effect_text\":\"View\",\"wcf_advanced_tooltip_content\":\"I am a tooltip\"},\"elements\":[{\"id\":\"1be9e24\",\"elType\":\"widget\",\"settings\":{\"text\":\"Divider\",\"color\":\"#7A7A7A45\",\"aae_anim_s_cus\":\"top top\",\"aae_anim_e_cus\":\"bottom top\",\"wcf_a_transform_origin\":\"top center -50\",\"aae_ani_custom_props\":[],\"wcf_advanced_tooltip_content\":\"I am a tooltip\",\"__globals__\":{\"color\":\"\"}},\"elements\":[],\"widgetType\":\"divider\"}],\"isInner\":false},{\"id\":\"8c07c9f\",\"elType\":\"container\",\"settings\":{\"flex_direction\":\"row\",\"content_width\":\"full\",\"width\":{\"unit\":\"%\",\"size\":90,\"sizes\":[]},\"flex_justify_content\":\"space-between\",\"aae_anim_s_cus\":\"top top\",\"aae_anim_e_cus\":\"bottom top\",\"wcf_a_transform_origin\":\"top center -50\",\"aae_ani_custom_props\":[],\"wcf_pin_area_start_custom\":\"top top\",\"wcf_pin_area_end_custom\":\"bottom top\",\"aae_header_sticky_start_position\":300,\"wcf_enable_cursor_hover_effect_text\":\"View\",\"wcf_advanced_tooltip_content\":\"I am a tooltip\",\"flex_justify_content_mobile\":\"center\",\"flex_align_items_mobile\":\"center\"},\"elements\":[{\"id\":\"01c79d2\",\"elType\":\"widget\",\"settings\":{\"title\":\"\\u00a9 2026 \\/ Not a PET Bottle. All rights reserved.\",\"header_size\":\"p\",\"aae_anim_txt_s_cus\":\"top top\",\"aae_anim_txt_e_cus\":\"bottom top\",\"aae_anim_invert_s\":\"top 85%\",\"aae_anim_invert_e\":\"bottom center\",\"text_transform_origin\":\"top center -50\",\"spin_text_start\":\"top 50%\",\"spin_text_end\":\"bottom 30%\",\"spin_text_toggle_action\":\"play none none reverse\",\"typography_typography\":\"custom\",\"typography_font_family\":\"JetBrains Mono\",\"typography_font_size\":{\"unit\":\"px\",\"size\":11,\"sizes\":[]},\"typography_text_transform\":\"uppercase\",\"typography_letter_spacing\":{\"unit\":\"em\",\"size\":0.14,\"sizes\":[]},\"aae_anim_s_cus\":\"top top\",\"aae_anim_e_cus\":\"bottom top\",\"wcf_a_transform_origin\":\"top center -50\",\"aae_ani_custom_props\":[],\"wcf_advanced_tooltip_content\":\"I am a tooltip\",\"__globals__\":{\"typography_typography\":\"\"},\"align_mobile\":\"center\",\"typography_line_height_mobile\":{\"unit\":\"em\",\"size\":1.6,\"sizes\":[]}},\"elements\":[],\"widgetType\":\"heading\"},{\"id\":\"b647919\",\"elType\":\"widget\",\"settings\":{\"title\":\"Because the Earth matters more.\",\"header_size\":\"p\",\"aae_anim_txt_s_cus\":\"top top\",\"aae_anim_txt_e_cus\":\"bottom top\",\"aae_anim_invert_s\":\"top 85%\",\"aae_anim_invert_e\":\"bottom center\",\"text_transform_origin\":\"top center -50\",\"spin_text_start\":\"top 50%\",\"spin_text_end\":\"bottom 30%\",\"spin_text_toggle_action\":\"play none none reverse\",\"typography_typography\":\"custom\",\"typography_font_family\":\"JetBrains Mono\",\"typography_font_size\":{\"unit\":\"px\",\"size\":11,\"sizes\":[]},\"typography_letter_spacing\":{\"unit\":\"em\",\"size\":0.14,\"sizes\":[]},\"aae_anim_s_cus\":\"top top\",\"aae_anim_e_cus\":\"bottom top\",\"wcf_a_transform_origin\":\"top center -50\",\"aae_ani_custom_props\":[],\"wcf_advanced_tooltip_content\":\"I am a tooltip\",\"__globals__\":{\"typography_typography\":\"\"},\"align_mobile\":\"center\",\"typography_font_weight\":\"600\"},\"elements\":[],\"widgetType\":\"heading\"}],\"isInner\":false}]",
+  "_elementor_page_settings": null,
+  "_elementor_conditions": [
+   "include/general"
+  ]
+ },
+ "permalink_template": "https://www.notapetbottle.com/?elementor_library=elementor-footer-113",
+ "generated_slug": "main-footer",
+ "class_list": [
+  "post-113",
+  "elementor_library",
+  "type-elementor_library",
+  "status-publish",
+  "hentry"
+ ],
+ "acf": [],
+ "_links": {
+  "self": [
+   {
+    "href": "https://www.notapetbottle.com/wp-json/wp/v2/elementor_library/113",
+    "targetHints": {
+     "allow": [
+      "GET",
+      "POST",
+      "PUT",
+      "PATCH",
+      "DELETE"
+     ]
+    }
+   }
+  ],
+  "collection": [
+   {
+    "href": "https://www.notapetbottle.com/wp-json/wp/v2/elementor_library"
+   }
+  ],
+  "about": [
+   {
+    "href": "https://www.notapetbottle.com/wp-json/wp/v2/types/elementor_library"
+   }
+  ],
+  "author": [
+   {
+    "embeddable": true,
+    "href": "https://www.notapetbottle.com/wp-json/wp/v2/users/1"
+   }
+  ],
+  "version-history": [
+   {
+    "count": 33,
+    "href": "https://www.notapetbottle.com/wp-json/wp/v2/elementor_library/113/revisions"
+   }
+  ],
+  "predecessor-version": [
+   {
+    "id": 3203,
+    "href": "https://www.notapetbottle.com/wp-json/wp/v2/elementor_library/113/revisions/3203"
+   }
+  ],
+  "wp:attachment": [
+   {
+    "href": "https://www.notapetbottle.com/wp-json/wp/v2/media?parent=113"
+   }
+  ],
+  "wp:action-publish": [
+   {
+    "href": "https://www.notapetbottle.com/wp-json/wp/v2/elementor_library/113"
+   }
+  ],
+  "wp:action-unfiltered-html": [
+   {
+    "href": "https://www.notapetbottle.com/wp-json/wp/v2/elementor_library/113"
+   }
+  ],
+  "wp:action-assign-author": [
+   {
+    "href": "https://www.notapetbottle.com/wp-json/wp/v2/elementor_library/113"
+   }
+  ],
+  "curies": [
+   {
+    "name": "wp",
+    "href": "https://api.w.org/{rel}",
+    "templated": true
+   }
+  ]
+ }
+}

@@ -1,0 +1,144 @@
+{
+ "id": 1305,
+ "date": "2026-06-23T11:48:31",
+ "date_gmt": "2026-06-23T06:18:31",
+ "guid": {
+  "rendered": "https://www.notapetbottle.com/?post_type=elementor_library&#038;p=1305",
+  "raw": "https://www.notapetbottle.com/?post_type=elementor_library&#038;p=1305"
+ },
+ "modified": "2026-09-14T14:09:38",
+ "modified_gmt": "2026-09-14T08:39:38",
+ "password": "",
+ "slug": "lead-form",
+ "status": "publish",
+ "type": "elementor_library",
+ "link": "https://www.notapetbottle.com/?elementor_library=lead-form",
+ "title": {
+  "raw": "Lead Form",
+  "rendered": "Lead Form"
+ },
+ "author": 1,
+ "featured_media": 0,
+ "template": "",
+ "meta": {
+  "_acf_changed": false,
+  "_joinchat": [],
+  "_elementor_edit_mode": "builder",
+  "_elementor_template_type": "popup",
+  "_elementor_data": "[{\"id\":\"2dd91c3\",\"elType\":\"container\",\"settings\":{\"flex_direction\":\"column\",\"aae_anim_s_cus\":\"top top\",\"aae_anim_e_cus\":\"bottom top\",\"wcf_a_transform_origin\":\"top center -50\",\"aae_ani_custom_props\":[],\"wcf_pin_area_start_custom\":\"top top\",\"wcf_pin_area_end_custom\":\"bottom top\",\"aae_header_sticky_start_position\":300,\"wcf_enable_cursor_hover_effect_text\":\"View\",\"padding\":{\"unit\":\"px\",\"top\":\"50\",\"right\":\"30\",\"bottom\":\"30\",\"left\":\"30\",\"isLinked\":false}},\"elements\":[{\"id\":\"35e8e4b\",\"elType\":\"widget\",\"settings\":{\"title\":\"Looking for a Better Bottle?\\n\",\"aae_anim_txt_s_cus\":\"top top\",\"aae_anim_txt_e_cus\":\"bottom top\",\"aae_anim_invert_s\":\"top 85%\",\"aae_anim_invert_e\":\"bottom center\",\"text_transform_origin\":\"top center -50\",\"spin_text_start\":\"top 50%\",\"spin_text_end\":\"bottom 30%\",\"spin_text_toggle_action\":\"play none none reverse\",\"align\":\"center\",\"aae_anim_s_cus\":\"top top\",\"aae_anim_e_cus\":\"bottom top\",\"wcf_a_transform_origin\":\"top center -50\",\"aae_ani_custom_props\":[]},\"elements\":[],\"widgetType\":\"heading\"},{\"id\":\"e3b3799\",\"elType\":\"widget\",\"settings\":{\"shortcode\":\"[gravityform id=\\\"1\\\" title=\\\"false\\\" ajax=\\\"true\\\"]\",\"_padding\":{\"unit\":\"px\",\"top\":\"0\",\"right\":\"30\",\"bottom\":\"30\",\"left\":\"30\",\"isLinked\":false},\"aae_anim_s_cus\":\"top top\",\"aae_anim_e_cus\":\"bottom top\",\"wcf_a_transform_origin\":\"top center -50\",\"aae_ani_custom_props\":[]},\"elements\":[],\"widgetType\":\"shortcode\"}],\"isInner\":false}]",
+  "_elementor_page_settings": {
+   "width": {
+    "unit": "px",
+    "size": 547,
+    "sizes": []
+   },
+   "width_mobile": {
+    "unit": "px",
+    "size": 314,
+    "sizes": []
+   },
+   "background_background": "classic",
+   "background_color": "#FAF8F4",
+   "border_radius": {
+    "unit": "px",
+    "top": "20",
+    "right": "20",
+    "bottom": "20",
+    "left": "20",
+    "isLinked": true
+   },
+   "border_radius_mobile": {
+    "unit": "px",
+    "top": "20",
+    "right": "20",
+    "bottom": "20",
+    "left": "20",
+    "isLinked": true
+   }
+  },
+  "_elementor_conditions": [
+   "include/general"
+  ]
+ },
+ "permalink_template": "https://www.notapetbottle.com/?elementor_library=lead-form",
+ "generated_slug": "lead-form",
+ "class_list": [
+  "post-1305",
+  "elementor_library",
+  "type-elementor_library",
+  "status-publish",
+  "hentry"
+ ],
+ "acf": [],
+ "_links": {
+  "self": [
+   {
+    "href": "https://www.notapetbottle.com/wp-json/wp/v2/elementor_library/1305",
+    "targetHints": {
+     "allow": [
+      "GET",
+      "POST",
+      "PUT",
+      "PATCH",
+      "DELETE"
+     ]
+    }
+   }
+  ],
+  "collection": [
+   {
+    "href": "https://www.notapetbottle.com/wp-json/wp/v2/elementor_library"
+   }
+  ],
+  "about": [
+   {
+    "href": "https://www.notapetbottle.com/wp-json/wp/v2/types/elementor_library"
+   }
+  ],
+  "author": [
+   {
+    "embeddable": true,
+    "href": "https://www.notapetbottle.com/wp-json/wp/v2/users/1"
+   }
+  ],
+  "version-history": [
+   {
+    "count": 18,
+    "href": "https://www.notapetbottle.com/wp-json/wp/v2/elementor_library/1305/revisions"
+   }
+  ],
+  "predecessor-version": [
+   {
+    "id": 2544,
+    "href": "https://www.notapetbottle.com/wp-json/wp/v2/elementor_library/1305/revisions/2544"
+   }
+  ],
+  "wp:attachment": [
+   {
+    "href": "https://www.notapetbottle.com/wp-json/wp/v2/media?parent=1305"
+   }
+  ],
+  "wp:action-publish": [
+   {
+    "href": "https://www.notapetbottle.com/wp-json/wp/v2/elementor_library/1305"
+   }
+  ],
+  "wp:action-unfiltered-html": [
+   {
+    "href": "https://www.notapetbottle.com/wp-json/wp/v2/elementor_library/1305"
+   }
+  ],
+  "wp:action-assign-author": [
+   {
+    "href": "https://www.notapetbottle.com/wp-json/wp/v2/elementor_library/1305"
+   }
+  ],
+  "curies": [
+   {
+    "name": "wp",
+    "href": "https://api.w.org/{rel}",
+    "templated": true
+   }
+  ]
+ }
+}
