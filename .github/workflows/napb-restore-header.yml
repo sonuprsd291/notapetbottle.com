@@ -1,0 +1,51 @@
+name: notapetbottle.com restore hello-elementor header.php (clean copy)
+
+# WRITES ONE FILE TO THE LIVE SITE: wp-content/themes/hello-elementor/header.php,
+# taken from the official wordpress.org hello-elementor 3.5.1 package. Runs only when
+# .napb-restore-header-trigger changes on this branch.
+on:
+  push:
+    branches: [claude/project-thread-shin0s]
+    paths: [.napb-restore-header-trigger]
+
+concurrency:
+  group: napb-ftp-write
+  cancel-in-progress: false
+
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      FTP_USER: ${{ secrets.NAPB_FTP_USERNAME }}
+      LFTP_PASSWORD: ${{ secrets.NAPB_FTP_PASSWORD }}
+      NAPB_FTP_SERVER: ${{ secrets.NAPB_FTP_SERVER }}
+    steps:
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp unzip php-cli
+      - name: Get clean theme 3.5.1 from wordpress.org
+        run: |
+          curl -fsSL -o t.zip https://downloads.wordpress.org/theme/hello-elementor.3.5.1.zip
+          unzip -q t.zip
+          grep -i '^Version' hello-elementor/style.css
+          php -l hello-elementor/header.php
+          sha256sum hello-elementor/header.php
+          cat hello-elementor/header.php
+      - name: Upload header.php (only if missing on server)
+        run: |
+          cat > base.lftp <<'LFTP'
+          set ftp:ssl-force true
+          set ftp:ssl-protect-data true
+          set ssl:verify-certificate no
+          set net:max-retries 3
+          set net:timeout 30
+          LFTP
+          S="${NAPB_FTP_SERVER:-91.108.107.204}"
+          lftp -c "open --env-password -u \"$FTP_USER\" \"$S\"; source base.lftp; cls -l wp-content/themes/hello-elementor/" | tee listing.txt
+          if grep -qE '(^| )header\.php$' listing.txt; then echo "header.php already exists; not overwriting"; exit 1; fi
+          lftp -c "open --env-password -u \"$FTP_USER\" \"$S\"; source base.lftp; put hello-elementor/header.php -o wp-content/themes/hello-elementor/header.php; cls -l wp-content/themes/hello-elementor/header.php"
+      - name: Check live site
+        run: |
+          sleep 5
+          curl -fsSL -A 'Mozilla/5.0' "https://www.notapetbottle.com/?nocache=$(date +%s)" -o home.html
+          grep -c 'data-elementor-type="header"' home.html || true
+          grep -c 'id="headerimg"' home.html || true
