@@ -55,3 +55,19 @@ with open('out/pages.csv', 'w', newline='') as f:
         w.writerow([p['id'], p['date'], p['modified'], p['status'], p['author'], p['slug'], p['title'].get('raw', '')])
 settings, _ = get('/wp/v2/settings')
 json.dump({k: settings.get(k) for k in ['title', 'url', 'email', 'default_category', 'posts_per_page']} if isinstance(settings, dict) else settings, open('out/settings.json', 'w'), indent=1)
+
+# --- extra read-only checks ---
+extra = {}
+s2, _ = get('/wp/v2/settings')
+extra['timezone'] = s2.get('timezone') if isinstance(s2, dict) else s2
+extra['gmt_offset'] = s2.get('gmt_offset') if isinstance(s2, dict) else None
+for u in (users if isinstance(users, list) else []):
+    ap, _ = get(f"/wp/v2/users/{u['id']}/application-passwords")
+    extra[f"app_passwords_user_{u['id']}"] = [{k: a.get(k) for k in ('uuid', 'name', 'created', 'last_used', 'last_ip')} for a in ap] if isinstance(ap, list) else ap
+latest, _ = get('/wp/v2/posts?context=edit&status=publish,future,draft,pending,private&per_page=10&orderby=date&order=desc&_fields=id,date,date_gmt,modified_gmt,status,author,slug')
+extra['latest_posts'] = latest
+trash, th = get('/wp/v2/posts?status=trash&per_page=100&context=edit&_fields=id,date_gmt,slug,title')
+extra['trash_count'] = th.get('X-WP-Total') if th else trash
+extra['trash_sample'] = [{'id': t['id'], 'date_gmt': t['date_gmt'], 'slug': t['slug']} for t in trash][:100] if isinstance(trash, list) else trash
+json.dump(extra, open('out/extra.json', 'w'), indent=1, default=str)
+print(json.dumps({k: v for k, v in extra.items() if k != 'trash_sample'}, indent=1, default=str)[:6000])
