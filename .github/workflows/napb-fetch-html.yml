@@ -1,0 +1,30 @@
+name: notapetbottle.com fetch public HTML + CSS (read-only)
+on:
+  push:
+    branches: [claude/project-thread-shin0s]
+    paths: [.napb-fetch-trigger]
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - run: |
+          mkdir -p out/css && cd out
+          UA='Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 Chrome/131 Safari/537.36'
+          for p in "home:/" "contact:/contact/" "impact:/impact/" "our-products:/our-products/" "material:/material/" "guide:/guide/"; do
+            n=${p%%:*}; u=${p#*:}
+            curl -fsSL -A "$UA" "https://www.notapetbottle.com${u}?nocache=$(date +%s)" -o "$n.html" && echo "$n $(wc -c < $n.html)"
+          done
+          grep -ohE 'https://www\.notapetbottle\.com/wp-content/[^"'"'"' ]+\.css[^"'"'"' ]*' *.html | sed 's/&#038;/\&/g; s/&amp;/\&/g' | sort -u > css-urls.txt
+          cat css-urls.txt
+          while read -r u; do f=$(echo "$u" | sed 's#https://www.notapetbottle.com/##; s#?.*##; s#/#__#g'); curl -fsSL -A "$UA" "$u" -o "css/$f" || true; done < css-urls.txt
+          ls -la css | head -50
+      - env:
+          TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          cd out && git init -q && git checkout -q -b wp-html && git add -A -f
+          git -c user.name=fetch -c user.email=fetch@users.noreply.github.com commit -qm "HTML $(date -u +%FT%TZ)"
+          git push -q -f "https://x-access-token:${TOKEN}@github.com/${REPO}.git" wp-html
