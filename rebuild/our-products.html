@@ -1,0 +1,1431 @@
+<!-- wp:html -->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Inter+Tight:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@300;400;500;600;700;800;900&family=Roboto:wght@300;400;500;600;700;800;900&family=Roboto+Slab:wght@300;400;500;600;700;800;900&display=swap');
+.site-main:has(.napb-el) .page-header{display:none}
+.site-main:has(.napb-el),.site-main:has(.napb-el) .page-content{max-width:none!important;width:100%!important;padding:0!important;margin:0!important}
+.napb-el .wp-block-group{box-sizing:border-box}
+:where(.napb-el .wp-block-group)>*{margin-block-start:0}
+.napb-el figure.wp-block-image{margin:0}
+*{box-sizing:border-box}
+[data-wcf-wrapper-link]{cursor:pointer}
+@keyframes cssload-loader{0%{transform:rotate(0)}100%,50%{transform:rotate(180deg)}}
+@keyframes bubblingG{0%{width:10px;height:10px;background-color:var(--color,#000);transform:translateY(0)}100%{width:23px;height:23px;background-color:var(--color2,#fff);transform:translateY(-20px)}}
+@keyframes load{0%,100%{top:4.5rem}70%{top:1.125rem}90%,95%{top:0}}
+@keyframes cssload-part-anim{0%{transform:translate3d(-10px,-10px,0)}100%{transform:translate3d(10px,10px,0)}}
+@keyframes cssload-upDown{from{transform:translateY(19px)}to{transform:translateY(-19px)}}
+@keyframes cssload-upDown2{from{transform:translateY(29px)}to{transform:translateY(-19px)}}
+#wcf-aae-global--popup-js{position:fixed;left:-1px;top:0;height:100%;width:100%;display:flex;align-items:center;justify-content:center;background-color:rgba(11,11,11,.9);transform:scaleY(0) translateX(-100%);opacity:0;visibility:hidden;transform-origin:center;z-index:5;overflow-y:auto}
+.elementor-widget-text-editor li{margin-left:20px;line-height:1.6;list-style:inherit}
+.elementor-widget-text-editor li:not(:last-child){margin-bottom:10px}
+.elementor-widget-text-editor{line-height:1.6}
+[class*=" icon-wcf-"], [class^=icon-wcf-]{font-family:wcf-icon!important;speak:never;font-style:normal;font-weight:400;font-variant:normal;text-transform:none;line-height:1;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+.wcf-starter-animations-scale-up > *{transform: scale(var(--wcf-scale-start, 0.6));
+  opacity: var(--wcf-scale-opacity, 0);
+  transform-origin: var(--wcf-scale-origin, center);}
+[class*=wcf-starter-animations-text-char] > *{display: inline-block;}
+[class*=wcf-starter-animations-text-char] > * span{display: inline-block;
+  opacity: 0;
+  transform: translate(var(--wcf-char-x, -150px), var(--wcf-char-y, 0)) rotate(var(--wcf-char-rotate, -180deg)) scale(var(--wcf-char-scale, 2));
+  animation-delay: calc(var(--wcf-stagger, 0.05s) * var(--i));
+  will-change: transform, opacity;}
+button{cursor:pointer}
+@keyframes wcf_animation_float{0%{transform:translatey(0)}50%{transform:translatey(-20px)}100%{transform:translatey(0)}}
+@keyframes wcf_animation_float_x{0%{transform:translatex(0)}50%{transform:translatex(-20px)}100%{transform:translatex(0)}}
+@keyframes wcf_animation_spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+@keyframes wcf_animation_scale{from{transform:scale(1)}to{transform:scale(.8)}}
+@keyframes wcf_animation_wiggle{0%,7%{transform:rotateZ(0)}15%{transform:rotateZ(-15deg)}20%{transform:rotateZ(10deg)}25%{transform:rotateZ(-10deg)}30%{transform:rotateZ(6deg)}35%{transform:rotateZ(-4deg)}100%,40%{transform:rotateZ(0)}}
+@keyframes mask_animation{from{-webkit-mask-position:0 0;mask-position:0 0}to{-webkit-mask-position:100% 0;mask-position:100% 0}}
+.elementor *, .elementor :after, .elementor :before{box-sizing:border-box}
+.elementor a{box-shadow:none;text-decoration:none}
+.elementor hr{background-color:transparent;margin:0}
+.elementor img{border:none;border-radius:0;box-shadow:none;height:auto;max-width:100%}
+.elementor .elementor-widget:not(.elementor-widget-text-editor):not(.elementor-widget-theme-post-content) figure{margin:0}
+.elementor embed, .elementor iframe, .elementor object, .elementor video{border:none;line-height:1;margin:0;max-width:100%;width:100%}
+.elementor-element{--flex-direction:initial;--flex-wrap:initial;--justify-content:initial;--align-items:initial;--align-content:initial;--gap:initial;--flex-basis:initial;--flex-grow:initial;--flex-shrink:initial;--order:initial;--align-self:initial;align-self:var(--align-self);flex-basis:var(--flex-basis);flex-grow:var(--flex-grow);flex-shrink:var(--flex-shrink);order:var(--order)}
+.elementor-element:where(.e-con-full,.elementor-widget){align-content:var(--align-content);align-items:var(--align-items);flex-direction:var(--flex-direction);flex-wrap:var(--flex-wrap);gap:var(--row-gap) var(--column-gap);justify-content:var(--justify-content)}
+.elementor-widget{position:relative}
+.elementor-widget:not(:last-child){margin-block-end:var(--kit-widget-spacing,20px)}
+.elementor-widget:not(:last-child).elementor-widget__width-initial{margin-block-end:0}
+.e-con{--border-radius:0;--border-top-width:0px;--border-right-width:0px;--border-bottom-width:0px;--border-left-width:0px;--border-style:initial;--border-color:initial;--container-widget-width:100%;--container-widget-height:initial;--container-widget-flex-grow:0;--container-widget-align-self:initial;--content-width:min(100%,var(--container-max-width,1140px));--width:100%;--min-height:initial;--height:auto;--text-align:initial;--margin-top:0px;--margin-right:0px;--margin-bottom:0px;--margin-left:0px;--padding-top:var(--container-default-padding-top,10px);--padding-right:var(--container-default-padding-right,10px);--padding-bottom:var(--container-default-padding-bottom,10px);--padding-left:var(--container-default-padding-left,10px);--position:relative;--z-index:revert;--overflow:visible;--gap:var(--widgets-spacing,20px);--row-gap:var(--widgets-spacing-row,20px);--column-gap:var(--widgets-spacing-column,20px);--overlay-mix-blend-mode:initial;--overlay-opacity:1;--overlay-transition:0.3s;--e-con-grid-template-columns:repeat(3,1fr);--e-con-grid-template-rows:repeat(2,1fr);border-radius:var(--border-radius);height:var(--height);min-height:var(--min-height);min-width:0;overflow:var(--overflow);position:var(--position);width:var(--width);z-index:var(--z-index);--flex-wrap-mobile:wrap}
+.e-con:where(:not(.e-div-block-base)){transition:background var(--background-transition,.3s),border var(--border-transition,.3s),box-shadow var(--border-transition,.3s),transform var(--e-con-transform-transition-duration,.4s)}
+.e-con{--margin-block-start:var(--margin-top);--margin-block-end:var(--margin-bottom);--margin-inline-start:var(--margin-left);--margin-inline-end:var(--margin-right);--padding-inline-start:var(--padding-left);--padding-inline-end:var(--padding-right);--padding-block-start:var(--padding-top);--padding-block-end:var(--padding-bottom);--border-block-start-width:var(--border-top-width);--border-block-end-width:var(--border-bottom-width);--border-inline-start-width:var(--border-left-width);--border-inline-end-width:var(--border-right-width)}
+.e-con{margin-block-end:var(--margin-block-end);margin-block-start:var(--margin-block-start);margin-inline-end:var(--margin-inline-end);margin-inline-start:var(--margin-inline-start);padding-inline-end:var(--padding-inline-end);padding-inline-start:var(--padding-inline-start)}
+.e-con.e-flex{--flex-direction:column;--flex-basis:auto;--flex-grow:0;--flex-shrink:1;flex:var(--flex-grow) var(--flex-shrink) var(--flex-basis)}
+.e-con-full, .e-con>.e-con-inner{padding-block-end:var(--padding-block-end);padding-block-start:var(--padding-block-start);text-align:var(--text-align)}
+.e-con-full.e-flex, .e-con.e-flex>.e-con-inner{flex-direction:var(--flex-direction)}
+.e-con, .e-con>.e-con-inner{display:var(--display)}
+.e-con.e-grid{--grid-justify-content:start;--grid-align-content:start;--grid-auto-flow:row}
+.e-con.e-grid, .e-con.e-grid>.e-con-inner{align-content:var(--grid-align-content);align-items:var(--align-items);grid-auto-flow:var(--grid-auto-flow);grid-template-columns:var(--e-con-grid-template-columns);grid-template-rows:var(--e-con-grid-template-rows);justify-content:var(--grid-justify-content);justify-items:var(--justify-items)}
+.e-con-boxed.e-flex{align-content:normal;align-items:normal;flex-direction:column;flex-wrap:nowrap;justify-content:normal}
+.e-con-boxed.e-grid{grid-template-columns:1fr;grid-template-rows:1fr;justify-items:legacy}
+.e-con-boxed{gap:initial;text-align:initial}
+.e-con.e-flex>.e-con-inner{align-content:var(--align-content);align-items:var(--align-items);align-self:auto;flex-basis:auto;flex-grow:1;flex-shrink:1;flex-wrap:var(--flex-wrap);justify-content:var(--justify-content)}
+.e-con.e-grid>.e-con-inner{align-items:var(--align-items);justify-items:var(--justify-items)}
+.e-con>.e-con-inner{gap:var(--row-gap) var(--column-gap);height:100%;margin:0 auto;max-width:var(--content-width);padding-inline-end:0;padding-inline-start:0;width:100%}
+.e-con .elementor-widget.elementor-widget{margin-block-end:0}
+.e-con:before{border-block-end-width:var(--border-block-end-width);border-block-start-width:var(--border-block-start-width);border-color:var(--border-color);border-inline-end-width:var(--border-inline-end-width);border-inline-start-width:var(--border-inline-start-width);border-radius:var(--border-radius);border-style:var(--border-style);content:var(--background-overlay);display:block;height:max(100% + var(--border-top-width) + var(--border-bottom-width),100%);left:calc(0px - var(--border-left-width));mix-blend-mode:var(--overlay-mix-blend-mode);opacity:var(--overlay-opacity);position:absolute;top:calc(0px - var(--border-top-width));transition:var(--overlay-transition,.3s);width:max(100% + var(--border-left-width) + var(--border-right-width),100%)}
+.e-con:before{transition:background var(--overlay-transition,.3s),border-radius var(--border-transition,.3s),opacity var(--overlay-transition,.3s)}
+.e-con .elementor-widget{min-width:0}
+.e-con.e-con>.e-con-inner>.elementor-widget, .elementor.elementor .e-con>.elementor-widget{max-width:100%}
+.e-con .elementor-widget:not(:last-child){--kit-widget-spacing:0px}
+@media (max-width:767px){.e-con.e-flex{--width:100%;--flex-wrap:var(--flex-wrap-mobile)}}
+.elementor-element:where(:not(.e-con)):where(:not(.e-div-block-base)):not(:has(.elementor-widget-container)){transition:background .3s,border .3s,border-radius .3s,box-shadow .3s,transform var(--e-transform-transition-duration,.4s)}
+.elementor-heading-title{line-height:1;margin:0;padding:0}
+.elementor-button{background-color:#69727d;border-radius:3px;color:#fff;display:inline-block;fill:#fff;font-size:15px;line-height:1;padding:12px 24px;text-align:center;transition:all .3s}
+.elementor-button:focus, .elementor-button:hover, .elementor-button:visited{color:#fff}
+.elementor-button-content-wrapper{display:flex;flex-direction:row;gap:5px;justify-content:center}
+.elementor-button-icon{align-items:center;display:flex}
+.elementor-button-icon svg{height:auto;width:1em}
+.elementor-button-icon .e-font-icon-svg{height:1em}
+.elementor-button-text{display:inline-block}
+.elementor-button span{text-decoration:inherit}
+.elementor-widget-divider{--divider-border-style:none;--divider-border-width:1px;--divider-color:#0c0d0e;--divider-icon-size:20px;--divider-element-spacing:10px;--divider-pattern-height:24px;--divider-pattern-size:20px;--divider-pattern-url:none;--divider-pattern-repeat:repeat-x}
+.elementor-widget-divider .elementor-divider{display:flex}
+.elementor-widget-divider .elementor-divider-separator{direction:ltr;display:flex;margin:0}
+.elementor-widget-divider:not(.elementor-widget-divider--view-line_text):not(.elementor-widget-divider--view-line_icon) .elementor-divider-separator{border-block-start:var(--divider-border-width) var(--divider-border-style) var(--divider-color)}
+.e-con-inner>.elementor-widget-divider, .e-con>.elementor-widget-divider{width:var(--container-widget-width,100%);--flex-grow:var( --container-widget-flex-grow )}
+.elementor-widget-heading .elementor-heading-title[class*=elementor-size-]>a{color:inherit;font-size:inherit;line-height:inherit}
+.elementor-widget-icon-box .elementor-icon-box-wrapper{display:flex;flex-direction:column;text-align:center}
+.elementor-widget-icon-box .elementor-icon-box-content{flex-grow:1;width:100%}
+.elementor-widget-icon-box .elementor-icon-box-title a{color:inherit}
+.elementor-widget-icon-box .elementor-icon-box-description{margin:0}
+.elementor-widget-image{text-align:center}
+.elementor-widget-image a{display:inline-block}
+.elementor-widget-image img{display:inline-block;vertical-align:middle}
+.elementor-widget-n-accordion{--n-accordion-title-font-size:20px;--n-accordion-title-flex-grow:initial;--n-accordion-title-justify-content:initial;--n-accordion-title-icon-order:-1;--n-accordion-border-width:1px;--n-accordion-border-color:#d5d8dc;--n-accordion-border-style:solid;--n-accordion-item-title-flex-grow:initial;--n-accordion-item-title-space-between:0px;--n-accordion-item-title-distance-from-content:0px;--n-accordion-padding:10px;--n-accordion-border-radius:0px;--n-accordion-icon-size:15px;--n-accordion-title-normal-color:#1f2124;--n-accordion-title-hover-color:#1f2124;--n-accordion-title-active-color:#1f2124;--n-accordion-icon-normal-color:var(--n-accordion-title-normal-color);--n-accordion-icon-hover-color:var(--n-accordion-title-hover-color);--n-accordion-icon-active-color:var(--n-accordion-title-active-color);--n-accordion-icon-gap:0 10px;width:100%}
+.elementor-widget-n-accordion .e-n-accordion details>summary::-webkit-details-marker{display:none}
+.elementor-widget-n-accordion .e-n-accordion-item{display:flex;flex-direction:column;position:relative}
+.elementor-widget-n-accordion .e-n-accordion-item:not(:last-child){margin-block-end:var(--n-accordion-item-title-space-between)}
+:where(.elementor-widget-n-accordion .e-n-accordion-item>.e-con){border:var(--n-accordion-border-width) var(--n-accordion-border-style) var(--n-accordion-border-color)}
+.elementor-widget-n-accordion .e-n-accordion-item-title{align-items:center;border-color:var(--n-accordion-border-color);border-radius:var(--n-accordion-border-radius);border-style:var(--n-accordion-border-style);border-width:var(--n-accordion-border-width);color:var(--n-accordion-title-normal-color);cursor:pointer;display:flex;flex-direction:row;flex-grow:var(--n-menu-title-flex-grow);gap:var(--n-accordion-icon-gap);justify-content:var(--n-accordion-title-justify-content);list-style:none;padding:var(--n-accordion-padding)}
+.elementor-widget-n-accordion .e-n-accordion-item-title-header{display:flex}
+.elementor-widget-n-accordion .e-n-accordion-item-title-header h1, .elementor-widget-n-accordion .e-n-accordion-item-title-header h2, .elementor-widget-n-accordion .e-n-accordion-item-title-header h3, .elementor-widget-n-accordion .e-n-accordion-item-title-header h4, .elementor-widget-n-accordion .e-n-accordion-item-title-header h5, .elementor-widget-n-accordion .e-n-accordion-item-title-header h6, .elementor-widget-n-accordion .e-n-accordion-item-title-header p{margin-block-end:0;margin-block-start:0}
+.elementor-widget-n-accordion .e-n-accordion-item-title-text{align-items:center;font-size:var(--n-accordion-title-font-size)}
+.elementor-widget-n-accordion .e-n-accordion-item-title-icon{align-items:center;display:flex;flex-direction:row;order:var(--n-accordion-title-icon-order);position:relative;width:-moz-fit-content;width:fit-content}
+.elementor-widget-n-accordion .e-n-accordion-item-title-icon span{height:var(--n-accordion-icon-size);width:auto}
+.elementor-widget-n-accordion .e-n-accordion-item-title-icon span>i{color:var(--n-accordion-icon-normal-color);font-size:var(--n-accordion-icon-size)}
+.elementor-widget-n-accordion .e-n-accordion-item-title-icon span>svg{fill:var(--n-accordion-icon-normal-color);height:var(--n-accordion-icon-size)}
+.elementor-widget-n-accordion .e-n-accordion-item-title>span{cursor:pointer}
+.elementor-widget-n-accordion .e-n-accordion-item[open]>.e-n-accordion-item-title{color:var(--n-accordion-title-active-color);margin-block-end:var(--n-accordion-item-title-distance-from-content)}
+.elementor-widget-n-accordion .e-n-accordion-item[open]>.e-n-accordion-item-title .e-n-accordion-item-title-icon .e-opened{display:flex}
+.elementor-widget-n-accordion .e-n-accordion-item[open]>.e-n-accordion-item-title .e-n-accordion-item-title-icon .e-closed{display:none}
+.elementor-widget-n-accordion .e-n-accordion-item[open]>.e-n-accordion-item-title .e-n-accordion-item-title-icon span>i{color:var(--n-accordion-icon-active-color)}
+.elementor-widget-n-accordion .e-n-accordion-item[open]>.e-n-accordion-item-title .e-n-accordion-item-title-icon span>svg{fill:var(--n-accordion-icon-active-color)}
+.elementor-widget-n-accordion .e-n-accordion-item:not([open]) .e-con{display:none}
+.elementor-widget-n-accordion .e-n-accordion-item:not([open]):hover>.e-n-accordion-item-title{color:var(--n-accordion-title-hover-color)}
+.elementor-widget-n-accordion .e-n-accordion-item:not([open]):hover>.e-n-accordion-item-title .e-n-accordion-item-title-icon span>i{color:var(--n-accordion-icon-hover-color)}
+.elementor-widget-n-accordion .e-n-accordion-item:not([open]):hover>.e-n-accordion-item-title .e-n-accordion-item-title-icon span>svg{fill:var(--n-accordion-icon-hover-color)}
+.elementor-widget-n-accordion .e-n-accordion-item .e-n-accordion-item-title-icon .e-opened{display:none}
+.elementor-widget-n-accordion .e-n-accordion-item .e-n-accordion-item-title-icon .e-closed{display:flex}
+.elementor-widget-n-accordion .e-n-accordion-item .e-n-accordion-item-title-icon span>svg{fill:var(--n-accordion-icon-normal-color)}
+.elementor-widget-n-accordion .e-n-accordion-item .e-n-accordion-item-title-icon span>i{color:var(--n-accordion-icon-normal-color)}
+.elementor-widget-n-accordion .e-n-accordion-item>span{cursor:pointer}
+*, :after, :before{box-sizing:border-box}
+body{background-color:#fff;color:#333;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica Neue,Arial,Noto Sans,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-size:1rem;font-weight:400;line-height:1.5;margin:0;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:clip}
+h1, h2, h3, h4, h5, h6{color:inherit;font-family:inherit;font-weight:500;line-height:1.2;margin-block-end:1rem;margin-block-start:.5rem}
+h1{font-size:2.5rem}
+h2{font-size:2rem}
+h3{font-size:1.75rem}
+h4{font-size:1.5rem}
+h5{font-size:1.25rem}
+h6{font-size:1rem}
+p{margin-block-end:.9rem;margin-block-start:0}
+hr{box-sizing:content-box;height:0;overflow:visible}
+pre{font-family:monospace;font-size:1em;white-space:pre-wrap}
+a{background-color:transparent;color:#c36;text-decoration:none}
+a:active, a:hover{color:#336}
+a:not([href]):not([tabindex]), a:not([href]):not([tabindex]):focus, a:not([href]):not([tabindex]):hover{color:inherit;text-decoration:none}
+a:not([href]):not([tabindex]):focus{outline:0}
+abbr[title]{border-block-end:none;-webkit-text-decoration:underline dotted;text-decoration:underline dotted}
+b, strong{font-weight:bolder}
+code, kbd, samp{font-family:monospace;font-size:1em}
+small{font-size:80%}
+sub, sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}
+sub{bottom:-.25em}
+sup{top:-.5em}
+img{border-style:none;height:auto;max-width:100%}
+details{display:block}
+summary{display:list-item}
+figcaption{color:#333;font-size:16px;font-style:italic;font-weight:400;line-height:1.4}
+[hidden], template{display:none}
+@media print{*, :after, :before{background:transparent!important;box-shadow:none!important;color:#000!important;text-shadow:none!important}a, a:visited{text-decoration:underline}a[href]:after{content:" (" attr(href) ")"}abbr[title]:after{content:" (" attr(title) ")"}a[href^="#"]:after, a[href^="javascript:"]:after{content:""}pre{white-space:pre-wrap!important}blockquote, pre{-moz-column-break-inside:avoid;border:1px solid #ccc;break-inside:avoid}thead{display:table-header-group}img, tr{-moz-column-break-inside:avoid;break-inside:avoid}h2, h3, p{orphans:3;widows:3}h2, h3{-moz-column-break-after:avoid;break-after:avoid}}
+label{display:inline-block;line-height:1;vertical-align:middle}
+button, input, optgroup, select, textarea{font-family:inherit;font-size:1rem;line-height:1.5;margin:0}
+input[type=date], input[type=email], input[type=number], input[type=password], input[type=search], input[type=tel], input[type=text], input[type=time], input[type=url], select, textarea{border:1px solid #666;border-radius:3px;padding:.5rem 1rem;transition:all .3s;width:100%}
+input[type=date]:focus, input[type=email]:focus, input[type=number]:focus, input[type=password]:focus, input[type=search]:focus, input[type=tel]:focus, input[type=text]:focus, input[type=time]:focus, input[type=url]:focus, select:focus, textarea:focus{border-color:#333}
+button, input{overflow:visible}
+button, select{text-transform:none}
+[type=button], [type=reset], [type=submit], button{-webkit-appearance:button;width:auto}
+[type=button], [type=submit], button{background-color:transparent;border:1px solid #c36;border-radius:3px;color:#c36;display:inline-block;font-size:1rem;font-weight:400;padding:.5rem 1rem;text-align:center;transition:all .3s;-webkit-user-select:none;-moz-user-select:none;user-select:none;white-space:nowrap}
+[type=button]:focus, [type=button]:hover, [type=submit]:focus, [type=submit]:hover, button:focus, button:hover{background-color:#c36;color:#fff;text-decoration:none}
+[type=button]:not(:disabled), [type=submit]:not(:disabled), button:not(:disabled){cursor:pointer}
+fieldset{padding:.35em .75em .625em}
+legend{box-sizing:border-box;color:inherit;display:table;max-width:100%;padding:0;white-space:normal}
+progress{vertical-align:baseline}
+textarea{overflow:auto;resize:vertical}
+[type=checkbox], [type=radio]{box-sizing:border-box;padding:0}
+[type=number]::-webkit-inner-spin-button, [type=number]::-webkit-outer-spin-button{height:auto}
+[type=search]{-webkit-appearance:textfield;outline-offset:-2px}
+[type=search]::-webkit-search-decoration{-webkit-appearance:none}
+::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}
+select{display:block}
+table{background-color:transparent;border-collapse:collapse;border-spacing:0;font-size:.9em;margin-block-end:15px;width:100%}
+table td, table th{border:1px solid hsla(0,0%,50%,.502);line-height:1.5;padding:15px;vertical-align:top}
+table th{font-weight:700}
+table tfoot th, table thead th{font-size:1em}
+table caption+thead tr:first-child td, table caption+thead tr:first-child th, table colgroup+thead tr:first-child td, table colgroup+thead tr:first-child th, table thead:first-child tr:first-child td, table thead:first-child tr:first-child th{border-block-start:1px solid hsla(0,0%,50%,.502)}
+table tbody>tr:nth-child(odd)>td, table tbody>tr:nth-child(odd)>th{background-color:hsla(0,0%,50%,.071)}
+table tbody tr:hover>td, table tbody tr:hover>th{background-color:hsla(0,0%,50%,.102)}
+table tbody+tbody{border-block-start:2px solid hsla(0,0%,50%,.502)}
+@media (max-width:767px){table table{font-size:.8em}table table td, table table th{line-height:1.3;padding:7px}table table th{font-weight:400}}
+dd, dl, dt, li, ol, ul{background:transparent;border:0;font-size:100%;margin-block-end:0;margin-block-start:0;outline:0;vertical-align:baseline}
+[tabindex]:not([tabindex="-1"]):focus-visible, a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible{box-shadow:0 0 0 4px #fff;outline:2px solid #000;outline-offset:2px}
+[tabindex]:not([tabindex="-1"]):focus:not(:focus-visible), a:focus:not(:focus-visible), button:focus:not(:focus-visible), input:focus:not(:focus-visible), select:focus:not(:focus-visible), textarea:focus:not(:focus-visible){box-shadow:none;outline:none}
+.napb-kit{--e-global-color-primary:#6EC1E4;--e-global-color-secondary:#54595F;--e-global-color-text:#7A7A7A;--e-global-color-accent:#61CE70;--e-global-color-0114459:#F4F1EC;--e-global-color-daa5d36:#ECE7DE;--e-global-color-8a62a19:#0A0A0A;--e-global-color-a25c371:#1A1A1A;--e-global-color-52e3698:#FAF8F4;--e-global-typography-secondary-font-family:"Roboto Slab";--e-global-typography-secondary-font-weight:400;--e-global-typography-text-font-family:"Roboto";--e-global-typography-text-font-weight:400;--e-global-typography-accent-font-family:"Roboto";--e-global-typography-accent-font-weight:500;--e-global-typography-dfa4cc9-font-family:"JetBrains Mono";--e-global-typography-dfa4cc9-font-size:11px;--e-global-typography-dfa4cc9-letter-spacing:0.14em;--e-global-typography-babc1c6-font-family:"Inter Tight";--e-global-typography-babc1c6-font-weight:800;--e-global-typography-8b7f3ec-font-family:"Inter";--e-global-typography-8b7f3ec-font-size:22px;background-color:var( --e-global-color-0114459 );}
+.napb-kit e-page-transition{background-color:#FFBC7D;}
+.napb-kit a{font-family:"JetBrains Mono", Sans-serif;font-size:14px;font-weight:600;}
+.napb-kit h1{color:var( --e-global-color-a25c371 );font-family:var( --e-global-typography-babc1c6-font-family ), Sans-serif;font-weight:var( --e-global-typography-babc1c6-font-weight );}
+.napb-kit h2{font-family:"Inter Tight", Sans-serif;font-size:22px;font-weight:800;}
+.napb-kit h3{font-family:"Inter Tight", Sans-serif;font-size:22px;font-weight:800;}
+.napb-kit h4{font-family:var( --e-global-typography-babc1c6-font-family ), Sans-serif;font-weight:var( --e-global-typography-babc1c6-font-weight );}
+.napb-kit h5{font-family:var( --e-global-typography-babc1c6-font-family ), Sans-serif;font-weight:var( --e-global-typography-babc1c6-font-weight );}
+.napb-kit h6{font-family:var( --e-global-typography-babc1c6-font-family ), Sans-serif;font-weight:var( --e-global-typography-babc1c6-font-weight );}
+.e-con{--container-max-width:1140px;}
+.elementor-widget:not(:last-child){--kit-widget-spacing:20px;}
+.elementor-element{--widgets-spacing:20px 20px;--widgets-spacing-row:20px;--widgets-spacing-column:20px;}
+@media (max-width:1024px){.e-con{--container-max-width:1024px;}}
+@media (max-width:767px){.e-con{--container-max-width:767px;}}
+.elementor-51 .elementor-element.elementor-element-ae39fa2{--display:flex;--flex-direction:row;--container-widget-width:initial;--container-widget-height:100%;--container-widget-flex-grow:1;--container-widget-align-self:stretch;--flex-wrap-mobile:wrap;--justify-content:space-between;--padding-top:30px;--padding-bottom:40px;--padding-left:10px;--padding-right:10px;}
+.elementor-51 .elementor-element.elementor-element-ae12018{--wcf-duration:1000ms;--wcf-delay:0ms;--wcf-ease:ease;}
+.elementor-51 .elementor-element.elementor-element-ae12018 .elementor-heading-title{font-family:"JetBrains Mono", Sans-serif;font-size:11px;text-transform:uppercase;letter-spacing:0.14em;}
+.elementor-51 .elementor-element.elementor-element-ef7a9fe{--wcf-duration:1000ms;--wcf-delay:0ms;--wcf-ease:ease;}
+.elementor-51 .elementor-element.elementor-element-ef7a9fe .elementor-heading-title{font-family:"JetBrains Mono", Sans-serif;font-size:11px;text-transform:uppercase;letter-spacing:0.14em;}
+.elementor-51 .elementor-element.elementor-element-1223219{--display:flex;--flex-direction:row;--container-widget-width:calc( ( 1 - var( --container-widget-flex-grow ) ) * 100% );--container-widget-height:100%;--container-widget-flex-grow:1;--container-widget-align-self:stretch;--flex-wrap-mobile:wrap;--justify-content:space-between;--align-items:center;--padding-top:50px;--padding-bottom:10px;--padding-left:10px;--padding-right:10px;}
+.elementor-51 .elementor-element.elementor-element-bb7c2b6 .elementor-heading-title{font-family:"Inter Tight", Sans-serif;font-size:100px;font-weight:800;color:var( --e-global-color-8a62a19 );}
+.elementor-51 .elementor-element.elementor-element-6ab9eb7{--display:flex;--flex-direction:row;--container-widget-width:calc( ( 1 - var( --container-widget-flex-grow ) ) * 100% );--container-widget-height:100%;--container-widget-flex-grow:1;--container-widget-align-self:stretch;--flex-wrap-mobile:wrap;--justify-content:space-between;--align-items:flex-start;--gap:134px 134px;--row-gap:134px;--column-gap:134px;border-style:solid;--border-style:solid;border-width:1px 0px 0px 0px;--border-top-width:1px;--border-right-width:0px;--border-bottom-width:0px;--border-left-width:0px;border-color:#CFCFCF;--border-color:#CFCFCF;--border-radius:0px 0px 0px 0px;--padding-top:60px;--padding-bottom:80px;--padding-left:10px;--padding-right:10px;}
+.elementor-51 .elementor-element.elementor-element-6a8b089{--display:flex;--flex-direction:column;--container-widget-width:100%;--container-widget-height:initial;--container-widget-flex-grow:0;--container-widget-align-self:initial;--flex-wrap-mobile:wrap;}
+.elementor-51 .elementor-element.elementor-element-be23d81{--wcf-duration:1000ms;--wcf-delay:0ms;--wcf-ease:ease;padding:10px 10px 10px 10px;}
+.elementor-51 .elementor-element.elementor-element-be23d81 .elementor-heading-title{font-family:"Inter", Sans-serif;font-size:18px;font-weight:500;line-height:1.5em;}
+.elementor-51 .elementor-element.elementor-element-8429350 .elementor-button{background-color:var( --e-global-color-8a62a19 );font-size:14px;fill:var( --e-global-color-daa5d36 );color:var( --e-global-color-daa5d36 );border-style:solid;border-width:2px 2px 2px 2px;border-radius:36px 36px 36px 36px;padding:16px 16px 16px 16px;}
+.elementor-51 .elementor-element.elementor-element-d12f8c6 .elementor-button{background-color:#0A0A0A00;font-size:14px;fill:var( --e-global-color-8a62a19 );color:var( --e-global-color-8a62a19 );border-style:solid;border-width:2px 2px 2px 2px;border-radius:36px 36px 36px 36px;padding:16px 16px 16px 16px;}
+.elementor-51 .elementor-element.elementor-element-d12f8c6 .elementor-button-content-wrapper{flex-direction:row-reverse;}
+.elementor-51 .elementor-element.elementor-element-d12f8c6 .elementor-button .elementor-button-content-wrapper{gap:19px;}
+.elementor-51 .elementor-element.elementor-element-c700bf0{--display:flex;--flex-direction:row;--container-widget-width:initial;--container-widget-height:100%;--container-widget-flex-grow:1;--container-widget-align-self:stretch;--flex-wrap-mobile:wrap;--justify-content:flex-end;}
+.elementor-51 .elementor-element.elementor-element-2e766ff{--wcf-duration:1000ms;--wcf-delay:0ms;--wcf-ease:ease;}
+.elementor-51 .elementor-element.elementor-element-2e766ff .elementor-heading-title{font-family:"JetBrains Mono", Sans-serif;font-size:12px;line-height:1.8em;letter-spacing:0em;color:var( --e-global-color-8a62a19 );}
+.elementor-51 .elementor-element.elementor-element-25de3c2{--display:flex;--flex-direction:row;--container-widget-width:initial;--container-widget-height:100%;--container-widget-flex-grow:1;--container-widget-align-self:stretch;--flex-wrap-mobile:wrap;--justify-content:space-between;}
+.elementor-51 .elementor-element.elementor-element-d6c140d .elementor-icon-box-wrapper{text-align:start;}
+.elementor-51 .elementor-element.elementor-element-d6c140d .elementor-icon-box-title, .elementor-51 .elementor-element.elementor-element-d6c140d .elementor-icon-box-title a{font-family:"JetBrains Mono", Sans-serif;font-size:10px;text-transform:uppercase;letter-spacing:0.1em;}
+.elementor-51 .elementor-element.elementor-element-d6c140d .elementor-icon-box-title{color:var( --e-global-color-text );}
+.elementor-51 .elementor-element.elementor-element-d6c140d .elementor-icon-box-description{font-family:var( --e-global-typography-dfa4cc9-font-family ), Sans-serif;font-size:var( --e-global-typography-dfa4cc9-font-size );letter-spacing:var( --e-global-typography-dfa4cc9-letter-spacing );}
+.elementor-51 .elementor-element.elementor-element-ee8cb28 .elementor-icon-box-wrapper{text-align:end;}
+.elementor-51 .elementor-element.elementor-element-ee8cb28 .elementor-icon-box-title, .elementor-51 .elementor-element.elementor-element-ee8cb28 .elementor-icon-box-title a{font-family:"JetBrains Mono", Sans-serif;font-size:10px;text-transform:uppercase;letter-spacing:0.1em;}
+.elementor-51 .elementor-element.elementor-element-ee8cb28 .elementor-icon-box-title{color:var( --e-global-color-text );}
+.elementor-51 .elementor-element.elementor-element-ee8cb28 .elementor-icon-box-description{font-family:var( --e-global-typography-dfa4cc9-font-family ), Sans-serif;font-size:var( --e-global-typography-dfa4cc9-font-size );letter-spacing:var( --e-global-typography-dfa4cc9-letter-spacing );}
+.elementor-51 .elementor-element.elementor-element-bafff45{--display:flex;--flex-direction:column;--container-widget-width:calc( ( 1 - var( --container-widget-flex-grow ) ) * 100% );--container-widget-height:initial;--container-widget-flex-grow:0;--container-widget-align-self:initial;--flex-wrap-mobile:wrap;--justify-content:flex-start;--align-items:center;--margin-top:50px;--margin-bottom:0px;--margin-left:0px;--margin-right:0px;--padding-top:56px;--padding-bottom:56px;--padding-left:56px;--padding-right:56px;}
+.elementor-51 .elementor-element.elementor-element-bafff45:not(.elementor-motion-effects-element-type-background){background-color:#FAF8F4;}
+.elementor-51 .elementor-element.elementor-element-a8e46b4{--wcf-duration:1000ms;--wcf-delay:0ms;--wcf-ease:ease;width:100%;max-width:100%;margin:0% 0% calc(var(--kit-widget-spacing, 0px) + 0%) 0%;text-align:center;}
+.elementor-51 .elementor-element.elementor-element-a8e46b4 .elementor-heading-title{font-family:"Inter Tight", Sans-serif;font-size:48px;font-weight:800;line-height:1.1em;color:var( --e-global-color-8a62a19 );}
+.elementor-51 .elementor-element.elementor-element-2f3dfd9{--wcf-duration:1000ms;--wcf-delay:0ms;--wcf-ease:ease;text-align:center;}
+.elementor-51 .elementor-element.elementor-element-2f3dfd9 .elementor-heading-title{font-family:"Inter", Sans-serif;font-size:18px;font-weight:500;line-height:1.5em;}
+.elementor-51 .elementor-element.elementor-element-3bbf536{--display:flex;--flex-direction:row;--container-widget-width:initial;--container-widget-height:100%;--container-widget-flex-grow:1;--container-widget-align-self:stretch;--flex-wrap-mobile:wrap;--justify-content:space-between;--padding-top:20px;--padding-bottom:20px;--padding-left:0px;--padding-right:0px;}
+.elementor-51 .elementor-element.elementor-element-3bbf536:not(.elementor-motion-effects-element-type-background){background-color:var( --e-global-color-52e3698 );}
+.elementor-51 .elementor-element.elementor-element-0352ef2{--display:flex;border-style:solid;--border-style:solid;border-width:2px 2px 2px 2px;--border-top-width:2px;--border-right-width:2px;--border-bottom-width:2px;--border-left-width:2px;--padding-top:10px;--padding-bottom:045px;--padding-left:10px;--padding-right:10px;}
+.elementor-51 .elementor-element.elementor-element-0352ef2:not(.elementor-motion-effects-element-type-background){background-color:var( --e-global-color-52e3698 );}
+.elementor-51 .elementor-element.elementor-element-edf48f9{--wcf-duration:1000ms;--wcf-delay:0ms;--wcf-ease:ease;padding:34px 34px 15px 34px;--wcf-scale-start:0.6;--wcf-scale-end:1;--wcf-scale-origin:center;--wcf-scale-opacity:0;}
+.elementor-51 .elementor-element.elementor-element-edf48f9 img{border-radius:5px 5px 5px 5px;}
+.elementor-51 .elementor-element.elementor-element-05b617f{--display:flex;--gap:30px 30px;--row-gap:30px;--column-gap:30px;--padding-top:0px;--padding-bottom:0px;--padding-left:35px;--padding-right:35px;}
+.elementor-51 .elementor-element.elementor-element-c61f30b{--wcf-duration:1000ms;--wcf-delay:0ms;--wcf-ease:ease;width:100%;max-width:100%;margin:0% 0% calc(var(--kit-widget-spacing, 0px) + 0%) 0%;}
+.elementor-51 .elementor-element.elementor-element-c61f30b .elementor-heading-title{font-family:"Inter Tight", Sans-serif;font-size:28px;font-weight:800;color:var( --e-global-color-8a62a19 );}
+.elementor-51 .elementor-element.elementor-element-26a8be0{--divider-border-style:solid;--divider-color:#C5C5C5;--divider-border-width:1px;}
+.elementor-51 .elementor-element.elementor-element-26a8be0 .elementor-divider-separator{width:100%;}
+.elementor-51 .elementor-element.elementor-element-26a8be0 .elementor-divider{padding-block-start:2px;padding-block-end:2px;}
+.elementor-51 .elementor-element.elementor-element-be5d040{--display:flex;--flex-direction:row;--container-widget-width:initial;--container-widget-height:100%;--container-widget-flex-grow:1;--container-widget-align-self:stretch;--flex-wrap-mobile:wrap;--justify-content:space-between;--padding-top:0px;--padding-bottom:10px;--padding-left:35px;--padding-right:35px;}
+.elementor-51 .elementor-element.elementor-element-59ce8ee{--wcf-duration:1000ms;--wcf-delay:0ms;--wcf-ease:ease;}
+.elementor-51 .elementor-element.elementor-element-59ce8ee .elementor-heading-title{font-family:"JetBrains Mono", Sans-serif;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.14em;color:var( --e-global-color-8a62a19 );}
+.elementor-51 .elementor-element.elementor-element-e3405f6{--display:flex;--flex-direction:row;--container-widget-width:initial;--container-widget-height:100%;--container-widget-flex-grow:1;--container-widget-align-self:stretch;--flex-wrap-mobile:wrap;--justify-content:space-between;--padding-top:0px;--padding-bottom:10px;--padding-left:35px;--padding-right:35px;}
+.elementor-51 .elementor-element.elementor-element-bf469ef{--wcf-duration:1000ms;--wcf-delay:0ms;--wcf-ease:ease;}
+.elementor-51 .elementor-element.elementor-element-bf469ef .elementor-heading-title{font-family:"JetBrains Mono", Sans-serif;font-size:11px;text-transform:uppercase;letter-spacing:0.14em;}
+.elementor-51 .elementor-element.elementor-element-2a8d6b4{--wcf-duration:1000ms;--wcf-delay:0ms;--wcf-ease:ease;}
+.elementor-51 .elementor-element.elementor-element-2a8d6b4 .elementor-heading-title{font-family:"JetBrains Mono", Sans-serif;font-size:11px;text-transform:uppercase;letter-spacing:0.14em;}
+.elementor-51 .elementor-element.elementor-element-e93036e{--wcf-duration:1000ms;--wcf-delay:0ms;--wcf-ease:ease;}
+.elementor-51 .elementor-element.elementor-element-e93036e .elementor-heading-title{font-family:"JetBrains Mono", Sans-serif;font-size:11px;text-transform:uppercase;letter-spacing:0.14em;}
+.elementor-51 .elementor-element.elementor-element-9f7a065{--display:flex;--flex-direction:row;--container-widget-width:initial;--container-widget-height:100%;--container-widget-flex-grow:1;--container-widget-align-self:stretch;--flex-wrap-mobile:wrap;--justify-content:space-between;--padding-top:0px;--padding-bottom:0px;--padding-left:35px;--padding-right:35px;}
+.elementor-51 .elementor-element.elementor-element-4569488{--wcf-duration:1000ms;--wcf-delay:0ms;--wcf-ease:ease;}
+.elementor-51 .elementor-element.elementor-element-4569488 .elementor-heading-title{font-family:"JetBrains Mono", Sans-serif;font-size:11px;text-transform:uppercase;letter-spacing:0.14em;}
+.elementor-51 .elementor-element.elementor-element-bb23428{--display:grid;--e-con-grid-template-columns:repeat(3, 1fr);--e-con-grid-template-rows:repeat(1, 1fr);--grid-auto-flow:row;--padding-top:0px;--padding-bottom:0px;--padding-left:35px;--padding-right:35px;}
+.elementor-51 .elementor-element.elementor-element-1f15fb1{--display:flex;--justify-content:center;--align-items:center;--container-widget-width:calc( ( 1 - var( --container-widget-flex-grow ) ) * 100% );--gap:6px 6px;--row-gap:6px;--column-gap:6px;--background-transition:0.3s;border-style:solid;--border-style:solid;border-width:1px 1px 1px 1px;--border-top-width:1px;--border-right-width:1px;--border-bottom-width:1px;--border-left-width:1px;border-color:#1A1A1A40;--border-color:#1A1A1A40;--padding-top:20px;--padding-bottom:20px;--padding-left:20px;--padding-right:20px;}
+.elementor-51 .elementor-element.elementor-element-1f15fb1:hover{border-style:solid;border-color:var( --e-global-color-8a62a19 );--border-color:var( --e-global-color-8a62a19 );}
+.elementor-51 .elementor-element.elementor-element-1f15fb1, .elementor-51 .elementor-element.elementor-element-1f15fb1::before{--border-transition:0.3s;}
+.elementor-51 .elementor-element.elementor-element-17c65ca{--wcf-duration:1000ms;--wcf-delay:0ms;--wcf-ease:ease;}
+.elementor-51 .elementor-element.elementor-element-17c65ca .elementor-heading-title{font-family:"JetBrains Mono", Sans-serif;font-size:14px;font-weight:600;letter-spacing:0.14em;color:var( --e-global-color-8a62a19 );}
+.elementor-51 .elementor-element.elementor-element-17c65ca .elementor-heading-title a:hover, .elementor-51 .elementor-element.elementor-element-17c65ca .elementor-heading-title a:focus{color:var( --e-global-color-0114459 );}
+.elementor-51 .elementor-element.elementor-element-4da570d{--wcf-duration:1000ms;--wcf-delay:0ms;--wcf-ease:ease;}
+.elementor-51 .elementor-element.elementor-element-4da570d .elementor-heading-title{font-family:"JetBrains Mono", Sans-serif;font-size:10px;text-transform:uppercase;letter-spacing:0.14em;}
+.elementor-51 .elementor-element.elementor-element-4da570d .elementor-heading-title a:hover, .elementor-51 .elementor-element.elementor-element-4da570d .elementor-heading-title a:focus{color:var( --e-global-color-0114459 );}
+.elementor-51 .elementor-element.elementor-element-dce99a8{--display:flex;--flex-direction:row;--container-widget-width:initial;--container-widget-height:100%;--container-widget-flex-grow:1;--container-widget-align-self:stretch;--flex-wrap-mobile:wrap;--justify-content:space-between;--padding-top:0px;--padding-bottom:0px;--padding-left:35px;--padding-right:35px;}
+.elementor-51 .elementor-element.elementor-element-6f98519{--wcf-duration:1000ms;--wcf-delay:0ms;--wcf-ease:ease;text-align:start;}
+.elementor-51 .elementor-element.elementor-element-6f98519 .elementor-heading-title{font-family:"Inter", Sans-serif;font-size:14px;font-weight:500;line-height:1.5em;}
+.elementor-51 .elementor-element.elementor-element-4b0fd6f{--display:flex;--flex-direction:row;--container-widget-width:initial;--container-widget-height:100%;--container-widget-flex-grow:1;--container-widget-align-self:stretch;--flex-wrap-mobile:wrap;--justify-content:space-between;--padding-top:0px;--padding-bottom:0px;--padding-left:35px;--padding-right:35px;}
+.elementor-51 .elementor-element.elementor-element-7e8c829 .elementor-button{background-color:var( --e-global-color-8a62a19 );font-family:"JetBrains Mono", Sans-serif;font-size:13px;letter-spacing:0.06em;border-radius:50px 50px 50px 50px;padding:18px 25px 18px 25px;}
+.elementor-51 .elementor-element.elementor-element-b0043a7{--display:flex;border-style:solid;--border-style:solid;border-width:2px 2px 2px 2px;--border-top-width:2px;--border-right-width:2px;--border-bottom-width:2px;--border-left-width:2px;--padding-top:10px;--padding-bottom:045px;--padding-left:10px;--padding-right:10px;}
+.elementor-51 .elementor-element.elementor-element-b0043a7:not(.elementor-motion-effects-element-type-background){background-color:var( --e-global-color-52e3698 );}
+.elementor-51 .elementor-element.elementor-element-0399c87{--wcf-duration:1000ms;--wcf-delay:0ms;--wcf-ease:ease;padding:34px 34px 15px 34px;--wcf-scale-start:0.6;--wcf-scale-end:1;--wcf-scale-origin:center;--wcf-scale-opacity:0;}
+.elementor-51 .elementor-element.elementor-element-0399c87 img{border-radius:5px 5px 5px 5px;}
+.elementor-51 .elementor-element.elementor-element-8865eb5{--display:flex;--gap:30px 30px;--row-gap:30px;--column-gap:30px;--padding-top:0px;--padding-bottom:0px;--padding-left:35px;--padding-right:35px;}
+.elementor-51 .elementor-element.elementor-element-7e95a46{--wcf-duration:1000ms;--wcf-delay:0ms;--wcf-ease:ease;width:100%;max-width:100%;margin:0% 0% calc(var(--kit-widget-spacing, 0px) + 0%) 0%;}
+.elementor-51 .elementor-element.elementor-element-7e95a46 .elementor-heading-title{font-family:"Inter Tight", Sans-serif;font-size:28px;font-weight:800;color:var( --e-global-color-8a62a19 );}
+.elementor-51 .elementor-element.elementor-element-f6da74f{--divider-border-style:solid;--divider-color:#C5C5C5;--divider-border-width:1px;}
+.elementor-51 .elementor-element.elementor-element-f6da74f .elementor-divider-separator{width:100%;}
+.elementor-51 .elementor-element.elementor-element-f6da74f .elementor-divider{padding-block-start:2px;padding-block-end:2px;}
+.elementor-51 .elementor-element.elementor-element-9140291{--display:flex;--flex-direction:row;--container-widget-width:initial;--container-widget-height:100%;--container-widget-flex-grow:1;--container-widget-align-self:stretch;--flex-wrap-mobile:wrap;--justify-content:space-between;--padding-top:0px;--padding-bottom:10px;--padding-left:35px;--padding-right:35px;}
+.elementor-51 .elementor-element.elementor-element-319a9e7{--wcf-duration:1000ms;--wcf-delay:0ms;--wcf-ease:ease;}
+.elementor-51 .elementor-element.elementor-element-319a9e7 .elementor-heading-title{font-family:"JetBrains Mono", Sans-serif;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.14em;color:var( --e-global-color-8a62a19 );}
+.elementor-51 .elementor-element.elementor-element-2cd6f8b{--display:flex;--flex-direction:row;--container-widget-width:initial;--container-widget-height:100%;--container-widget-flex-grow:1;--container-widget-align-self:stretch;--flex-wrap-mobile:wrap;--justify-content:space-between;--padding-top:0px;--padding-bottom:10px;--padding-left:35px;--padding-right:35px;}
+.elementor-51 .elementor-element.elementor-element-81af957{--wcf-duration:1000ms;--wcf-delay:0ms;--wcf-ease:ease;}
+.elementor-51 .elementor-element.elementor-element-81af957 .elementor-heading-title{font-family:"JetBrains Mono", Sans-serif;font-size:11px;text-transform:uppercase;letter-spacing:0.14em;}
+.elementor-51 .elementor-element.elementor-element-ff6baca{--wcf-duration:1000ms;--wcf-delay:0ms;--wcf-ease:ease;}
+.elementor-51 .elementor-element.elementor-element-ff6baca .elementor-heading-title{font-family:"JetBrains Mono", Sans-serif;font-size:11px;text-transform:uppercase;letter-spacing:0.14em;}
+.elementor-51 .elementor-element.elementor-element-bfcc73c{--wcf-duration:1000ms;--wcf-delay:0ms;--wcf-ease:ease;}
+.elementor-51 .elementor-element.elementor-element-bfcc73c .elementor-heading-title{font-family:"JetBrains Mono", Sans-serif;font-size:11px;text-transform:uppercase;letter-spacing:0.14em;}
+.elementor-51 .elementor-element.elementor-element-fea0094{--display:flex;--flex-direction:row;--container-widget-width:initial;--container-widget-height:100%;--container-widget-flex-grow:1;--container-widget-align-self:stretch;--flex-wrap-mobile:wrap;--justify-content:space-between;--padding-top:0px;--padding-bottom:0px;--padding-left:35px;--padding-right:35px;}
+.elementor-51 .elementor-element.elementor-element-39ca82f{--wcf-duration:1000ms;--wcf-delay:0ms;--wcf-ease:ease;}
+.elementor-51 .elementor-element.elementor-element-39ca82f .elementor-heading-title{font-family:"JetBrains Mono", Sans-serif;font-size:11px;text-transform:uppercase;letter-spacing:0.14em;}
+.elementor-51 .elementor-element.elementor-element-c860fc9{--display:grid;--e-con-grid-template-columns:repeat(3, 1fr);--e-con-grid-template-rows:repeat(1, 1fr);--grid-auto-flow:row;--padding-top:0px;--padding-bottom:0px;--padding-left:35px;--padding-right:35px;}
+.elementor-51 .elementor-element.elementor-element-60042f2{--display:flex;--justify-content:center;--align-items:center;--container-widget-width:calc( ( 1 - var( --container-widget-flex-grow ) ) * 100% );--gap:6px 6px;--row-gap:6px;--column-gap:6px;--background-transition:0.3s;border-style:solid;--border-style:solid;border-width:1px 1px 1px 1px;--border-top-width:1px;--border-right-width:1px;--border-bottom-width:1px;--border-left-width:1px;border-color:#1A1A1A40;--border-color:#1A1A1A40;--padding-top:20px;--padding-bottom:20px;--padding-left:20px;--padding-right:20px;}
+.elementor-51 .elementor-element.elementor-element-60042f2:hover{border-style:solid;border-color:var( --e-global-color-8a62a19 );--border-color:var( --e-global-color-8a62a19 );}
+.elementor-51 .elementor-element.elementor-element-60042f2, .elementor-51 .elementor-element.elementor-element-60042f2::before{--border-transition:0.3s;}
+.elementor-51 .elementor-element.elementor-element-29faff7{--wcf-duration:1000ms;--wcf-delay:0ms;--wcf-ease:ease;}
+.elementor-51 .elementor-element.elementor-element-29faff7 .elementor-heading-title{font-family:"JetBrains Mono", Sans-serif;font-size:14px;font-weight:600;letter-spacing:0.14em;color:var( --e-global-color-8a62a19 );}
+.elementor-51 .elementor-element.elementor-element-29faff7 .elementor-heading-title a:hover, .elementor-51 .elementor-element.elementor-element-29faff7 .elementor-heading-title a:focus{color:var( --e-global-color-0114459 );}
+.elementor-51 .elementor-element.elementor-element-12ccd68{--wcf-duration:1000ms;--wcf-delay:0ms;--wcf-ease:ease;}
+.elementor-51 .elementor-element.elementor-element-12ccd68 .elementor-heading-title{font-family:"JetBrains Mono", Sans-serif;font-size:10px;text-transform:uppercase;letter-spacing:0.14em;}
+.elementor-51 .elementor-element.elementor-element-12ccd68 .elementor-heading-title a:hover, .elementor-51 .elementor-element.elementor-element-12ccd68 .elementor-heading-title a:focus{color:var( --e-global-color-0114459 );}
+.elementor-51 .elementor-element.elementor-element-4af2c04{--display:flex;--flex-direction:row;--container-widget-width:initial;--container-widget-height:100%;--container-widget-flex-grow:1;--container-widget-align-self:stretch;--flex-wrap-mobile:wrap;--justify-content:space-between;--padding-top:0px;--padding-bottom:0px;--padding-left:35px;--padding-right:35px;}
+.elementor-51 .elementor-element.elementor-element-bd33748{--wcf-duration:1000ms;--wcf-delay:0ms;--wcf-ease:ease;text-align:start;}
+.elementor-51 .elementor-element.elementor-element-bd33748 .elementor-heading-title{font-family:"Inter", Sans-serif;font-size:14px;font-weight:500;line-height:1.5em;}
+.elementor-51 .elementor-element.elementor-element-29689eb{--display:flex;--flex-direction:row;--container-widget-width:initial;--container-widget-height:100%;--container-widget-flex-grow:1;--container-widget-align-self:stretch;--flex-wrap-mobile:wrap;--justify-content:space-between;--padding-top:0px;--padding-bottom:0px;--padding-left:35px;--padding-right:35px;}
+.elementor-51 .elementor-element.elementor-element-4061cd8 .elementor-button{background-color:var( --e-global-color-8a62a19 );font-family:"JetBrains Mono", Sans-serif;font-size:13px;letter-spacing:0.06em;border-radius:50px 50px 50px 50px;padding:18px 25px 18px 25px;}
+.elementor-51 .elementor-element.elementor-element-a3dc375{--display:flex;--flex-direction:column;--container-widget-width:calc( ( 1 - var( --container-widget-flex-grow ) ) * 100% );--container-widget-height:initial;--container-widget-flex-grow:0;--container-widget-align-self:initial;--flex-wrap-mobile:wrap;--justify-content:flex-start;--align-items:center;--margin-top:0px;--margin-bottom:0px;--margin-left:0px;--margin-right:0px;--padding-top:0px;--padding-bottom:90px;--padding-left:0px;--padding-right:0px;}
+.elementor-51 .elementor-element.elementor-element-a3dc375:not(.elementor-motion-effects-element-type-background){background-color:#FAF8F4;}
+.elementor-51 .elementor-element.elementor-element-5c79dd7{--wcf-duration:1000ms;--wcf-delay:0ms;--wcf-ease:ease;text-align:center;}
+.elementor-51 .elementor-element.elementor-element-5c79dd7 .elementor-heading-title{font-family:"Inter", Sans-serif;font-size:16px;font-weight:500;line-height:1.5em;}
+.elementor-51 .elementor-element.elementor-element-105855c{--display:flex;--flex-direction:row;--container-widget-width:calc( ( 1 - var( --container-widget-flex-grow ) ) * 100% );--container-widget-height:100%;--container-widget-flex-grow:1;--container-widget-align-self:stretch;--flex-wrap-mobile:wrap;--justify-content:flex-start;--align-items:flex-end;--padding-top:90px;--padding-bottom:0px;--padding-left:0px;--padding-right:0px;}
+.elementor-51 .elementor-element.elementor-element-105855c:not(.elementor-motion-effects-element-type-background){background-color:#FAF8F4;}
+.elementor-51 .elementor-element.elementor-element-84d250d{--wcf-duration:1000ms;--wcf-delay:0ms;--wcf-ease:ease;width:var( --container-widget-width, 50% );max-width:50%;--container-widget-width:50%;--container-widget-flex-grow:0;}
+.elementor-51 .elementor-element.elementor-element-84d250d .elementor-heading-title{font-family:"JetBrains Mono", Sans-serif;font-size:11px;text-transform:uppercase;letter-spacing:0.14em;}
+.elementor-51 .elementor-element.elementor-element-7e11e03{--wcf-duration:1000ms;--wcf-delay:0ms;--wcf-ease:ease;width:100%;max-width:100%;margin:0% 0% calc(var(--kit-widget-spacing, 0px) + 0%) 0%;text-align:center;}
+.elementor-51 .elementor-element.elementor-element-7e11e03 .elementor-heading-title{font-family:"Inter Tight", Sans-serif;font-size:48px;font-weight:800;line-height:1.1em;color:var( --e-global-color-8a62a19 );}
+.elementor-51 .elementor-element.elementor-element-e0c0b89{--display:grid;--e-con-grid-template-columns:repeat(4, 1fr);--e-con-grid-template-rows:repeat(1, 1fr);--grid-auto-flow:row;--padding-top:60px;--padding-bottom:60px;--padding-left:0px;--padding-right:0px;}
+.elementor-51 .elementor-element.elementor-element-e0c0b89:not(.elementor-motion-effects-element-type-background){background-color:#FAF8F4;}
+.elementor-51 .elementor-element.elementor-element-cb13618{--display:flex;--justify-content:space-between;border-style:solid;--border-style:solid;border-width:2px 2px 2px 2px;--border-top-width:2px;--border-right-width:2px;--border-bottom-width:2px;--border-left-width:2px;--padding-top:35px;--padding-bottom:35px;--padding-left:35px;--padding-right:35px;}
+.elementor-51 .elementor-element.elementor-element-7b24e0e{--wcf-duration:1000ms;--wcf-delay:0ms;--wcf-ease:ease;}
+.elementor-51 .elementor-element.elementor-element-7b24e0e .elementor-heading-title{font-family:"Inter Tight", Sans-serif;font-size:22px;font-weight:800;color:var( --e-global-color-8a62a19 );}
+.elementor-51 .elementor-element.elementor-element-198d263{--wcf-duration:1000ms;--wcf-delay:0ms;--wcf-ease:ease;}
+.elementor-51 .elementor-element.elementor-element-198d263 .elementor-heading-title{font-family:"Inter", Sans-serif;font-size:14px;line-height:1.5em;color:var( --e-global-color-8a62a19 );}
+.elementor-51 .elementor-element.elementor-element-60a0e06{--display:flex;--justify-content:space-between;border-style:solid;--border-style:solid;border-width:2px 2px 2px 2px;--border-top-width:2px;--border-right-width:2px;--border-bottom-width:2px;--border-left-width:2px;--padding-top:35px;--padding-bottom:35px;--padding-left:35px;--padding-right:35px;}
+.elementor-51 .elementor-element.elementor-element-867adea{--wcf-duration:1000ms;--wcf-delay:0ms;--wcf-ease:ease;}
+.elementor-51 .elementor-element.elementor-element-867adea .elementor-heading-title{font-family:"Inter Tight", Sans-serif;font-size:22px;font-weight:800;color:var( --e-global-color-8a62a19 );}
+.elementor-51 .elementor-element.elementor-element-cb0a0b6{--wcf-duration:1000ms;--wcf-delay:0ms;--wcf-ease:ease;}
+.elementor-51 .elementor-element.elementor-element-cb0a0b6 .elementor-heading-title{font-family:"Inter", Sans-serif;font-size:14px;line-height:1.5em;color:var( --e-global-color-8a62a19 );}
+.elementor-51 .elementor-element.elementor-element-5e1e4da{--display:flex;--justify-content:space-between;border-style:solid;--border-style:solid;border-width:2px 2px 2px 2px;--border-top-width:2px;--border-right-width:2px;--border-bottom-width:2px;--border-left-width:2px;--padding-top:35px;--padding-bottom:35px;--padding-left:35px;--padding-right:35px;}
+.elementor-51 .elementor-element.elementor-element-3789b5e{--wcf-duration:1000ms;--wcf-delay:0ms;--wcf-ease:ease;}
+.elementor-51 .elementor-element.elementor-element-3789b5e .elementor-heading-title{font-family:"Inter Tight", Sans-serif;font-size:22px;font-weight:800;color:var( --e-global-color-8a62a19 );}
+.elementor-51 .elementor-element.elementor-element-6713b70{--wcf-duration:1000ms;--wcf-delay:0ms;--wcf-ease:ease;}
+.elementor-51 .elementor-element.elementor-element-6713b70 .elementor-heading-title{font-family:"Inter", Sans-serif;font-size:14px;line-height:1.5em;color:var( --e-global-color-8a62a19 );}
+.elementor-51 .elementor-element.elementor-element-f0a35d2{--display:flex;--justify-content:space-between;border-style:solid;--border-style:solid;border-width:2px 2px 2px 2px;--border-top-width:2px;--border-right-width:2px;--border-bottom-width:2px;--border-left-width:2px;--padding-top:35px;--padding-bottom:35px;--padding-left:35px;--padding-right:35px;}
+.elementor-51 .elementor-element.elementor-element-c4d97f0{--wcf-duration:1000ms;--wcf-delay:0ms;--wcf-ease:ease;}
+.elementor-51 .elementor-element.elementor-element-c4d97f0 .elementor-heading-title{font-family:"Inter Tight", Sans-serif;font-size:22px;font-weight:800;color:var( --e-global-color-8a62a19 );}
+.elementor-51 .elementor-element.elementor-element-08e9f90{--wcf-duration:1000ms;--wcf-delay:0ms;--wcf-ease:ease;}
+.elementor-51 .elementor-element.elementor-element-08e9f90 .elementor-heading-title{font-family:"Inter", Sans-serif;font-size:14px;line-height:1.5em;color:var( --e-global-color-8a62a19 );}
+.elementor-51 .elementor-element.elementor-element-4eb3917{--display:flex;--flex-direction:column;--container-widget-width:calc( ( 1 - var( --container-widget-flex-grow ) ) * 100% );--container-widget-height:initial;--container-widget-flex-grow:0;--container-widget-align-self:initial;--flex-wrap-mobile:wrap;--justify-content:flex-start;--align-items:center;--margin-top:0px;--margin-bottom:0px;--margin-left:0px;--margin-right:0px;--padding-top:0px;--padding-bottom:90px;--padding-left:0px;--padding-right:0px;}
+.elementor-51 .elementor-element.elementor-element-4eb3917:not(.elementor-motion-effects-element-type-background){background-color:#FAF8F4;}
+.elementor-51 .elementor-element.elementor-element-67ddece{--wcf-duration:1000ms;--wcf-delay:0ms;--wcf-ease:ease;text-align:center;}
+.elementor-51 .elementor-element.elementor-element-67ddece .elementor-heading-title{font-family:"Inter", Sans-serif;font-size:16px;font-weight:500;line-height:1.5em;}
+.elementor-51 .elementor-element.elementor-element-d6a7785{--display:flex;--flex-direction:row;--container-widget-width:initial;--container-widget-height:100%;--container-widget-flex-grow:1;--container-widget-align-self:stretch;--flex-wrap-mobile:wrap;--justify-content:space-between;--padding-top:50px;--padding-bottom:50px;--padding-left:0px;--padding-right:0px;}
+.elementor-51 .elementor-element.elementor-element-fce29a1{--display:flex;--gap:36px 36px;--row-gap:36px;--column-gap:36px;}
+.elementor-51 .elementor-element.elementor-element-4d554cd{--wcf-duration:1000ms;--wcf-delay:0ms;--wcf-ease:ease;width:100%;max-width:100%;margin:0% 0% calc(var(--kit-widget-spacing, 0px) + 0%) 0%;text-align:start;}
+.elementor-51 .elementor-element.elementor-element-4d554cd .elementor-heading-title{font-family:"Inter Tight", Sans-serif;font-size:48px;font-weight:800;line-height:1.1em;color:var( --e-global-color-8a62a19 );}
+.elementor-51 .elementor-element.elementor-element-62250a0{--wcf-duration:1000ms;--wcf-delay:0ms;--wcf-ease:ease;}
+.elementor-51 .elementor-element.elementor-element-2aaac98 .elementor-button{background-color:#0A0A0A00;font-size:14px;fill:var( --e-global-color-8a62a19 );color:var( --e-global-color-8a62a19 );border-style:solid;border-width:2px 2px 2px 2px;border-radius:36px 36px 36px 36px;padding:16px 16px 16px 16px;}
+.elementor-51 .elementor-element.elementor-element-2aaac98 .elementor-button-content-wrapper{flex-direction:row-reverse;}
+.elementor-51 .elementor-element.elementor-element-2aaac98 .elementor-button .elementor-button-content-wrapper{gap:19px;}
+.elementor-51 .elementor-element.elementor-element-0848f28{--display:flex;}
+.elementor-51 .elementor-element.elementor-element-1e080bf{--wcf-duration:1000ms;--wcf-delay:0ms;--wcf-ease:ease;text-align:end;}
+.elementor-51 .elementor-element.elementor-element-1e080bf img{width:88%;border-radius:20px 20px 20px 20px;}
+.elementor-51 .elementor-element.elementor-element-29df1e8{--display:flex;--flex-direction:column;--container-widget-width:calc( ( 1 - var( --container-widget-flex-grow ) ) * 100% );--container-widget-height:initial;--container-widget-flex-grow:0;--container-widget-align-self:initial;--flex-wrap-mobile:wrap;--justify-content:flex-start;--align-items:center;--margin-top:50px;--margin-bottom:0px;--margin-left:0px;--margin-right:0px;--padding-top:56px;--padding-bottom:0px;--padding-left:56px;--padding-right:56px;}
+.elementor-51 .elementor-element.elementor-element-29df1e8:not(.elementor-motion-effects-element-type-background){background-color:#FAF8F4;}
+.elementor-51 .elementor-element.elementor-element-7041c6e{--wcf-duration:1000ms;--wcf-delay:0ms;--wcf-ease:ease;width:100%;max-width:100%;margin:0% 0% calc(var(--kit-widget-spacing, 0px) + 0%) 0%;text-align:center;}
+.elementor-51 .elementor-element.elementor-element-7041c6e .elementor-heading-title{font-family:"Inter Tight", Sans-serif;font-size:48px;font-weight:800;line-height:1.1em;color:var( --e-global-color-8a62a19 );}
+.elementor-51 .elementor-element.elementor-element-9e872b3{--wcf-duration:1000ms;--wcf-delay:0ms;--wcf-ease:ease;text-align:center;}
+.elementor-51 .elementor-element.elementor-element-9e872b3 .elementor-heading-title{font-family:"Inter", Sans-serif;font-size:18px;font-weight:500;line-height:1.5em;}
+.elementor-51 .elementor-element.elementor-element-322bf3a{--display:grid;--e-con-grid-template-columns:repeat(5, 1fr);--e-con-grid-template-rows:repeat(1, 1fr);--grid-auto-flow:row;--padding-top:60px;--padding-bottom:60px;--padding-left:0px;--padding-right:0px;}
+.elementor-51 .elementor-element.elementor-element-322bf3a:not(.elementor-motion-effects-element-type-background){background-color:#FAF8F4;}
+.elementor-51 .elementor-element.elementor-element-9cf0d52{--display:flex;--justify-content:space-between;border-style:solid;--border-style:solid;border-width:2px 0px 0px 0px;--border-top-width:2px;--border-right-width:0px;--border-bottom-width:0px;--border-left-width:0px;--padding-top:20px;--padding-bottom:20px;--padding-left:20px;--padding-right:20px;}
+.elementor-51 .elementor-element.elementor-element-515d296{--wcf-duration:1000ms;--wcf-delay:0ms;--wcf-ease:ease;}
+.elementor-51 .elementor-element.elementor-element-515d296 .elementor-heading-title{font-family:"Inter Tight", Sans-serif;font-size:22px;font-weight:800;color:var( --e-global-color-8a62a19 );}
+.elementor-51 .elementor-element.elementor-element-87da77f{--wcf-duration:1000ms;--wcf-delay:0ms;--wcf-ease:ease;}
+.elementor-51 .elementor-element.elementor-element-87da77f .elementor-heading-title{font-family:"Inter", Sans-serif;font-size:14px;line-height:1.5em;color:var( --e-global-color-8a62a19 );}
+.elementor-51 .elementor-element.elementor-element-831d174{--display:flex;--justify-content:space-between;border-style:solid;--border-style:solid;border-width:2px 0px 0px 0px;--border-top-width:2px;--border-right-width:0px;--border-bottom-width:0px;--border-left-width:0px;--padding-top:20px;--padding-bottom:20px;--padding-left:20px;--padding-right:20px;}
+.elementor-51 .elementor-element.elementor-element-fa29d31{--wcf-duration:1000ms;--wcf-delay:0ms;--wcf-ease:ease;}
+.elementor-51 .elementor-element.elementor-element-fa29d31 .elementor-heading-title{font-family:"Inter Tight", Sans-serif;font-size:22px;font-weight:800;color:var( --e-global-color-8a62a19 );}
+.elementor-51 .elementor-element.elementor-element-e1246b7{--wcf-duration:1000ms;--wcf-delay:0ms;--wcf-ease:ease;}
+.elementor-51 .elementor-element.elementor-element-e1246b7 .elementor-heading-title{font-family:"Inter", Sans-serif;font-size:14px;line-height:1.5em;color:var( --e-global-color-8a62a19 );}
+.elementor-51 .elementor-element.elementor-element-97bde4b{--display:flex;--justify-content:space-between;border-style:solid;--border-style:solid;border-width:2px 0px 0px 0px;--border-top-width:2px;--border-right-width:0px;--border-bottom-width:0px;--border-left-width:0px;--padding-top:20px;--padding-bottom:20px;--padding-left:20px;--padding-right:20px;}
+.elementor-51 .elementor-element.elementor-element-eda075f{--wcf-duration:1000ms;--wcf-delay:0ms;--wcf-ease:ease;}
+.elementor-51 .elementor-element.elementor-element-eda075f .elementor-heading-title{font-family:"Inter Tight", Sans-serif;font-size:22px;font-weight:800;color:var( --e-global-color-8a62a19 );}
+.elementor-51 .elementor-element.elementor-element-3c16d97{--wcf-duration:1000ms;--wcf-delay:0ms;--wcf-ease:ease;}
+.elementor-51 .elementor-element.elementor-element-3c16d97 .elementor-heading-title{font-family:"Inter", Sans-serif;font-size:14px;line-height:1.5em;color:var( --e-global-color-8a62a19 );}
+.elementor-51 .elementor-element.elementor-element-4e89179{--display:flex;--justify-content:space-between;border-style:solid;--border-style:solid;border-width:2px 0px 0px 0px;--border-top-width:2px;--border-right-width:0px;--border-bottom-width:0px;--border-left-width:0px;--padding-top:20px;--padding-bottom:20px;--padding-left:20px;--padding-right:20px;}
+.elementor-51 .elementor-element.elementor-element-ce73e8e{--wcf-duration:1000ms;--wcf-delay:0ms;--wcf-ease:ease;}
+.elementor-51 .elementor-element.elementor-element-ce73e8e .elementor-heading-title{font-family:"Inter Tight", Sans-serif;font-size:22px;font-weight:800;color:var( --e-global-color-8a62a19 );}
+.elementor-51 .elementor-element.elementor-element-4e885d5{--wcf-duration:1000ms;--wcf-delay:0ms;--wcf-ease:ease;}
+.elementor-51 .elementor-element.elementor-element-4e885d5 .elementor-heading-title{font-family:"Inter", Sans-serif;font-size:14px;line-height:1.5em;color:var( --e-global-color-8a62a19 );}
+.elementor-51 .elementor-element.elementor-element-a35e686{--display:flex;--justify-content:space-between;border-style:solid;--border-style:solid;border-width:2px 0px 0px 0px;--border-top-width:2px;--border-right-width:0px;--border-bottom-width:0px;--border-left-width:0px;--padding-top:20px;--padding-bottom:20px;--padding-left:20px;--padding-right:20px;}
+.elementor-51 .elementor-element.elementor-element-823dd34{--wcf-duration:1000ms;--wcf-delay:0ms;--wcf-ease:ease;}
+.elementor-51 .elementor-element.elementor-element-823dd34 .elementor-heading-title{font-family:"Inter Tight", Sans-serif;font-size:22px;font-weight:800;color:var( --e-global-color-8a62a19 );}
+.elementor-51 .elementor-element.elementor-element-ae3253d{--wcf-duration:1000ms;--wcf-delay:0ms;--wcf-ease:ease;}
+.elementor-51 .elementor-element.elementor-element-ae3253d .elementor-heading-title{font-family:"Inter", Sans-serif;font-size:14px;line-height:1.5em;color:var( --e-global-color-8a62a19 );}
+.elementor-51 .elementor-element.elementor-element-a60ef9d{--display:flex;--flex-direction:row;--container-widget-width:initial;--container-widget-height:100%;--container-widget-flex-grow:1;--container-widget-align-self:stretch;--flex-wrap-mobile:wrap;--justify-content:space-between;--margin-top:0px;--margin-bottom:100px;--margin-left:0px;--margin-right:0px;--padding-top:100px;--padding-bottom:100px;--padding-left:10px;--padding-right:10px;}
+.elementor-51 .elementor-element.elementor-element-a60ef9d:not(.elementor-motion-effects-element-type-background){background-color:var( --e-global-color-8a62a19 );}
+.elementor-51 .elementor-element.elementor-element-194f64f{--display:flex;--justify-content:center;--padding-top:10px;--padding-bottom:10px;--padding-left:10px;--padding-right:100px;}
+.elementor-51 .elementor-element.elementor-element-7811218{--wcf-duration:1000ms;--wcf-delay:0ms;--wcf-ease:ease;}
+.elementor-51 .elementor-element.elementor-element-7811218 .elementor-heading-title{font-family:"JetBrains Mono", Sans-serif;font-size:11px;text-transform:uppercase;letter-spacing:0.14em;color:#C5C5C5;}
+.elementor-51 .elementor-element.elementor-element-674c9b1{--wcf-duration:1000ms;--wcf-delay:0ms;--wcf-ease:ease;}
+.elementor-51 .elementor-element.elementor-element-674c9b1 .elementor-heading-title{font-family:"Inter Tight", Sans-serif;font-size:96px;font-weight:800;color:#FFFFFF;}
+.elementor-51 .elementor-element.elementor-element-b224c35{--wcf-duration:1000ms;--wcf-delay:0ms;--wcf-ease:ease;padding:0px 80px 0px 0px;}
+.elementor-51 .elementor-element.elementor-element-b224c35 .elementor-heading-title{font-family:"Inter", Sans-serif;font-size:18px;line-height:1.4em;color:#C7C7C7;}
+.elementor-51 .elementor-element.elementor-element-250fc89{--display:flex;--justify-content:center;}
+.elementor-51 .elementor-element.elementor-element-0446fd6{--display:flex;--flex-direction:row;--container-widget-width:initial;--container-widget-height:100%;--container-widget-flex-grow:1;--container-widget-align-self:stretch;--flex-wrap-mobile:wrap;border-style:solid;--border-style:solid;border-width:1px 1px 1px 1px;--border-top-width:1px;--border-right-width:1px;--border-bottom-width:1px;--border-left-width:1px;border-color:#F4F1EC3B;--border-color:#F4F1EC3B;--padding-top:10px;--padding-bottom:10px;--padding-left:10px;--padding-right:10px;}
+.elementor-51 .elementor-element.elementor-element-0446fd6:hover{border-style:solid;border-color:var( --e-global-color-0114459 );--border-color:var( --e-global-color-0114459 );}
+.elementor-51 .elementor-element.elementor-element-0446fd6, .elementor-51 .elementor-element.elementor-element-0446fd6::before{--border-transition:0.3s;}
+.elementor-51 .elementor-element.elementor-element-51fcaf4{--display:flex;--gap:10px 10px;--row-gap:10px;--column-gap:10px;}
+.elementor-51 .elementor-element.elementor-element-92eb979{--wcf-duration:1000ms;--wcf-delay:0ms;--wcf-ease:ease;}
+.elementor-51 .elementor-element.elementor-element-92eb979 .elementor-heading-title{font-family:"Inter Tight", Sans-serif;font-size:24px;font-weight:800;color:#FFFFFF;}
+.elementor-51 .elementor-element.elementor-element-cf40569{--wcf-duration:1000ms;--wcf-delay:0ms;--wcf-ease:ease;margin:0px 0px calc(var(--kit-widget-spacing, 0px) + -5px) 0px;padding:0px 0px 0px 0px;}
+.elementor-51 .elementor-element.elementor-element-cf40569 .elementor-heading-title{font-family:"JetBrains Mono", Sans-serif;font-size:11px;letter-spacing:0.14em;color:var( --e-global-color-0114459 );}
+.elementor-51 .elementor-element.elementor-element-431f968{--display:flex;--flex-direction:row;--container-widget-width:calc( ( 1 - var( --container-widget-flex-grow ) ) * 100% );--container-widget-height:100%;--container-widget-flex-grow:1;--container-widget-align-self:stretch;--flex-wrap-mobile:wrap;--justify-content:flex-end;--align-items:center;}
+.elementor-51 .elementor-element.elementor-element-a580fb8{--wcf-duration:1000ms;--wcf-delay:0ms;--wcf-ease:ease;margin:0px 0px calc(var(--kit-widget-spacing, 0px) + -5px) 0px;padding:0px 0px 0px 0px;}
+.elementor-51 .elementor-element.elementor-element-a580fb8 .elementor-heading-title{font-family:"JetBrains Mono", Sans-serif;font-size:11px;letter-spacing:0.14em;color:var( --e-global-color-0114459 );}
+.elementor-51 .elementor-element.elementor-element-f609b69{--wcf-duration:1000ms;--wcf-delay:0ms;--wcf-ease:ease;}
+.elementor-51 .elementor-element.elementor-element-f609b69 .elementor-heading-title{font-family:"Inter Tight", Sans-serif;font-size:24px;font-weight:800;color:#FFFFFF;}
+.elementor-51 .elementor-element.elementor-element-423abc5{--display:flex;--flex-direction:row;--container-widget-width:initial;--container-widget-height:100%;--container-widget-flex-grow:1;--container-widget-align-self:stretch;--flex-wrap-mobile:wrap;border-style:solid;--border-style:solid;border-width:1px 1px 1px 1px;--border-top-width:1px;--border-right-width:1px;--border-bottom-width:1px;--border-left-width:1px;border-color:#F4F1EC3B;--border-color:#F4F1EC3B;--padding-top:10px;--padding-bottom:10px;--padding-left:10px;--padding-right:10px;}
+.elementor-51 .elementor-element.elementor-element-423abc5:hover{border-style:solid;border-color:var( --e-global-color-0114459 );--border-color:var( --e-global-color-0114459 );}
+.elementor-51 .elementor-element.elementor-element-423abc5, .elementor-51 .elementor-element.elementor-element-423abc5::before{--border-transition:0.3s;}
+.elementor-51 .elementor-element.elementor-element-5526e5e{--display:flex;--gap:10px 10px;--row-gap:10px;--column-gap:10px;}
+.elementor-51 .elementor-element.elementor-element-1832b20{--wcf-duration:1000ms;--wcf-delay:0ms;--wcf-ease:ease;}
+.elementor-51 .elementor-element.elementor-element-1832b20 .elementor-heading-title{font-family:"Inter Tight", Sans-serif;font-size:24px;font-weight:800;color:#FFFFFF;}
+.elementor-51 .elementor-element.elementor-element-2e3aa2a{--wcf-duration:1000ms;--wcf-delay:0ms;--wcf-ease:ease;margin:0px 0px calc(var(--kit-widget-spacing, 0px) + -5px) 0px;padding:0px 0px 0px 0px;}
+.elementor-51 .elementor-element.elementor-element-2e3aa2a .elementor-heading-title{font-family:"JetBrains Mono", Sans-serif;font-size:11px;letter-spacing:0.14em;color:var( --e-global-color-0114459 );}
+.elementor-51 .elementor-element.elementor-element-021357e{--display:flex;--flex-direction:row;--container-widget-width:calc( ( 1 - var( --container-widget-flex-grow ) ) * 100% );--container-widget-height:100%;--container-widget-flex-grow:1;--container-widget-align-self:stretch;--flex-wrap-mobile:wrap;--justify-content:flex-end;--align-items:center;}
+.elementor-51 .elementor-element.elementor-element-782ba8c{--wcf-duration:1000ms;--wcf-delay:0ms;--wcf-ease:ease;margin:0px 0px calc(var(--kit-widget-spacing, 0px) + -5px) 0px;padding:0px 0px 0px 0px;}
+.elementor-51 .elementor-element.elementor-element-782ba8c .elementor-heading-title{font-family:"JetBrains Mono", Sans-serif;font-size:11px;letter-spacing:0.14em;color:var( --e-global-color-0114459 );}
+.elementor-51 .elementor-element.elementor-element-5bc5e65{--wcf-duration:1000ms;--wcf-delay:0ms;--wcf-ease:ease;}
+.elementor-51 .elementor-element.elementor-element-5bc5e65 .elementor-heading-title{font-family:"Inter Tight", Sans-serif;font-size:24px;font-weight:800;color:#FFFFFF;}
+.elementor-51 .elementor-element.elementor-element-698d38e{--display:flex;--flex-direction:row;--container-widget-width:initial;--container-widget-height:100%;--container-widget-flex-grow:1;--container-widget-align-self:stretch;--flex-wrap-mobile:wrap;border-style:solid;--border-style:solid;border-width:1px 1px 1px 1px;--border-top-width:1px;--border-right-width:1px;--border-bottom-width:1px;--border-left-width:1px;border-color:#F4F1EC3B;--border-color:#F4F1EC3B;--padding-top:10px;--padding-bottom:10px;--padding-left:10px;--padding-right:10px;}
+.elementor-51 .elementor-element.elementor-element-698d38e:hover{border-style:solid;border-color:var( --e-global-color-0114459 );--border-color:var( --e-global-color-0114459 );}
+.elementor-51 .elementor-element.elementor-element-698d38e, .elementor-51 .elementor-element.elementor-element-698d38e::before{--border-transition:0.3s;}
+.elementor-51 .elementor-element.elementor-element-36c2bd2{--display:flex;--gap:10px 10px;--row-gap:10px;--column-gap:10px;}
+.elementor-51 .elementor-element.elementor-element-951e345{--wcf-duration:1000ms;--wcf-delay:0ms;--wcf-ease:ease;}
+.elementor-51 .elementor-element.elementor-element-951e345 .elementor-heading-title{font-family:"Inter Tight", Sans-serif;font-size:24px;font-weight:800;color:#FFFFFF;}
+.elementor-51 .elementor-element.elementor-element-93f9107{--wcf-duration:1000ms;--wcf-delay:0ms;--wcf-ease:ease;margin:0px 0px calc(var(--kit-widget-spacing, 0px) + -5px) 0px;padding:0px 0px 0px 0px;}
+.elementor-51 .elementor-element.elementor-element-93f9107 .elementor-heading-title{font-family:"JetBrains Mono", Sans-serif;font-size:11px;letter-spacing:0.14em;color:var( --e-global-color-0114459 );}
+.elementor-51 .elementor-element.elementor-element-85426cd{--display:flex;--flex-direction:row;--container-widget-width:calc( ( 1 - var( --container-widget-flex-grow ) ) * 100% );--container-widget-height:100%;--container-widget-flex-grow:1;--container-widget-align-self:stretch;--flex-wrap-mobile:wrap;--justify-content:flex-end;--align-items:center;}
+.elementor-51 .elementor-element.elementor-element-4621613{--wcf-duration:1000ms;--wcf-delay:0ms;--wcf-ease:ease;margin:0px 0px calc(var(--kit-widget-spacing, 0px) + -5px) 0px;padding:0px 0px 0px 0px;}
+.elementor-51 .elementor-element.elementor-element-4621613 .elementor-heading-title{font-family:"JetBrains Mono", Sans-serif;font-size:11px;letter-spacing:0.14em;color:var( --e-global-color-0114459 );}
+.elementor-51 .elementor-element.elementor-element-1ad0ef4{--wcf-duration:1000ms;--wcf-delay:0ms;--wcf-ease:ease;}
+.elementor-51 .elementor-element.elementor-element-1ad0ef4 .elementor-heading-title{font-family:"Inter Tight", Sans-serif;font-size:24px;font-weight:800;color:#FFFFFF;}
+.elementor-51 .elementor-element.elementor-element-b1efe93{--display:flex;--flex-direction:column;--container-widget-width:calc( ( 1 - var( --container-widget-flex-grow ) ) * 100% );--container-widget-height:initial;--container-widget-flex-grow:0;--container-widget-align-self:initial;--flex-wrap-mobile:wrap;--align-items:center;--padding-top:50px;--padding-bottom:20px;--padding-left:20px;--padding-right:20px;}
+.elementor-51 .elementor-element.elementor-element-200c389{--wcf-duration:1000ms;--wcf-delay:0ms;--wcf-ease:ease;}
+.elementor-51 .elementor-element.elementor-element-200c389 .elementor-heading-title{font-family:"JetBrains Mono", Sans-serif;font-size:11px;text-transform:uppercase;letter-spacing:0.14em;}
+.elementor-51 .elementor-element.elementor-element-0e6149a{--wcf-duration:1000ms;--wcf-delay:0ms;--wcf-ease:ease;width:100%;max-width:100%;margin:0% 0% calc(var(--kit-widget-spacing, 0px) + 0%) 0%;text-align:center;}
+.elementor-51 .elementor-element.elementor-element-0e6149a .elementor-heading-title{font-family:"Inter Tight", Sans-serif;font-size:48px;font-weight:800;line-height:1.1em;color:var( --e-global-color-8a62a19 );}
+.elementor-51 .elementor-element.elementor-element-e78a250{--display:flex;}
+.elementor-51 .elementor-element.elementor-element-649a014{--wcf-duration:1000ms;--wcf-delay:0ms;--wcf-ease:ease;}
+.elementor-51 .elementor-element.elementor-element-0073f4b{--display:flex;}
+.elementor-51 .elementor-element.elementor-element-fa81f48{--wcf-duration:1000ms;--wcf-delay:0ms;--wcf-ease:ease;}
+.elementor-51 .elementor-element.elementor-element-9bc652b{--display:flex;}
+.elementor-51 .elementor-element.elementor-element-6110b3f{--wcf-duration:1000ms;--wcf-delay:0ms;--wcf-ease:ease;}
+.elementor-51 .elementor-element.elementor-element-28850b2{--display:flex;}
+.elementor-51 .elementor-element.elementor-element-c96b0bf{--wcf-duration:1000ms;--wcf-delay:0ms;--wcf-ease:ease;}
+.elementor-51 .elementor-element.elementor-element-99dec7d{--display:flex;}
+.elementor-51 .elementor-element.elementor-element-d056998{--wcf-duration:1000ms;--wcf-delay:0ms;--wcf-ease:ease;}
+.elementor-51 .elementor-element.elementor-element-e84d33b{--display:flex;}
+.elementor-51 .elementor-element.elementor-element-60aed4c{--wcf-duration:1000ms;--wcf-delay:0ms;--wcf-ease:ease;}
+.elementor-51 .elementor-element.elementor-element-5ebadb2{--display:flex;}
+.elementor-51 .elementor-element.elementor-element-5ed2a3d{--wcf-duration:1000ms;--wcf-delay:0ms;--wcf-ease:ease;}
+.elementor-51 .elementor-element.elementor-element-69a9d64{--display:flex;}
+.elementor-51 .elementor-element.elementor-element-255aebc{--wcf-duration:1000ms;--wcf-delay:0ms;--wcf-ease:ease;}
+.elementor-51 .elementor-element.elementor-element-94e0080{--display:flex;}
+.elementor-51 .elementor-element.elementor-element-366a9da{--wcf-duration:1000ms;--wcf-delay:0ms;--wcf-ease:ease;}
+.elementor-51 .elementor-element.elementor-element-8c28123{--display:flex;}
+.elementor-51 .elementor-element.elementor-element-a209dd4{--wcf-duration:1000ms;--wcf-delay:0ms;--wcf-ease:ease;}
+.elementor-51 .elementor-element.elementor-element-03c4020{--display:flex;}
+.elementor-51 .elementor-element.elementor-element-c1ef4b2{--wcf-duration:1000ms;--wcf-delay:0ms;--wcf-ease:ease;}
+.elementor-51 .elementor-element.elementor-element-36e5c27{--display:flex;}
+.elementor-51 .elementor-element.elementor-element-0d9c0f7{--wcf-duration:1000ms;--wcf-delay:0ms;--wcf-ease:ease;}
+.elementor-51 .elementor-element.elementor-element-a7182f0{--display:flex;}
+.elementor-51 .elementor-element.elementor-element-e77e098{--wcf-duration:1000ms;--wcf-delay:0ms;--wcf-ease:ease;}
+.elementor-51 .elementor-element.elementor-element-517d23d{--display:flex;}
+.elementor-51 .elementor-element.elementor-element-636e4da{--wcf-duration:1000ms;--wcf-delay:0ms;--wcf-ease:ease;}
+.elementor-51 .elementor-element.elementor-element-29e02a9{--display:flex;}
+.elementor-51 .elementor-element.elementor-element-7e73cbf{--wcf-duration:1000ms;--wcf-delay:0ms;--wcf-ease:ease;}
+.elementor-51 .elementor-element.elementor-element-f5a1dd4{--display:flex;}
+.elementor-51 .elementor-element.elementor-element-0c5239b{--wcf-duration:1000ms;--wcf-delay:0ms;--wcf-ease:ease;}
+.elementor-51 .elementor-element.elementor-element-47cf999{--n-accordion-title-font-size:1rem;--n-accordion-title-justify-content:space-between;--n-accordion-title-flex-grow:1;--n-accordion-title-icon-order:initial;--n-accordion-item-title-space-between:10px;--n-accordion-item-title-distance-from-content:0px;--n-accordion-border-radius:10px 10px 10px 10px;--n-accordion-icon-size:15px;}
+.elementor-51 .elementor-element.elementor-element-47cf999{--n-accordion-padding:15px 15px 15px 15px;}
+:where( .elementor-51 .elementor-element.elementor-element-47cf999 > .e-n-accordion > .e-n-accordion-item > .e-n-accordion-item-title > .e-n-accordion-item-title-header ) > .e-n-accordion-item-title-text{font-family:"Inter", Sans-serif;font-weight:800;}
+:where( .elementor-51 .elementor-element.elementor-element-47cf999 > .e-n-accordion > .e-n-accordion-item ) > .e-con{--padding-top:20px;--padding-right:20px;--padding-bottom:20px;--padding-left:20px;}
+@media (max-width:1024px){.elementor-51 .elementor-element.elementor-element-d6c140d .elementor-icon-box-description{font-size:var( --e-global-typography-dfa4cc9-font-size );letter-spacing:var( --e-global-typography-dfa4cc9-letter-spacing );}.elementor-51 .elementor-element.elementor-element-ee8cb28 .elementor-icon-box-description{font-size:var( --e-global-typography-dfa4cc9-font-size );letter-spacing:var( --e-global-typography-dfa4cc9-letter-spacing );}.elementor-51 .elementor-element.elementor-element-bb23428{--grid-auto-flow:row;}.elementor-51 .elementor-element.elementor-element-c860fc9{--grid-auto-flow:row;}.elementor-51 .elementor-element.elementor-element-e0c0b89{--grid-auto-flow:row;}.elementor-51 .elementor-element.elementor-element-322bf3a{--grid-auto-flow:row;}}
+@media (min-width:768px){.elementor-51 .elementor-element.elementor-element-ae39fa2{--width:85%;}.elementor-51 .elementor-element.elementor-element-1223219{--width:85%;}.elementor-51 .elementor-element.elementor-element-6ab9eb7{--width:85%;}.elementor-51 .elementor-element.elementor-element-25de3c2{--width:85%;}.elementor-51 .elementor-element.elementor-element-bafff45{--content-width:85%;}.elementor-51 .elementor-element.elementor-element-3bbf536{--content-width:1200px;}.elementor-51 .elementor-element.elementor-element-a3dc375{--content-width:85%;}.elementor-51 .elementor-element.elementor-element-105855c{--content-width:85%;}.elementor-51 .elementor-element.elementor-element-e0c0b89{--content-width:85%;}.elementor-51 .elementor-element.elementor-element-4eb3917{--content-width:85%;}.elementor-51 .elementor-element.elementor-element-d6a7785{--width:85%;}.elementor-51 .elementor-element.elementor-element-29df1e8{--content-width:85%;}.elementor-51 .elementor-element.elementor-element-322bf3a{--content-width:85%;}.elementor-51 .elementor-element.elementor-element-a60ef9d{--content-width:85%;}.elementor-51 .elementor-element.elementor-element-b1efe93{--content-width:85%;}}
+@media (max-width:767px){.elementor-51 .elementor-element.elementor-element-ae39fa2{--padding-top:20px;--padding-bottom:20px;--padding-left:20px;--padding-right:20px;}.elementor-51 .elementor-element.elementor-element-1223219{--padding-top:50px;--padding-bottom:20px;--padding-left:20px;--padding-right:20px;}.elementor-51 .elementor-element.elementor-element-bb7c2b6 .elementor-heading-title{font-size:47px;}.elementor-51 .elementor-element.elementor-element-6ab9eb7{--gap:40px 40px;--row-gap:40px;--column-gap:40px;--padding-top:20px;--padding-bottom:50px;--padding-left:20px;--padding-right:020px;}.elementor-51 .elementor-element.elementor-element-6a8b089{--padding-top:0px;--padding-bottom:0px;--padding-left:0px;--padding-right:0px;}.elementor-51 .elementor-element.elementor-element-be23d81 .elementor-heading-title{font-size:18px;}.elementor-51 .elementor-element.elementor-element-c700bf0{--margin-top:0px;--margin-bottom:0px;--margin-left:0px;--margin-right:0px;}.elementor-51 .elementor-element.elementor-element-2e766ff .elementor-heading-title{font-size:15px;}.elementor-51 .elementor-element.elementor-element-25de3c2{--padding-top:20px;--padding-bottom:20px;--padding-left:20px;--padding-right:20px;}.elementor-51 .elementor-element.elementor-element-d6c140d .elementor-icon-box-description{font-size:var( --e-global-typography-dfa4cc9-font-size );letter-spacing:var( --e-global-typography-dfa4cc9-letter-spacing );}.elementor-51 .elementor-element.elementor-element-ee8cb28 .elementor-icon-box-description{font-size:var( --e-global-typography-dfa4cc9-font-size );letter-spacing:var( --e-global-typography-dfa4cc9-letter-spacing );}.elementor-51 .elementor-element.elementor-element-bafff45{--flex-direction:column;--container-widget-width:calc( ( 1 - var( --container-widget-flex-grow ) ) * 100% );--container-widget-height:initial;--container-widget-flex-grow:0;--container-widget-align-self:initial;--flex-wrap-mobile:wrap;--justify-content:flex-start;--align-items:flex-start;--padding-top:100px;--padding-bottom:20px;--padding-left:20px;--padding-right:20px;}.elementor-51 .elementor-element.elementor-element-a8e46b4{text-align:start;}.elementor-51 .elementor-element.elementor-element-a8e46b4 .elementor-heading-title{font-size:38px;}.elementor-51 .elementor-element.elementor-element-2f3dfd9{text-align:start;}.elementor-51 .elementor-element.elementor-element-2f3dfd9 .elementor-heading-title{font-size:18px;}.elementor-51 .elementor-element.elementor-element-3bbf536{--padding-top:10px;--padding-bottom:10px;--padding-left:10px;--padding-right:10px;}.elementor-51 .elementor-element.elementor-element-0352ef2{--padding-top:0px;--padding-bottom:0px;--padding-left:0px;--padding-right:0px;}.elementor-51 .elementor-element.elementor-element-edf48f9{padding:10px 10px 10px 10px;}.elementor-51 .elementor-element.elementor-element-05b617f{--padding-top:10px;--padding-bottom:10px;--padding-left:10px;--padding-right:10px;}.elementor-51 .elementor-element.elementor-element-be5d040{--padding-top:10px;--padding-bottom:10px;--padding-left:10px;--padding-right:10px;}.elementor-51 .elementor-element.elementor-element-e3405f6{--padding-top:10px;--padding-bottom:10px;--padding-left:10px;--padding-right:10px;}.elementor-51 .elementor-element.elementor-element-9f7a065{--padding-top:10px;--padding-bottom:10px;--padding-left:10px;--padding-right:10px;}.elementor-51 .elementor-element.elementor-element-bb23428{--e-con-grid-template-columns:repeat(1, 1fr);--grid-auto-flow:row;--padding-top:10px;--padding-bottom:10px;--padding-left:10px;--padding-right:10px;}.elementor-51 .elementor-element.elementor-element-dce99a8{--padding-top:10px;--padding-bottom:10px;--padding-left:10px;--padding-right:10px;}.elementor-51 .elementor-element.elementor-element-6f98519{text-align:start;}.elementor-51 .elementor-element.elementor-element-6f98519 .elementor-heading-title{font-size:18px;}.elementor-51 .elementor-element.elementor-element-4b0fd6f{--padding-top:10px;--padding-bottom:10px;--padding-left:10px;--padding-right:10px;}.elementor-51 .elementor-element.elementor-element-b0043a7{--padding-top:0px;--padding-bottom:0px;--padding-left:0px;--padding-right:0px;}.elementor-51 .elementor-element.elementor-element-0399c87{padding:10px 10px 10px 10px;}.elementor-51 .elementor-element.elementor-element-8865eb5{--padding-top:10px;--padding-bottom:10px;--padding-left:10px;--padding-right:10px;}.elementor-51 .elementor-element.elementor-element-9140291{--padding-top:10px;--padding-bottom:10px;--padding-left:10px;--padding-right:10px;}.elementor-51 .elementor-element.elementor-element-2cd6f8b{--padding-top:10px;--padding-bottom:10px;--padding-left:10px;--padding-right:10px;}.elementor-51 .elementor-element.elementor-element-fea0094{--padding-top:10px;--padding-bottom:10px;--padding-left:10px;--padding-right:10px;}.elementor-51 .elementor-element.elementor-element-c860fc9{--e-con-grid-template-columns:repeat(1, 1fr);--grid-auto-flow:row;--padding-top:10px;--padding-bottom:10px;--padding-left:10px;--padding-right:10px;}.elementor-51 .elementor-element.elementor-element-4af2c04{--padding-top:10px;--padding-bottom:10px;--padding-left:10px;--padding-right:10px;}.elementor-51 .elementor-element.elementor-element-bd33748{text-align:start;}.elementor-51 .elementor-element.elementor-element-bd33748 .elementor-heading-title{font-size:18px;}.elementor-51 .elementor-element.elementor-element-29689eb{--padding-top:10px;--padding-bottom:10px;--padding-left:10px;--padding-right:10px;}.elementor-51 .elementor-element.elementor-element-a3dc375{--flex-direction:column;--container-widget-width:calc( ( 1 - var( --container-widget-flex-grow ) ) * 100% );--container-widget-height:initial;--container-widget-flex-grow:0;--container-widget-align-self:initial;--flex-wrap-mobile:wrap;--justify-content:flex-start;--align-items:flex-start;--margin-top:20px;--margin-bottom:0px;--margin-left:0px;--margin-right:0px;--padding-top:50px;--padding-bottom:100px;--padding-left:20px;--padding-right:20px;}.elementor-51 .elementor-element.elementor-element-5c79dd7{text-align:start;}.elementor-51 .elementor-element.elementor-element-5c79dd7 .elementor-heading-title{font-size:18px;}.elementor-51 .elementor-element.elementor-element-105855c{--flex-direction:column;--container-widget-width:calc( ( 1 - var( --container-widget-flex-grow ) ) * 100% );--container-widget-height:initial;--container-widget-flex-grow:0;--container-widget-align-self:initial;--flex-wrap-mobile:wrap;--justify-content:flex-start;--align-items:flex-start;--padding-top:100px;--padding-bottom:20px;--padding-left:20px;--padding-right:20px;}.elementor-51 .elementor-element.elementor-element-7e11e03{text-align:start;}.elementor-51 .elementor-element.elementor-element-7e11e03 .elementor-heading-title{font-size:38px;}.elementor-51 .elementor-element.elementor-element-e0c0b89{--e-con-grid-template-columns:repeat(1, 1fr);--grid-auto-flow:row;--padding-top:1px;--padding-bottom:1px;--padding-left:1px;--padding-right:1px;}.elementor-51 .elementor-element.elementor-element-cb13618{--padding-top:20px;--padding-bottom:20px;--padding-left:20px;--padding-right:20px;}.elementor-51 .elementor-element.elementor-element-60a0e06{--padding-top:20px;--padding-bottom:20px;--padding-left:20px;--padding-right:20px;}.elementor-51 .elementor-element.elementor-element-5e1e4da{--padding-top:20px;--padding-bottom:20px;--padding-left:20px;--padding-right:20px;}.elementor-51 .elementor-element.elementor-element-f0a35d2{--padding-top:20px;--padding-bottom:20px;--padding-left:20px;--padding-right:20px;}.elementor-51 .elementor-element.elementor-element-4eb3917{--flex-direction:column;--container-widget-width:calc( ( 1 - var( --container-widget-flex-grow ) ) * 100% );--container-widget-height:initial;--container-widget-flex-grow:0;--container-widget-align-self:initial;--flex-wrap-mobile:wrap;--justify-content:flex-start;--align-items:flex-start;--margin-top:20px;--margin-bottom:0px;--margin-left:0px;--margin-right:0px;--padding-top:50px;--padding-bottom:100px;--padding-left:20px;--padding-right:20px;}.elementor-51 .elementor-element.elementor-element-67ddece{text-align:start;}.elementor-51 .elementor-element.elementor-element-67ddece .elementor-heading-title{font-size:18px;}.elementor-51 .elementor-element.elementor-element-d6a7785{--padding-top:50px;--padding-bottom:50px;--padding-left:10px;--padding-right:10px;}.elementor-51 .elementor-element.elementor-element-4d554cd{text-align:start;}.elementor-51 .elementor-element.elementor-element-4d554cd .elementor-heading-title{font-size:38px;}.elementor-51 .elementor-element.elementor-element-0848f28{--gap:20px 20px;--row-gap:20px;--column-gap:20px;}.elementor-51 .elementor-element.elementor-element-1e080bf img{width:100%;}.elementor-51 .elementor-element.elementor-element-29df1e8{--flex-direction:column;--container-widget-width:calc( ( 1 - var( --container-widget-flex-grow ) ) * 100% );--container-widget-height:initial;--container-widget-flex-grow:0;--container-widget-align-self:initial;--flex-wrap-mobile:wrap;--justify-content:flex-start;--align-items:flex-start;--padding-top:100px;--padding-bottom:20px;--padding-left:20px;--padding-right:20px;}.elementor-51 .elementor-element.elementor-element-7041c6e{text-align:start;}.elementor-51 .elementor-element.elementor-element-7041c6e .elementor-heading-title{font-size:38px;}.elementor-51 .elementor-element.elementor-element-9e872b3{text-align:start;}.elementor-51 .elementor-element.elementor-element-9e872b3 .elementor-heading-title{font-size:18px;}.elementor-51 .elementor-element.elementor-element-322bf3a{--e-con-grid-template-columns:repeat(1, 1fr);--grid-auto-flow:row;--padding-top:1px;--padding-bottom:1px;--padding-left:1px;--padding-right:1px;}.elementor-51 .elementor-element.elementor-element-9cf0d52{--padding-top:20px;--padding-bottom:20px;--padding-left:20px;--padding-right:20px;}.elementor-51 .elementor-element.elementor-element-831d174{--padding-top:20px;--padding-bottom:20px;--padding-left:20px;--padding-right:20px;}.elementor-51 .elementor-element.elementor-element-97bde4b{--padding-top:20px;--padding-bottom:20px;--padding-left:20px;--padding-right:20px;}.elementor-51 .elementor-element.elementor-element-4e89179{--padding-top:20px;--padding-bottom:20px;--padding-left:20px;--padding-right:20px;}.elementor-51 .elementor-element.elementor-element-a35e686{--padding-top:20px;--padding-bottom:20px;--padding-left:20px;--padding-right:20px;}.elementor-51 .elementor-element.elementor-element-a60ef9d{--margin-top:0px;--margin-bottom:0px;--margin-left:0px;--margin-right:0px;--padding-top:20px;--padding-bottom:20px;--padding-left:20px;--padding-right:20px;}.elementor-51 .elementor-element.elementor-element-194f64f{--padding-top:10px;--padding-bottom:10px;--padding-left:10px;--padding-right:10px;}.elementor-51 .elementor-element.elementor-element-674c9b1 .elementor-heading-title{font-size:60px;}.elementor-51 .elementor-element.elementor-element-b224c35{padding:0px 0px 0px 0px;}.elementor-51 .elementor-element.elementor-element-b1efe93{--padding-top:20px;--padding-bottom:20px;--padding-left:20px;--padding-right:20px;}.elementor-51 .elementor-element.elementor-element-0e6149a{text-align:start;}.elementor-51 .elementor-element.elementor-element-0e6149a .elementor-heading-title{font-size:38px;}}
+</style>
+<!-- /wp:html -->
+
+<!-- wp:group {"className":"elementor elementor-51 napb-kit napb-el","layout":{"type":"default"}} -->
+<div class="wp-block-group elementor elementor-51 napb-kit napb-el"><!-- wp:group {"className":"elementor-element elementor-element-ae39fa2 e-con-full e-flex e-con e-parent","layout":{"type":"default"}} -->
+<div class="wp-block-group elementor-element elementor-element-ae39fa2 e-con-full e-flex e-con e-parent"><!-- wp:group {"className":"elementor-element elementor-element-ae12018 elementor-widget elementor-widget-heading","layout":{"type":"default"}} -->
+<div class="wp-block-group elementor-element elementor-element-ae12018 elementor-widget elementor-widget-heading"><!-- wp:heading {"className":"elementor-heading-title elementor-size-default","level":1} -->
+<h1 class="wp-block-heading elementor-heading-title elementor-size-default">Plant-Based Water Bottles in India: NPB-PLA Alternatives to PET</h1>
+<!-- /wp:heading --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"elementor-element elementor-element-ef7a9fe elementor-widget elementor-widget-heading","layout":{"type":"default"}} -->
+<div class="wp-block-group elementor-element elementor-element-ef7a9fe elementor-widget elementor-widget-heading"><!-- wp:html -->
+<p class="elementor-heading-title elementor-size-default">Free shipping over ₹999</p>
+<!-- /wp:html --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"elementor-element elementor-element-1223219 e-con-full e-flex e-con e-parent","layout":{"type":"default"}} -->
+<div class="wp-block-group elementor-element elementor-element-1223219 e-con-full e-flex e-con e-parent"><!-- wp:group {"className":"elementor-element elementor-element-bb7c2b6 elementor-widget elementor-widget-heading","layout":{"type":"default"}} -->
+<div class="wp-block-group elementor-element elementor-element-bb7c2b6 elementor-widget elementor-widget-heading"><!-- wp:heading {"className":"elementor-heading-title elementor-size-default"} -->
+<h2 class="wp-block-heading elementor-heading-title elementor-size-default">Sustainable Bottled Water in NPB-PLA™ Packaging</h2>
+<!-- /wp:heading --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"elementor-element elementor-element-6ab9eb7 e-con-full e-flex e-con e-parent","layout":{"type":"default"}} -->
+<div class="wp-block-group elementor-element elementor-element-6ab9eb7 e-con-full e-flex e-con e-parent"><!-- wp:group {"className":"elementor-element elementor-element-6a8b089 e-flex e-con-boxed e-con e-child","layout":{"type":"default"}} -->
+<div class="wp-block-group elementor-element elementor-element-6a8b089 e-flex e-con-boxed e-con e-child"><!-- wp:group {"className":"e-con-inner","layout":{"type":"default"}} -->
+<div class="wp-block-group e-con-inner"><!-- wp:group {"className":"elementor-element elementor-element-be23d81 elementor-widget elementor-widget-heading","layout":{"type":"default"}} -->
+<div class="wp-block-group elementor-element elementor-element-be23d81 elementor-widget elementor-widget-heading"><!-- wp:html -->
+<p class="elementor-heading-title elementor-size-default">Choose the water that fits your needs.
+Choose packaging that challenges the conventional PET model.</p>
+<!-- /wp:html --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"elementor-element elementor-element-8429350 elementor-widget elementor-widget-button","layout":{"type":"default"}} -->
+<div class="wp-block-group elementor-element elementor-element-8429350 elementor-widget elementor-widget-button"><!-- wp:html -->
+<a class="elementor-button elementor-button-link elementor-size-sm" href="#products">
+<span class="elementor-button-content-wrapper">
+<span class="elementor-button-text">Explore Our Products</span>
+</span>
+</a>
+<!-- /wp:html --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"elementor-element elementor-element-d12f8c6 elementor-widget elementor-widget-button","layout":{"type":"default"}} -->
+<div class="wp-block-group elementor-element elementor-element-d12f8c6 elementor-widget elementor-widget-button"><!-- wp:html -->
+<a class="elementor-button elementor-button-link elementor-size-sm" href="https://www.notapetbottle.com/contact/">
+<span class="elementor-button-content-wrapper">
+<span class="elementor-button-icon">
+<svg aria-hidden="true" class="e-font-icon-svg e-fas-arrow-right" viewbox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><path d="M190.5 66.9l22.2-22.2c9.4-9.4 24.6-9.4 33.9 0L441 239c9.4 9.4 9.4 24.6 0 33.9L246.6 467.3c-9.4 9.4-24.6 9.4-33.9 0l-22.2-22.2c-9.5-9.5-9.3-25 .4-34.3L311.4 296H24c-13.3 0-24-10.7-24-24v-32c0-13.3 10.7-24 24-24h287.4L190.9 101.2c-9.8-9.3-10-24.8-.4-34.3z"></path></svg> </span>
+<span class="elementor-button-text">Enquire Now</span>
+</span>
+</a>
+<!-- /wp:html --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"elementor-element elementor-element-c700bf0 e-flex e-con-boxed e-con e-child","layout":{"type":"default"}} -->
+<div class="wp-block-group elementor-element elementor-element-c700bf0 e-flex e-con-boxed e-con e-child"><!-- wp:group {"className":"e-con-inner","layout":{"type":"default"}} -->
+<div class="wp-block-group e-con-inner"><!-- wp:group {"className":"elementor-element elementor-element-2e766ff elementor-widget elementor-widget-heading","layout":{"type":"default"}} -->
+<div class="wp-block-group elementor-element elementor-element-2e766ff elementor-widget elementor-widget-heading"><!-- wp:html -->
+<p class="elementor-heading-title elementor-size-default">Plant-based bottled water. 0% PET. Designed for a different kind of bottled water.
+<br/><br/>
+
+Not A PET Bottle brings together packaged drinking water and natural mineral water in NPB-PLA™ bottles — a plant-based packaging approach designed as an alternative to conventional PET bottled water.</p>
+<!-- /wp:html --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"elementor-element elementor-element-25de3c2 e-con-full e-flex e-con e-parent","layout":{"type":"default"}} -->
+<div class="wp-block-group elementor-element elementor-element-25de3c2 e-con-full e-flex e-con e-parent"><!-- wp:group {"className":"elementor-element elementor-element-d6c140d elementor-widget elementor-widget-icon-box","layout":{"type":"default"}} -->
+<div class="wp-block-group elementor-element elementor-element-d6c140d elementor-widget elementor-widget-icon-box"><!-- wp:html -->
+<div class="elementor-icon-box-wrapper">
+<div class="elementor-icon-box-content">
+<h3 class="elementor-icon-box-title">
+<span>
+							SHIPPING						</span>
+</h3>
+<p class="elementor-icon-box-description">
+						2–4 business days · pan-India					</p>
+</div>
+</div>
+<!-- /wp:html --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"elementor-element elementor-element-ee8cb28 elementor-widget elementor-widget-icon-box","layout":{"type":"default"}} -->
+<div class="wp-block-group elementor-element elementor-element-ee8cb28 elementor-widget elementor-widget-icon-box"><!-- wp:html -->
+<div class="elementor-icon-box-wrapper">
+<div class="elementor-icon-box-content">
+<h3 class="elementor-icon-box-title">
+<span>
+							PACKAGING						</span>
+</h3>
+<p class="elementor-icon-box-description">
+						0% PET					</p>
+</div>
+</div>
+<!-- /wp:html --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"elementor-element elementor-element-bafff45 e-flex e-con-boxed e-con e-parent","layout":{"type":"default"}} -->
+<div class="wp-block-group elementor-element elementor-element-bafff45 e-flex e-con-boxed e-con e-parent"><!-- wp:group {"className":"e-con-inner","layout":{"type":"default"}} -->
+<div class="wp-block-group e-con-inner"><!-- wp:group {"className":"elementor-element elementor-element-a8e46b4 elementor-widget__width-inherit elementor-widget elementor-widget-heading","layout":{"type":"default"}} -->
+<div class="wp-block-group elementor-element elementor-element-a8e46b4 elementor-widget__width-inherit elementor-widget elementor-widget-heading"><!-- wp:heading {"className":"elementor-heading-title elementor-size-default"} -->
+<h2 class="wp-block-heading elementor-heading-title elementor-size-default">Our Bottled Water Range</h2>
+<!-- /wp:heading --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"elementor-element elementor-element-2f3dfd9 elementor-widget elementor-widget-heading","layout":{"type":"default"}} -->
+<div class="wp-block-group elementor-element elementor-element-2f3dfd9 elementor-widget elementor-widget-heading"><!-- wp:html -->
+<p class="elementor-heading-title elementor-size-default">Two water types. One NPB-PLA™ packaging platform.</p>
+<!-- /wp:html --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"elementor-element elementor-element-3bbf536 e-flex e-con-boxed e-con e-parent","layout":{"type":"default"}} -->
+<div class="wp-block-group elementor-element elementor-element-3bbf536 e-flex e-con-boxed e-con e-parent"><!-- wp:group {"className":"e-con-inner","layout":{"type":"default"}} -->
+<div class="wp-block-group e-con-inner"><!-- wp:group {"className":"elementor-element elementor-element-0352ef2 e-flex e-con-boxed e-con e-child","layout":{"type":"default"}} -->
+<div class="wp-block-group elementor-element elementor-element-0352ef2 e-flex e-con-boxed e-con e-child"><!-- wp:group {"className":"e-con-inner","layout":{"type":"default"}} -->
+<div class="wp-block-group e-con-inner"><!-- wp:group {"className":"elementor-element elementor-element-edf48f9 elementor-widget elementor-widget-image","layout":{"type":"default"}} -->
+<div class="wp-block-group elementor-element elementor-element-edf48f9 elementor-widget elementor-widget-image"><!-- wp:html -->
+<img alt="Not A Pet Bottle - Packaged Drinking Water 1000ml - Shelf Bulk - PLA Bottled Water" class="attachment-full size-full wp-image-2455" decoding="async" height="1536" sizes="(max-width: 1536px) 100vw, 1536px" src="https://www.notapetbottle.com/wp-content/uploads/2026/08/Not-A-Pet-Bottle-Packaged-Drinking-Water-1000ml-Shelf-Bulk.webp" srcset="https://www.notapetbottle.com/wp-content/uploads/2026/08/Not-A-Pet-Bottle-Packaged-Drinking-Water-1000ml-Shelf-Bulk.webp 1536w, https://www.notapetbottle.com/wp-content/uploads/2026/08/Not-A-Pet-Bottle-Packaged-Drinking-Water-1000ml-Shelf-Bulk-300x300.webp 300w, https://www.notapetbottle.com/wp-content/uploads/2026/08/Not-A-Pet-Bottle-Packaged-Drinking-Water-1000ml-Shelf-Bulk-1024x1024.webp 1024w, https://www.notapetbottle.com/wp-content/uploads/2026/08/Not-A-Pet-Bottle-Packaged-Drinking-Water-1000ml-Shelf-Bulk-150x150.webp 150w, https://www.notapetbottle.com/wp-content/uploads/2026/08/Not-A-Pet-Bottle-Packaged-Drinking-Water-1000ml-Shelf-Bulk-768x768.webp 768w" width="1536"/>
+<!-- /wp:html --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"elementor-element elementor-element-05b617f e-con-full e-flex e-con e-child","layout":{"type":"default"}} -->
+<div class="wp-block-group elementor-element elementor-element-05b617f e-con-full e-flex e-con e-child"><!-- wp:group {"className":"elementor-element elementor-element-c61f30b elementor-widget__width-inherit elementor-widget elementor-widget-heading","layout":{"type":"default"}} -->
+<div class="wp-block-group elementor-element elementor-element-c61f30b elementor-widget__width-inherit elementor-widget elementor-widget-heading"><!-- wp:heading {"className":"elementor-heading-title elementor-size-default","level":3} -->
+<h3 class="wp-block-heading elementor-heading-title elementor-size-default">Packaged Drinking Water</h3>
+<!-- /wp:heading --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"elementor-element elementor-element-26a8be0 elementor-widget-divider--view-line elementor-widget elementor-widget-divider","layout":{"type":"default"}} -->
+<div class="wp-block-group elementor-element elementor-element-26a8be0 elementor-widget-divider--view-line elementor-widget elementor-widget-divider"><!-- wp:html -->
+<div class="elementor-divider">
+<span class="elementor-divider-separator">
+</span>
+</div>
+<!-- /wp:html --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"elementor-element elementor-element-be5d040 e-con-full e-flex e-con e-child","layout":{"type":"default"}} -->
+<div class="wp-block-group elementor-element elementor-element-be5d040 e-con-full e-flex e-con e-child"><!-- wp:group {"className":"elementor-element elementor-element-59ce8ee elementor-widget elementor-widget-heading","layout":{"type":"default"}} -->
+<div class="wp-block-group elementor-element elementor-element-59ce8ee elementor-widget elementor-widget-heading"><!-- wp:html -->
+<p class="elementor-heading-title elementor-size-default">Water specifications</p>
+<!-- /wp:html --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"elementor-element elementor-element-e3405f6 e-con-full e-flex e-con e-child","layout":{"type":"default"}} -->
+<div class="wp-block-group elementor-element elementor-element-e3405f6 e-con-full e-flex e-con e-child"><!-- wp:group {"className":"elementor-element elementor-element-bf469ef elementor-widget elementor-widget-heading","layout":{"type":"default"}} -->
+<div class="wp-block-group elementor-element elementor-element-bf469ef elementor-widget elementor-widget-heading"><!-- wp:html -->
+<p class="elementor-heading-title elementor-size-default">TDS · 180 mg/L</p>
+<!-- /wp:html --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"elementor-element elementor-element-2a8d6b4 elementor-widget elementor-widget-heading","layout":{"type":"default"}} -->
+<div class="wp-block-group elementor-element elementor-element-2a8d6b4 elementor-widget elementor-widget-heading"><!-- wp:html -->
+<p class="elementor-heading-title elementor-size-default">pH · 7.4</p>
+<!-- /wp:html --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"elementor-element elementor-element-e93036e elementor-widget elementor-widget-heading","layout":{"type":"default"}} -->
+<div class="wp-block-group elementor-element elementor-element-e93036e elementor-widget elementor-widget-heading"><!-- wp:html -->
+<p class="elementor-heading-title elementor-size-default">0% PET</p>
+<!-- /wp:html --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"elementor-element elementor-element-9f7a065 e-con-full e-flex e-con e-child","layout":{"type":"default"}} -->
+<div class="wp-block-group elementor-element elementor-element-9f7a065 e-con-full e-flex e-con e-child"><!-- wp:group {"className":"elementor-element elementor-element-4569488 elementor-widget elementor-widget-heading","layout":{"type":"default"}} -->
+<div class="wp-block-group elementor-element elementor-element-4569488 elementor-widget elementor-widget-heading"><!-- wp:html -->
+<p class="elementor-heading-title elementor-size-default">Pack Size</p>
+<!-- /wp:html --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"elementor-element elementor-element-bb23428 e-con-full e-grid e-con e-child","layout":{"type":"default"}} -->
+<div class="wp-block-group elementor-element elementor-element-bb23428 e-con-full e-grid e-con e-child"><!-- wp:group {"className":"elementor-element elementor-element-1f15fb1 e-con-full e-flex e-con e-child","layout":{"type":"default"}} -->
+<div class="wp-block-group elementor-element elementor-element-1f15fb1 e-con-full e-flex e-con e-child"><!-- wp:group {"className":"elementor-element elementor-element-17c65ca elementor-widget elementor-widget-heading","layout":{"type":"default"}} -->
+<div class="wp-block-group elementor-element elementor-element-17c65ca elementor-widget elementor-widget-heading"><!-- wp:html -->
+<p class="elementor-heading-title elementor-size-default">1000ml/1L</p>
+<!-- /wp:html --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"elementor-element elementor-element-4da570d elementor-widget elementor-widget-heading","layout":{"type":"default"}} -->
+<div class="wp-block-group elementor-element elementor-element-4da570d elementor-widget elementor-widget-heading"><!-- wp:html -->
+<p class="elementor-heading-title elementor-size-default">×12</p>
+<!-- /wp:html --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"elementor-element elementor-element-dce99a8 e-con-full e-flex e-con e-child","layout":{"type":"default"}} -->
+<div class="wp-block-group elementor-element elementor-element-dce99a8 e-con-full e-flex e-con e-child"><!-- wp:group {"className":"elementor-element elementor-element-6f98519 elementor-widget elementor-widget-heading","layout":{"type":"default"}} -->
+<div class="wp-block-group elementor-element elementor-element-6f98519 elementor-widget elementor-widget-heading"><!-- wp:html -->
+<p class="elementor-heading-title elementor-size-default">For businesses, households and organisations looking for packaged drinking water in an alternative-to-PET bottle format.</p>
+<!-- /wp:html --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"elementor-element elementor-element-4b0fd6f e-con-full e-flex e-con e-child","layout":{"type":"default"}} -->
+<div class="wp-block-group elementor-element elementor-element-4b0fd6f e-con-full e-flex e-con e-child"><!-- wp:group {"className":"elementor-element elementor-element-7e8c829 elementor-widget elementor-widget-button","layout":{"type":"default"}} -->
+<div class="wp-block-group elementor-element elementor-element-7e8c829 elementor-widget elementor-widget-button"><!-- wp:html -->
+<a class="elementor-button elementor-button-link elementor-size-sm" href="/contact/">
+<span class="elementor-button-content-wrapper">
+<span class="elementor-button-text">Enquire About Packaged Drinking Water</span>
+</span>
+</a>
+<!-- /wp:html --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"elementor-element elementor-element-b0043a7 e-flex e-con-boxed e-con e-child","layout":{"type":"default"}} -->
+<div class="wp-block-group elementor-element elementor-element-b0043a7 e-flex e-con-boxed e-con e-child"><!-- wp:group {"className":"e-con-inner","layout":{"type":"default"}} -->
+<div class="wp-block-group e-con-inner"><!-- wp:group {"className":"elementor-element elementor-element-0399c87 elementor-widget elementor-widget-image","layout":{"type":"default"}} -->
+<div class="wp-block-group elementor-element elementor-element-0399c87 elementor-widget elementor-widget-image"><!-- wp:html -->
+<img alt="Not A Pet Bottle - Natural Mineral Water 1000ml - In Water - PLA Bottled Water" class="attachment-full size-full wp-image-2452" decoding="async" height="1082" sizes="(max-width: 1080px) 100vw, 1080px" src="https://www.notapetbottle.com/wp-content/uploads/2026/08/Not-A-Pet-Bottle-Natural-Mineral-Water-1000ml-On-Shelf-e1787382326538.webp" srcset="https://www.notapetbottle.com/wp-content/uploads/2026/08/Not-A-Pet-Bottle-Natural-Mineral-Water-1000ml-On-Shelf-e1787382326538.webp 1080w, https://www.notapetbottle.com/wp-content/uploads/2026/08/Not-A-Pet-Bottle-Natural-Mineral-Water-1000ml-On-Shelf-e1787382326538-300x300.webp 300w, https://www.notapetbottle.com/wp-content/uploads/2026/08/Not-A-Pet-Bottle-Natural-Mineral-Water-1000ml-On-Shelf-e1787382326538-1022x1024.webp 1022w, https://www.notapetbottle.com/wp-content/uploads/2026/08/Not-A-Pet-Bottle-Natural-Mineral-Water-1000ml-On-Shelf-e1787382326538-150x150.webp 150w, https://www.notapetbottle.com/wp-content/uploads/2026/08/Not-A-Pet-Bottle-Natural-Mineral-Water-1000ml-On-Shelf-e1787382326538-768x769.webp 768w, https://www.notapetbottle.com/wp-content/uploads/2026/08/Not-A-Pet-Bottle-Natural-Mineral-Water-1000ml-On-Shelf-e1787382326538-400x400.webp 400w, https://www.notapetbottle.com/wp-content/uploads/2026/08/Not-A-Pet-Bottle-Natural-Mineral-Water-1000ml-On-Shelf-e1787382326538-600x600.webp 600w" width="1080"/>
+<!-- /wp:html --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"elementor-element elementor-element-8865eb5 e-con-full e-flex e-con e-child","layout":{"type":"default"}} -->
+<div class="wp-block-group elementor-element elementor-element-8865eb5 e-con-full e-flex e-con e-child"><!-- wp:group {"className":"elementor-element elementor-element-7e95a46 elementor-widget__width-inherit elementor-widget elementor-widget-heading","layout":{"type":"default"}} -->
+<div class="wp-block-group elementor-element elementor-element-7e95a46 elementor-widget__width-inherit elementor-widget elementor-widget-heading"><!-- wp:heading {"className":"elementor-heading-title elementor-size-default","level":3} -->
+<h3 class="wp-block-heading elementor-heading-title elementor-size-default">Natural Mineral Water</h3>
+<!-- /wp:heading --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"elementor-element elementor-element-f6da74f elementor-widget-divider--view-line elementor-widget elementor-widget-divider","layout":{"type":"default"}} -->
+<div class="wp-block-group elementor-element elementor-element-f6da74f elementor-widget-divider--view-line elementor-widget elementor-widget-divider"><!-- wp:html -->
+<div class="elementor-divider">
+<span class="elementor-divider-separator">
+</span>
+</div>
+<!-- /wp:html --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"elementor-element elementor-element-9140291 e-con-full e-flex e-con e-child","layout":{"type":"default"}} -->
+<div class="wp-block-group elementor-element elementor-element-9140291 e-con-full e-flex e-con e-child"><!-- wp:group {"className":"elementor-element elementor-element-319a9e7 elementor-widget elementor-widget-heading","layout":{"type":"default"}} -->
+<div class="wp-block-group elementor-element elementor-element-319a9e7 elementor-widget elementor-widget-heading"><!-- wp:html -->
+<p class="elementor-heading-title elementor-size-default">Water specifications</p>
+<!-- /wp:html --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"elementor-element elementor-element-2cd6f8b e-con-full e-flex e-con e-child","layout":{"type":"default"}} -->
+<div class="wp-block-group elementor-element elementor-element-2cd6f8b e-con-full e-flex e-con e-child"><!-- wp:group {"className":"elementor-element elementor-element-81af957 elementor-widget elementor-widget-heading","layout":{"type":"default"}} -->
+<div class="wp-block-group elementor-element elementor-element-81af957 elementor-widget elementor-widget-heading"><!-- wp:html -->
+<p class="elementor-heading-title elementor-size-default">TDS · 180 mg/L</p>
+<!-- /wp:html --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"elementor-element elementor-element-ff6baca elementor-widget elementor-widget-heading","layout":{"type":"default"}} -->
+<div class="wp-block-group elementor-element elementor-element-ff6baca elementor-widget elementor-widget-heading"><!-- wp:html -->
+<p class="elementor-heading-title elementor-size-default">pH · 7.4</p>
+<!-- /wp:html --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"elementor-element elementor-element-bfcc73c elementor-widget elementor-widget-heading","layout":{"type":"default"}} -->
+<div class="wp-block-group elementor-element elementor-element-bfcc73c elementor-widget elementor-widget-heading"><!-- wp:html -->
+<p class="elementor-heading-title elementor-size-default">0% PET</p>
+<!-- /wp:html --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"elementor-element elementor-element-fea0094 e-con-full e-flex e-con e-child","layout":{"type":"default"}} -->
+<div class="wp-block-group elementor-element elementor-element-fea0094 e-con-full e-flex e-con e-child"><!-- wp:group {"className":"elementor-element elementor-element-39ca82f elementor-widget elementor-widget-heading","layout":{"type":"default"}} -->
+<div class="wp-block-group elementor-element elementor-element-39ca82f elementor-widget elementor-widget-heading"><!-- wp:html -->
+<p class="elementor-heading-title elementor-size-default">Pack Size</p>
+<!-- /wp:html --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"elementor-element elementor-element-c860fc9 e-con-full e-grid e-con e-child","layout":{"type":"default"}} -->
+<div class="wp-block-group elementor-element elementor-element-c860fc9 e-con-full e-grid e-con e-child"><!-- wp:group {"className":"elementor-element elementor-element-60042f2 e-con-full e-flex e-con e-child","layout":{"type":"default"}} -->
+<div class="wp-block-group elementor-element elementor-element-60042f2 e-con-full e-flex e-con e-child"><!-- wp:group {"className":"elementor-element elementor-element-29faff7 elementor-widget elementor-widget-heading","layout":{"type":"default"}} -->
+<div class="wp-block-group elementor-element elementor-element-29faff7 elementor-widget elementor-widget-heading"><!-- wp:html -->
+<p class="elementor-heading-title elementor-size-default">1000ml/1L</p>
+<!-- /wp:html --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"elementor-element elementor-element-12ccd68 elementor-widget elementor-widget-heading","layout":{"type":"default"}} -->
+<div class="wp-block-group elementor-element elementor-element-12ccd68 elementor-widget elementor-widget-heading"><!-- wp:html -->
+<p class="elementor-heading-title elementor-size-default">×12</p>
+<!-- /wp:html --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"elementor-element elementor-element-4af2c04 e-con-full e-flex e-con e-child","layout":{"type":"default"}} -->
+<div class="wp-block-group elementor-element elementor-element-4af2c04 e-con-full e-flex e-con e-child"><!-- wp:group {"className":"elementor-element elementor-element-bd33748 elementor-widget elementor-widget-heading","layout":{"type":"default"}} -->
+<div class="wp-block-group elementor-element elementor-element-bd33748 elementor-widget elementor-widget-heading"><!-- wp:html -->
+<p class="elementor-heading-title elementor-size-default">For customers looking for natural mineral water delivered in an alternative-to-conventional-PET bottle format.</p>
+<!-- /wp:html --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"elementor-element elementor-element-29689eb e-con-full e-flex e-con e-child","layout":{"type":"default"}} -->
+<div class="wp-block-group elementor-element elementor-element-29689eb e-con-full e-flex e-con e-child"><!-- wp:group {"className":"elementor-element elementor-element-4061cd8 elementor-widget elementor-widget-button","layout":{"type":"default"}} -->
+<div class="wp-block-group elementor-element elementor-element-4061cd8 elementor-widget elementor-widget-button"><!-- wp:html -->
+<a class="elementor-button elementor-button-link elementor-size-sm" href="/contact/">
+<span class="elementor-button-content-wrapper">
+<span class="elementor-button-text">Enquire About Natural Mineral Water</span>
+</span>
+</a>
+<!-- /wp:html --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"elementor-element elementor-element-a3dc375 e-flex e-con-boxed e-con e-parent","layout":{"type":"default"}} -->
+<div class="wp-block-group elementor-element elementor-element-a3dc375 e-flex e-con-boxed e-con e-parent"><!-- wp:group {"className":"e-con-inner","layout":{"type":"default"}} -->
+<div class="wp-block-group e-con-inner"><!-- wp:group {"className":"elementor-element elementor-element-5c79dd7 elementor-widget elementor-widget-heading","layout":{"type":"default"}} -->
+<div class="wp-block-group elementor-element elementor-element-5c79dd7 elementor-widget elementor-widget-heading"><!-- wp:html -->
+<p class="elementor-heading-title elementor-size-default">NPB-PLA™
+<br/><br/>
+Plant-based bottle. Petroleum-free future.
+<br/><br/>
+Our natural mineral water is available in a 1L NPB-PLA™ bottle with 0% PET.</p>
+<!-- /wp:html --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"elementor-element elementor-element-105855c e-flex e-con-boxed e-con e-parent","layout":{"type":"default"}} -->
+<div class="wp-block-group elementor-element elementor-element-105855c e-flex e-con-boxed e-con e-parent"><!-- wp:group {"className":"e-con-inner","layout":{"type":"default"}} -->
+<div class="wp-block-group e-con-inner"><!-- wp:group {"className":"elementor-element elementor-element-84d250d elementor-widget__width-initial elementor-widget elementor-widget-heading","layout":{"type":"default"}} -->
+<div class="wp-block-group elementor-element elementor-element-84d250d elementor-widget__width-initial elementor-widget elementor-widget-heading"><!-- wp:html -->
+<p class="elementor-heading-title elementor-size-default">[NPB-PLA™ Bottled Water]</p>
+<!-- /wp:html --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"elementor-element elementor-element-7e11e03 elementor-widget__width-inherit elementor-widget elementor-widget-heading","layout":{"type":"default"}} -->
+<div class="wp-block-group elementor-element elementor-element-7e11e03 elementor-widget__width-inherit elementor-widget elementor-widget-heading"><!-- wp:heading {"className":"elementor-heading-title elementor-size-default"} -->
+<h2 class="wp-block-heading elementor-heading-title elementor-size-default">Bottled Water Without Conventional PET</h2>
+<!-- /wp:heading --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"elementor-element elementor-element-e0c0b89 e-grid e-con-boxed e-con e-parent","layout":{"type":"default"}} -->
+<div class="wp-block-group elementor-element elementor-element-e0c0b89 e-grid e-con-boxed e-con e-parent"><!-- wp:group {"className":"e-con-inner","layout":{"type":"default"}} -->
+<div class="wp-block-group e-con-inner"><!-- wp:group {"className":"elementor-element elementor-element-cb13618 e-con-full e-flex e-con e-child","layout":{"type":"default"}} -->
+<div class="wp-block-group elementor-element elementor-element-cb13618 e-con-full e-flex e-con e-child"><!-- wp:group {"className":"elementor-element elementor-element-7b24e0e elementor-widget elementor-widget-heading","layout":{"type":"default"}} -->
+<div class="wp-block-group elementor-element elementor-element-7b24e0e elementor-widget elementor-widget-heading"><!-- wp:heading {"className":"elementor-heading-title elementor-size-default"} -->
+<h2 class="wp-block-heading elementor-heading-title elementor-size-default">0% PET</h2>
+<!-- /wp:heading --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"elementor-element elementor-element-198d263 elementor-widget elementor-widget-heading","layout":{"type":"default"}} -->
+<div class="wp-block-group elementor-element elementor-element-198d263 elementor-widget elementor-widget-heading"><!-- wp:html -->
+<p class="elementor-heading-title elementor-size-default">No conventional PET in the bottle.</p>
+<!-- /wp:html --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"elementor-element elementor-element-60a0e06 e-con-full e-flex e-con e-child","layout":{"type":"default"}} -->
+<div class="wp-block-group elementor-element elementor-element-60a0e06 e-con-full e-flex e-con e-child"><!-- wp:group {"className":"elementor-element elementor-element-867adea elementor-widget elementor-widget-heading","layout":{"type":"default"}} -->
+<div class="wp-block-group elementor-element elementor-element-867adea elementor-widget elementor-widget-heading"><!-- wp:heading {"className":"elementor-heading-title elementor-size-default"} -->
+<h2 class="wp-block-heading elementor-heading-title elementor-size-default">Plant-Based Packaging</h2>
+<!-- /wp:heading --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"elementor-element elementor-element-cb0a0b6 elementor-widget elementor-widget-heading","layout":{"type":"default"}} -->
+<div class="wp-block-group elementor-element elementor-element-cb0a0b6 elementor-widget elementor-widget-heading"><!-- wp:html -->
+<p class="elementor-heading-title elementor-size-default">NPB-PLA™ uses a plant-based polymer approach.</p>
+<!-- /wp:html --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"elementor-element elementor-element-5e1e4da e-con-full e-flex e-con e-child","layout":{"type":"default"}} -->
+<div class="wp-block-group elementor-element elementor-element-5e1e4da e-con-full e-flex e-con e-child"><!-- wp:group {"className":"elementor-element elementor-element-3789b5e elementor-widget elementor-widget-heading","layout":{"type":"default"}} -->
+<div class="wp-block-group elementor-element elementor-element-3789b5e elementor-widget elementor-widget-heading"><!-- wp:heading {"className":"elementor-heading-title elementor-size-default"} -->
+<h2 class="wp-block-heading elementor-heading-title elementor-size-default">1 Litre Bottles</h2>
+<!-- /wp:heading --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"elementor-element elementor-element-6713b70 elementor-widget elementor-widget-heading","layout":{"type":"default"}} -->
+<div class="wp-block-group elementor-element elementor-element-6713b70 elementor-widget elementor-widget-heading"><!-- wp:html -->
+<p class="elementor-heading-title elementor-size-default">Available in a convenient 1L format.</p>
+<!-- /wp:html --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"elementor-element elementor-element-f0a35d2 e-con-full e-flex e-con e-child","layout":{"type":"default"}} -->
+<div class="wp-block-group elementor-element elementor-element-f0a35d2 e-con-full e-flex e-con e-child"><!-- wp:group {"className":"elementor-element elementor-element-c4d97f0 elementor-widget elementor-widget-heading","layout":{"type":"default"}} -->
+<div class="wp-block-group elementor-element elementor-element-c4d97f0 elementor-widget elementor-widget-heading"><!-- wp:heading {"className":"elementor-heading-title elementor-size-default"} -->
+<h2 class="wp-block-heading elementor-heading-title elementor-size-default">Pack of 12</h2>
+<!-- /wp:heading --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"elementor-element elementor-element-08e9f90 elementor-widget elementor-widget-heading","layout":{"type":"default"}} -->
+<div class="wp-block-group elementor-element elementor-element-08e9f90 elementor-widget elementor-widget-heading"><!-- wp:html -->
+<p class="elementor-heading-title elementor-size-default">Designed for household, hospitality and everyday packaged-water requirements.</p>
+<!-- /wp:html --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"elementor-element elementor-element-4eb3917 e-flex e-con-boxed e-con e-parent","layout":{"type":"default"}} -->
+<div class="wp-block-group elementor-element elementor-element-4eb3917 e-flex e-con-boxed e-con e-parent"><!-- wp:group {"className":"e-con-inner","layout":{"type":"default"}} -->
+<div class="wp-block-group e-con-inner"><!-- wp:group {"className":"elementor-element elementor-element-67ddece elementor-widget elementor-widget-heading","layout":{"type":"default"}} -->
+<div class="wp-block-group elementor-element elementor-element-67ddece elementor-widget elementor-widget-heading"><!-- wp:html -->
+<p class="elementor-heading-title elementor-size-default">Our bottled water range uses NPB-PLA™ packaging with 0% PET.
+<br/><br/>
+The bottle is designed around a plant-based polymer approach rather than conventional petroleum-derived PET packaging.
+<br/><br/>
+That means the product combines the familiarity of bottled water with a different packaging material.</p>
+<!-- /wp:html --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"elementor-element elementor-element-d6a7785 e-con-full e-flex e-con e-parent","layout":{"type":"default"}} -->
+<div class="wp-block-group elementor-element elementor-element-d6a7785 e-con-full e-flex e-con e-parent"><!-- wp:group {"className":"elementor-element elementor-element-fce29a1 e-flex e-con-boxed e-con e-child","layout":{"type":"default"}} -->
+<div class="wp-block-group elementor-element elementor-element-fce29a1 e-flex e-con-boxed e-con e-child"><!-- wp:group {"className":"e-con-inner","layout":{"type":"default"}} -->
+<div class="wp-block-group e-con-inner"><!-- wp:group {"className":"elementor-element elementor-element-4d554cd elementor-widget__width-inherit elementor-widget elementor-widget-heading","layout":{"type":"default"}} -->
+<div class="wp-block-group elementor-element elementor-element-4d554cd elementor-widget__width-inherit elementor-widget elementor-widget-heading"><!-- wp:heading {"className":"elementor-heading-title elementor-size-default"} -->
+<h2 class="wp-block-heading elementor-heading-title elementor-size-default">Why NPB-PLA™?</h2>
+<!-- /wp:heading --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"elementor-element elementor-element-62250a0 elementor-widget elementor-widget-text-editor","layout":{"type":"default"}} -->
+<div class="wp-block-group elementor-element elementor-element-62250a0 elementor-widget elementor-widget-text-editor"><!-- wp:paragraph -->
+<p>The water is only one part of the product.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>The packaging determines how that water is contained, transported and experienced.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>NPB-PLA™ is our bottle platform designed around a different material approach to conventional PET.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><strong>0% PET</strong></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>The bottle uses no conventional PET.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><strong>Plant-Based Polymer</strong></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>NPB-PLA™ is based on a plant-derived polymer approach.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><strong>Familiar Bottle Format</strong></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Designed to retain the practicality and convenience expected from bottled water.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><strong>A Different Packaging Choice</strong></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>For businesses and consumers who want to move beyond conventional PET without abandoning packaged water.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"elementor-element elementor-element-2aaac98 elementor-widget elementor-widget-button","layout":{"type":"default"}} -->
+<div class="wp-block-group elementor-element elementor-element-2aaac98 elementor-widget elementor-widget-button"><!-- wp:html -->
+<a class="elementor-button elementor-button-link elementor-size-sm" href="https://www.notapetbottle.com/material/">
+<span class="elementor-button-content-wrapper">
+<span class="elementor-button-icon">
+<svg aria-hidden="true" class="e-font-icon-svg e-fas-arrow-right" viewbox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><path d="M190.5 66.9l22.2-22.2c9.4-9.4 24.6-9.4 33.9 0L441 239c9.4 9.4 9.4 24.6 0 33.9L246.6 467.3c-9.4 9.4-24.6 9.4-33.9 0l-22.2-22.2c-9.5-9.5-9.3-25 .4-34.3L311.4 296H24c-13.3 0-24-10.7-24-24v-32c0-13.3 10.7-24 24-24h287.4L190.9 101.2c-9.8-9.3-10-24.8-.4-34.3z"></path></svg> </span>
+<span class="elementor-button-text">Learn About NPB-PLA™</span>
+</span>
+</a>
+<!-- /wp:html --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"elementor-element elementor-element-0848f28 e-flex e-con-boxed e-con e-child","layout":{"type":"default"}} -->
+<div class="wp-block-group elementor-element elementor-element-0848f28 e-flex e-con-boxed e-con e-child"><!-- wp:group {"className":"e-con-inner","layout":{"type":"default"}} -->
+<div class="wp-block-group e-con-inner"><!-- wp:group {"className":"elementor-element elementor-element-1e080bf elementor-widget elementor-widget-image","layout":{"type":"default"}} -->
+<div class="wp-block-group elementor-element elementor-element-1e080bf elementor-widget elementor-widget-image"><!-- wp:html -->
+<img alt="Not A Pet Bottle - Natural Mineral Water 1000ml - From Feed Stock - Corn - In Daylight - PLA Water Bottle" class="attachment-large size-large wp-image-2444" decoding="async" height="800" loading="lazy" sizes="(max-width: 800px) 100vw, 800px" src="https://www.notapetbottle.com/wp-content/uploads/2026/08/Not-A-Pet-Bottle-Natural-Mineral-Water-1000ml-From-Feed-Stock-Corn-In-Daylight-1024x1024.webp" srcset="https://www.notapetbottle.com/wp-content/uploads/2026/08/Not-A-Pet-Bottle-Natural-Mineral-Water-1000ml-From-Feed-Stock-Corn-In-Daylight-1024x1024.webp 1024w, https://www.notapetbottle.com/wp-content/uploads/2026/08/Not-A-Pet-Bottle-Natural-Mineral-Water-1000ml-From-Feed-Stock-Corn-In-Daylight-300x300.webp 300w, https://www.notapetbottle.com/wp-content/uploads/2026/08/Not-A-Pet-Bottle-Natural-Mineral-Water-1000ml-From-Feed-Stock-Corn-In-Daylight-150x150.webp 150w, https://www.notapetbottle.com/wp-content/uploads/2026/08/Not-A-Pet-Bottle-Natural-Mineral-Water-1000ml-From-Feed-Stock-Corn-In-Daylight-768x768.webp 768w, https://www.notapetbottle.com/wp-content/uploads/2026/08/Not-A-Pet-Bottle-Natural-Mineral-Water-1000ml-From-Feed-Stock-Corn-In-Daylight-1536x1536.webp 1536w, https://www.notapetbottle.com/wp-content/uploads/2026/08/Not-A-Pet-Bottle-Natural-Mineral-Water-1000ml-From-Feed-Stock-Corn-In-Daylight.webp 1920w" width="800"/>
+<!-- /wp:html --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"elementor-element elementor-element-29df1e8 e-flex e-con-boxed e-con e-parent","layout":{"type":"default"}} -->
+<div class="wp-block-group elementor-element elementor-element-29df1e8 e-flex e-con-boxed e-con e-parent"><!-- wp:group {"className":"e-con-inner","layout":{"type":"default"}} -->
+<div class="wp-block-group e-con-inner"><!-- wp:group {"className":"elementor-element elementor-element-7041c6e elementor-widget__width-inherit elementor-widget elementor-widget-heading","layout":{"type":"default"}} -->
+<div class="wp-block-group elementor-element elementor-element-7041c6e elementor-widget__width-inherit elementor-widget elementor-widget-heading"><!-- wp:heading {"className":"elementor-heading-title elementor-size-default"} -->
+<h2 class="wp-block-heading elementor-heading-title elementor-size-default">Sustainable Bottled Water for Everyday Use</h2>
+<!-- /wp:heading --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"elementor-element elementor-element-9e872b3 elementor-widget elementor-widget-heading","layout":{"type":"default"}} -->
+<div class="wp-block-group elementor-element elementor-element-9e872b3 elementor-widget elementor-widget-heading"><!-- wp:html -->
+<p class="elementor-heading-title elementor-size-default">NPB is designed for situations where packaged water remains practical.
+
+Use it for:</p>
+<!-- /wp:html --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"elementor-element elementor-element-322bf3a e-grid e-con-boxed e-con e-parent","layout":{"type":"default"}} -->
+<div class="wp-block-group elementor-element elementor-element-322bf3a e-grid e-con-boxed e-con e-parent"><!-- wp:group {"className":"e-con-inner","layout":{"type":"default"}} -->
+<div class="wp-block-group e-con-inner"><!-- wp:group {"className":"elementor-element elementor-element-9cf0d52 e-con-full e-flex e-con e-child","layout":{"type":"default"}} -->
+<div class="wp-block-group elementor-element elementor-element-9cf0d52 e-con-full e-flex e-con e-child"><!-- wp:group {"className":"elementor-element elementor-element-515d296 elementor-widget elementor-widget-heading","layout":{"type":"default"}} -->
+<div class="wp-block-group elementor-element elementor-element-515d296 elementor-widget elementor-widget-heading"><!-- wp:heading {"className":"elementor-heading-title elementor-size-default"} -->
+<h2 class="wp-block-heading elementor-heading-title elementor-size-default">Home</h2>
+<!-- /wp:heading --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"elementor-element elementor-element-87da77f elementor-widget elementor-widget-heading","layout":{"type":"default"}} -->
+<div class="wp-block-group elementor-element elementor-element-87da77f elementor-widget elementor-widget-heading"><!-- wp:html -->
+<p class="elementor-heading-title elementor-size-default">Keep your everyday drinking water stocked without relying on conventional PET bottles.</p>
+<!-- /wp:html --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"elementor-element elementor-element-831d174 e-con-full e-flex e-con e-child","layout":{"type":"default"}} -->
+<div class="wp-block-group elementor-element elementor-element-831d174 e-con-full e-flex e-con e-child"><!-- wp:group {"className":"elementor-element elementor-element-fa29d31 elementor-widget elementor-widget-heading","layout":{"type":"default"}} -->
+<div class="wp-block-group elementor-element elementor-element-fa29d31 elementor-widget elementor-widget-heading"><!-- wp:heading {"className":"elementor-heading-title elementor-size-default"} -->
+<h2 class="wp-block-heading elementor-heading-title elementor-size-default">Office</h2>
+<!-- /wp:heading --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"elementor-element elementor-element-e1246b7 elementor-widget elementor-widget-heading","layout":{"type":"default"}} -->
+<div class="wp-block-group elementor-element elementor-element-e1246b7 elementor-widget elementor-widget-heading"><!-- wp:html -->
+<p class="elementor-heading-title elementor-size-default">Supply employees, meetings and visitors with bottled water in NPB-PLA™ packaging.</p>
+<!-- /wp:html --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"elementor-element elementor-element-97bde4b e-con-full e-flex e-con e-child","layout":{"type":"default"}} -->
+<div class="wp-block-group elementor-element elementor-element-97bde4b e-con-full e-flex e-con e-child"><!-- wp:group {"className":"elementor-element elementor-element-eda075f elementor-widget elementor-widget-heading","layout":{"type":"default"}} -->
+<div class="wp-block-group elementor-element elementor-element-eda075f elementor-widget elementor-widget-heading"><!-- wp:heading {"className":"elementor-heading-title elementor-size-default"} -->
+<h2 class="wp-block-heading elementor-heading-title elementor-size-default">Hospitality</h2>
+<!-- /wp:heading --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"elementor-element elementor-element-3c16d97 elementor-widget elementor-widget-heading","layout":{"type":"default"}} -->
+<div class="wp-block-group elementor-element elementor-element-3c16d97 elementor-widget elementor-widget-heading"><!-- wp:html -->
+<p class="elementor-heading-title elementor-size-default">Use alternative-to-PET bottled water for rooms, restaurants, conferences and guest experiences.</p>
+<!-- /wp:html --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"elementor-element elementor-element-4e89179 e-con-full e-flex e-con e-child","layout":{"type":"default"}} -->
+<div class="wp-block-group elementor-element elementor-element-4e89179 e-con-full e-flex e-con e-child"><!-- wp:group {"className":"elementor-element elementor-element-ce73e8e elementor-widget elementor-widget-heading","layout":{"type":"default"}} -->
+<div class="wp-block-group elementor-element elementor-element-ce73e8e elementor-widget elementor-widget-heading"><!-- wp:heading {"className":"elementor-heading-title elementor-size-default"} -->
+<h2 class="wp-block-heading elementor-heading-title elementor-size-default">Events</h2>
+<!-- /wp:heading --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"elementor-element elementor-element-4e885d5 elementor-widget elementor-widget-heading","layout":{"type":"default"}} -->
+<div class="wp-block-group elementor-element elementor-element-4e885d5 elementor-widget elementor-widget-heading"><!-- wp:html -->
+<p class="elementor-heading-title elementor-size-default">Provide individually packaged drinking water while offering a different packaging proposition.</p>
+<!-- /wp:html --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"elementor-element elementor-element-a35e686 e-con-full e-flex e-con e-child","layout":{"type":"default"}} -->
+<div class="wp-block-group elementor-element elementor-element-a35e686 e-con-full e-flex e-con e-child"><!-- wp:group {"className":"elementor-element elementor-element-823dd34 elementor-widget elementor-widget-heading","layout":{"type":"default"}} -->
+<div class="wp-block-group elementor-element elementor-element-823dd34 elementor-widget elementor-widget-heading"><!-- wp:heading {"className":"elementor-heading-title elementor-size-default"} -->
+<h2 class="wp-block-heading elementor-heading-title elementor-size-default">Business Supply</h2>
+<!-- /wp:heading --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"elementor-element elementor-element-ae3253d elementor-widget elementor-widget-heading","layout":{"type":"default"}} -->
+<div class="wp-block-group elementor-element elementor-element-ae3253d elementor-widget elementor-widget-heading"><!-- wp:html -->
+<p class="elementor-heading-title elementor-size-default">Order bottled water in packs for regular commercial requirements.</p>
+<!-- /wp:html --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"elementor-element elementor-element-a60ef9d e-flex e-con-boxed e-con e-parent","layout":{"type":"default"}} -->
+<div class="wp-block-group elementor-element elementor-element-a60ef9d e-flex e-con-boxed e-con e-parent"><!-- wp:group {"className":"e-con-inner","layout":{"type":"default"}} -->
+<div class="wp-block-group e-con-inner"><!-- wp:group {"className":"elementor-element elementor-element-194f64f e-con-full e-flex e-con e-child","layout":{"type":"default"}} -->
+<div class="wp-block-group elementor-element elementor-element-194f64f e-con-full e-flex e-con e-child"><!-- wp:group {"className":"elementor-element elementor-element-7811218 elementor-widget elementor-widget-heading","layout":{"type":"default"}} -->
+<div class="wp-block-group elementor-element elementor-element-7811218 elementor-widget elementor-widget-heading"><!-- wp:html -->
+<p class="elementor-heading-title elementor-size-default">[SUBSCRIBE]</p>
+<!-- /wp:html --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"elementor-element elementor-element-674c9b1 elementor-widget elementor-widget-heading","layout":{"type":"default"}} -->
+<div class="wp-block-group elementor-element elementor-element-674c9b1 elementor-widget elementor-widget-heading"><!-- wp:heading {"className":"elementor-heading-title elementor-size-default"} -->
+<h2 class="wp-block-heading elementor-heading-title elementor-size-default">Never run
+out. Ever.</h2>
+<!-- /wp:heading --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"elementor-element elementor-element-b224c35 elementor-widget elementor-widget-heading","layout":{"type":"default"}} -->
+<div class="wp-block-group elementor-element elementor-element-b224c35 elementor-widget elementor-widget-heading"><!-- wp:html -->
+<p class="elementor-heading-title elementor-size-default">Set a delivery cadence and keep your regular supply moving.<br/><br/>
+
+We'll deliver before your current supply runs out and coordinate the return of empties where applicable.</p>
+<!-- /wp:html --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"elementor-element elementor-element-250fc89 e-con-full e-flex e-con e-child","layout":{"type":"default"}} -->
+<div class="wp-block-group elementor-element elementor-element-250fc89 e-con-full e-flex e-con e-child"><!-- wp:group {"className":"elementor-element elementor-element-0446fd6 e-con-full e-flex e-con e-child","layout":{"type":"default"}} -->
+<div class="wp-block-group elementor-element elementor-element-0446fd6 e-con-full e-flex e-con e-child"><!-- wp:group {"className":"elementor-element elementor-element-51fcaf4 e-con-full e-flex e-con e-child","layout":{"type":"default"}} -->
+<div class="wp-block-group elementor-element elementor-element-51fcaf4 e-con-full e-flex e-con e-child"><!-- wp:group {"className":"elementor-element elementor-element-92eb979 elementor-widget elementor-widget-heading","layout":{"type":"default"}} -->
+<div class="wp-block-group elementor-element elementor-element-92eb979 elementor-widget elementor-widget-heading"><!-- wp:heading {"className":"elementor-heading-title elementor-size-default"} -->
+<h2 class="wp-block-heading elementor-heading-title elementor-size-default">Weekly</h2>
+<!-- /wp:heading --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"elementor-element elementor-element-cf40569 elementor-widget elementor-widget-heading","layout":{"type":"default"}} -->
+<div class="wp-block-group elementor-element elementor-element-cf40569 elementor-widget elementor-widget-heading"><!-- wp:html -->
+<p class="elementor-heading-title elementor-size-default">Best for households of 4+</p>
+<!-- /wp:html --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"elementor-element elementor-element-431f968 e-con-full e-flex e-con e-child","layout":{"type":"default"}} -->
+<div class="wp-block-group elementor-element elementor-element-431f968 e-con-full e-flex e-con e-child"><!-- wp:group {"className":"elementor-element elementor-element-a580fb8 elementor-widget elementor-widget-heading","layout":{"type":"default"}} -->
+<div class="wp-block-group elementor-element elementor-element-a580fb8 elementor-widget elementor-widget-heading"><!-- wp:html -->
+<p class="elementor-heading-title elementor-size-default">Save</p>
+<!-- /wp:html --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"elementor-element elementor-element-f609b69 elementor-widget elementor-widget-heading","layout":{"type":"default"}} -->
+<div class="wp-block-group elementor-element elementor-element-f609b69 elementor-widget elementor-widget-heading"><!-- wp:heading {"className":"elementor-heading-title elementor-size-default"} -->
+<h2 class="wp-block-heading elementor-heading-title elementor-size-default">15%</h2>
+<!-- /wp:heading --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"elementor-element elementor-element-423abc5 e-con-full e-flex e-con e-child","layout":{"type":"default"}} -->
+<div class="wp-block-group elementor-element elementor-element-423abc5 e-con-full e-flex e-con e-child"><!-- wp:group {"className":"elementor-element elementor-element-5526e5e e-con-full e-flex e-con e-child","layout":{"type":"default"}} -->
+<div class="wp-block-group elementor-element elementor-element-5526e5e e-con-full e-flex e-con e-child"><!-- wp:group {"className":"elementor-element elementor-element-1832b20 elementor-widget elementor-widget-heading","layout":{"type":"default"}} -->
+<div class="wp-block-group elementor-element elementor-element-1832b20 elementor-widget elementor-widget-heading"><!-- wp:heading {"className":"elementor-heading-title elementor-size-default"} -->
+<h2 class="wp-block-heading elementor-heading-title elementor-size-default">Bi-weekly</h2>
+<!-- /wp:heading --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"elementor-element elementor-element-2e3aa2a elementor-widget elementor-widget-heading","layout":{"type":"default"}} -->
+<div class="wp-block-group elementor-element elementor-element-2e3aa2a elementor-widget elementor-widget-heading"><!-- wp:html -->
+<p class="elementor-heading-title elementor-size-default">Most popular cadence</p>
+<!-- /wp:html --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"elementor-element elementor-element-021357e e-con-full e-flex e-con e-child","layout":{"type":"default"}} -->
+<div class="wp-block-group elementor-element elementor-element-021357e e-con-full e-flex e-con e-child"><!-- wp:group {"className":"elementor-element elementor-element-782ba8c elementor-widget elementor-widget-heading","layout":{"type":"default"}} -->
+<div class="wp-block-group elementor-element elementor-element-782ba8c elementor-widget elementor-widget-heading"><!-- wp:html -->
+<p class="elementor-heading-title elementor-size-default">Save</p>
+<!-- /wp:html --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"elementor-element elementor-element-5bc5e65 elementor-widget elementor-widget-heading","layout":{"type":"default"}} -->
+<div class="wp-block-group elementor-element elementor-element-5bc5e65 elementor-widget elementor-widget-heading"><!-- wp:heading {"className":"elementor-heading-title elementor-size-default"} -->
+<h2 class="wp-block-heading elementor-heading-title elementor-size-default">12%</h2>
+<!-- /wp:heading --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"elementor-element elementor-element-698d38e e-con-full e-flex e-con e-child","layout":{"type":"default"}} -->
+<div class="wp-block-group elementor-element elementor-element-698d38e e-con-full e-flex e-con e-child"><!-- wp:group {"className":"elementor-element elementor-element-36c2bd2 e-con-full e-flex e-con e-child","layout":{"type":"default"}} -->
+<div class="wp-block-group elementor-element elementor-element-36c2bd2 e-con-full e-flex e-con e-child"><!-- wp:group {"className":"elementor-element elementor-element-951e345 elementor-widget elementor-widget-heading","layout":{"type":"default"}} -->
+<div class="wp-block-group elementor-element elementor-element-951e345 elementor-widget elementor-widget-heading"><!-- wp:heading {"className":"elementor-heading-title elementor-size-default"} -->
+<h2 class="wp-block-heading elementor-heading-title elementor-size-default">Monthly</h2>
+<!-- /wp:heading --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"elementor-element elementor-element-93f9107 elementor-widget elementor-widget-heading","layout":{"type":"default"}} -->
+<div class="wp-block-group elementor-element elementor-element-93f9107 elementor-widget elementor-widget-heading"><!-- wp:html -->
+<p class="elementor-heading-title elementor-size-default">For light, daily drinkers</p>
+<!-- /wp:html --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"elementor-element elementor-element-85426cd e-con-full e-flex e-con e-child","layout":{"type":"default"}} -->
+<div class="wp-block-group elementor-element elementor-element-85426cd e-con-full e-flex e-con e-child"><!-- wp:group {"className":"elementor-element elementor-element-4621613 elementor-widget elementor-widget-heading","layout":{"type":"default"}} -->
+<div class="wp-block-group elementor-element elementor-element-4621613 elementor-widget elementor-widget-heading"><!-- wp:html -->
+<p class="elementor-heading-title elementor-size-default">Save</p>
+<!-- /wp:html --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"elementor-element elementor-element-1ad0ef4 elementor-widget elementor-widget-heading","layout":{"type":"default"}} -->
+<div class="wp-block-group elementor-element elementor-element-1ad0ef4 elementor-widget elementor-widget-heading"><!-- wp:heading {"className":"elementor-heading-title elementor-size-default"} -->
+<h2 class="wp-block-heading elementor-heading-title elementor-size-default">8%</h2>
+<!-- /wp:heading --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"elementor-element elementor-element-b1efe93 e-flex e-con-boxed e-con e-parent","layout":{"type":"default"}} -->
+<div class="wp-block-group elementor-element elementor-element-b1efe93 e-flex e-con-boxed e-con e-parent"><!-- wp:group {"className":"e-con-inner","layout":{"type":"default"}} -->
+<div class="wp-block-group e-con-inner"><!-- wp:group {"className":"elementor-element elementor-element-200c389 elementor-widget elementor-widget-heading","layout":{"type":"default"}} -->
+<div class="wp-block-group elementor-element elementor-element-200c389 elementor-widget elementor-widget-heading"><!-- wp:html -->
+<p class="elementor-heading-title elementor-size-default">[FAQ]</p>
+<!-- /wp:html --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"elementor-element elementor-element-0e6149a elementor-widget__width-inherit elementor-widget elementor-widget-heading","layout":{"type":"default"}} -->
+<div class="wp-block-group elementor-element elementor-element-0e6149a elementor-widget__width-inherit elementor-widget elementor-widget-heading"><!-- wp:heading {"className":"elementor-heading-title elementor-size-default"} -->
+<h2 class="wp-block-heading elementor-heading-title elementor-size-default">Frequently Asked Questions About Our Bottled Water</h2>
+<!-- /wp:heading --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"elementor-element elementor-element-47cf999 elementor-widget elementor-widget-n-accordion","layout":{"type":"default"}} -->
+<div class="wp-block-group elementor-element elementor-element-47cf999 elementor-widget elementor-widget-n-accordion"><!-- wp:html -->
+<div aria-label="Accordion. Open links with Enter or Space, close with Escape, and navigate with Arrow Keys" class="e-n-accordion">
+<details class="e-n-accordion-item" id="e-n-accordion-item-7520" open="">
+<summary aria-controls="e-n-accordion-item-7520" aria-expanded="true" class="e-n-accordion-item-title" tabindex="0">
+<span class="e-n-accordion-item-title-header"><div class="e-n-accordion-item-title-text"> What bottled water does Not A PET Bottle offer? </div></span>
+<span class="e-n-accordion-item-title-icon">
+<span class="e-opened"><svg aria-hidden="true" class="e-font-icon-svg e-fas-minus" viewbox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><path d="M416 208H32c-17.67 0-32 14.33-32 32v32c0 17.67 14.33 32 32 32h384c17.67 0 32-14.33 32-32v-32c0-17.67-14.33-32-32-32z"></path></svg></span>
+<span class="e-closed"><svg aria-hidden="true" class="e-font-icon-svg e-fas-plus" viewbox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><path d="M416 208H272V64c0-17.67-14.33-32-32-32h-32c-17.67 0-32 14.33-32 32v144H32c-17.67 0-32 14.33-32 32v32c0 17.67 14.33 32 32 32h144v144c0 17.67 14.33 32 32 32h32c17.67 0 32-14.33 32-32V304h144c17.67 0 32-14.33 32-32v-32c0-17.67-14.33-32-32-32z"></path></svg></span>
+</span>
+</summary>
+<div aria-labelledby="e-n-accordion-item-7520" class="elementor-element elementor-element-e78a250 e-con-full e-flex e-con e-child" role="region">
+<div class="elementor-element elementor-element-649a014 elementor-widget elementor-widget-text-editor">
+<p class="PDq2pG_selectionAnchorContainer">Not A PET Bottle currently offers <strong>Packaged Drinking Water</strong> and <strong>Natural Mineral Water</strong>, both available in NPB-PLA™ packaging.</p> </div>
+</div>
+</details>
+<details class="e-n-accordion-item" id="e-n-accordion-item-7521">
+<summary aria-controls="e-n-accordion-item-7521" aria-expanded="false" class="e-n-accordion-item-title" tabindex="-1">
+<span class="e-n-accordion-item-title-header"><div class="e-n-accordion-item-title-text"> What is NPB-PLA™? </div></span>
+<span class="e-n-accordion-item-title-icon">
+<span class="e-opened"><svg aria-hidden="true" class="e-font-icon-svg e-fas-minus" viewbox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><path d="M416 208H32c-17.67 0-32 14.33-32 32v32c0 17.67 14.33 32 32 32h384c17.67 0 32-14.33 32-32v-32c0-17.67-14.33-32-32-32z"></path></svg></span>
+<span class="e-closed"><svg aria-hidden="true" class="e-font-icon-svg e-fas-plus" viewbox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><path d="M416 208H272V64c0-17.67-14.33-32-32-32h-32c-17.67 0-32 14.33-32 32v144H32c-17.67 0-32 14.33-32 32v32c0 17.67 14.33 32 32 32h144v144c0 17.67 14.33 32 32 32h32c17.67 0 32-14.33 32-32V304h144c17.67 0 32-14.33 32-32v-32c0-17.67-14.33-32-32-32z"></path></svg></span>
+</span>
+</summary>
+<div aria-labelledby="e-n-accordion-item-7521" class="elementor-element elementor-element-0073f4b e-con-full e-flex e-con e-child" role="region">
+<div class="elementor-element elementor-element-fa81f48 elementor-widget elementor-widget-text-editor">
+<p class="PDq2pG_selectionAnchorContainer">NPB-PLA™ is the bottle packaging platform used for the Not A PET Bottle range. It uses a plant-based polymer approach and contains 0% PET.</p> </div>
+</div>
+</details>
+<details class="e-n-accordion-item" id="e-n-accordion-item-7522">
+<summary aria-controls="e-n-accordion-item-7522" aria-expanded="false" class="e-n-accordion-item-title" tabindex="-1">
+<span class="e-n-accordion-item-title-header"><div class="e-n-accordion-item-title-text"> Is NPB-PLA™ PET? </div></span>
+<span class="e-n-accordion-item-title-icon">
+<span class="e-opened"><svg aria-hidden="true" class="e-font-icon-svg e-fas-minus" viewbox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><path d="M416 208H32c-17.67 0-32 14.33-32 32v32c0 17.67 14.33 32 32 32h384c17.67 0 32-14.33 32-32v-32c0-17.67-14.33-32-32-32z"></path></svg></span>
+<span class="e-closed"><svg aria-hidden="true" class="e-font-icon-svg e-fas-plus" viewbox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><path d="M416 208H272V64c0-17.67-14.33-32-32-32h-32c-17.67 0-32 14.33-32 32v144H32c-17.67 0-32 14.33-32 32v32c0 17.67 14.33 32 32 32h144v144c0 17.67 14.33 32 32 32h32c17.67 0 32-14.33 32-32V304h144c17.67 0 32-14.33 32-32v-32c0-17.67-14.33-32-32-32z"></path></svg></span>
+</span>
+</summary>
+<div aria-labelledby="e-n-accordion-item-7522" class="elementor-element elementor-element-9bc652b e-con-full e-flex e-con e-child" role="region">
+<div class="elementor-element elementor-element-6110b3f elementor-widget elementor-widget-text-editor">
+<p class="PDq2pG_selectionAnchorContainer">No. NPB-PLA™ is positioned as an alternative to conventional PET packaging.</p> </div>
+</div>
+</details>
+<details class="e-n-accordion-item" id="e-n-accordion-item-7523">
+<summary aria-controls="e-n-accordion-item-7523" aria-expanded="false" class="e-n-accordion-item-title" tabindex="-1">
+<span class="e-n-accordion-item-title-header"><div class="e-n-accordion-item-title-text"> Does the bottle contain PET? </div></span>
+<span class="e-n-accordion-item-title-icon">
+<span class="e-opened"><svg aria-hidden="true" class="e-font-icon-svg e-fas-minus" viewbox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><path d="M416 208H32c-17.67 0-32 14.33-32 32v32c0 17.67 14.33 32 32 32h384c17.67 0 32-14.33 32-32v-32c0-17.67-14.33-32-32-32z"></path></svg></span>
+<span class="e-closed"><svg aria-hidden="true" class="e-font-icon-svg e-fas-plus" viewbox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><path d="M416 208H272V64c0-17.67-14.33-32-32-32h-32c-17.67 0-32 14.33-32 32v144H32c-17.67 0-32 14.33-32 32v32c0 17.67 14.33 32 32 32h144v144c0 17.67 14.33 32 32 32h32c17.67 0 32-14.33 32-32V304h144c17.67 0 32-14.33 32-32v-32c0-17.67-14.33-32-32-32z"></path></svg></span>
+</span>
+</summary>
+<div aria-labelledby="e-n-accordion-item-7523" class="elementor-element elementor-element-28850b2 e-con-full e-flex e-con e-child" role="region">
+<div class="elementor-element elementor-element-c96b0bf elementor-widget elementor-widget-text-editor">
+<p class="PDq2pG_selectionAnchorContainer">The product specification states <strong>0% PET</strong>.</p> </div>
+</div>
+</details>
+<details class="e-n-accordion-item" id="e-n-accordion-item-7524">
+<summary aria-controls="e-n-accordion-item-7524" aria-expanded="false" class="e-n-accordion-item-title" tabindex="-1">
+<span class="e-n-accordion-item-title-header"><div class="e-n-accordion-item-title-text"> Is the bottle plant-based? </div></span>
+<span class="e-n-accordion-item-title-icon">
+<span class="e-opened"><svg aria-hidden="true" class="e-font-icon-svg e-fas-minus" viewbox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><path d="M416 208H32c-17.67 0-32 14.33-32 32v32c0 17.67 14.33 32 32 32h384c17.67 0 32-14.33 32-32v-32c0-17.67-14.33-32-32-32z"></path></svg></span>
+<span class="e-closed"><svg aria-hidden="true" class="e-font-icon-svg e-fas-plus" viewbox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><path d="M416 208H272V64c0-17.67-14.33-32-32-32h-32c-17.67 0-32 14.33-32 32v144H32c-17.67 0-32 14.33-32 32v32c0 17.67 14.33 32 32 32h144v144c0 17.67 14.33 32 32 32h32c17.67 0 32-14.33 32-32V304h144c17.67 0 32-14.33 32-32v-32c0-17.67-14.33-32-32-32z"></path></svg></span>
+</span>
+</summary>
+<div aria-labelledby="e-n-accordion-item-7524" class="elementor-element elementor-element-99dec7d e-con-full e-flex e-con e-child" role="region">
+<div class="elementor-element elementor-element-d056998 elementor-widget elementor-widget-text-editor">
+<p class="PDq2pG_selectionAnchorContainer">Yes. NPB-PLA™ is positioned as a plant-based bottle and uses a plant-based polymer approach.</p> </div>
+</div>
+</details>
+<details class="e-n-accordion-item" id="e-n-accordion-item-7525">
+<summary aria-controls="e-n-accordion-item-7525" aria-expanded="false" class="e-n-accordion-item-title" tabindex="-1">
+<span class="e-n-accordion-item-title-header"><div class="e-n-accordion-item-title-text"> What bottle size is available? </div></span>
+<span class="e-n-accordion-item-title-icon">
+<span class="e-opened"><svg aria-hidden="true" class="e-font-icon-svg e-fas-minus" viewbox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><path d="M416 208H32c-17.67 0-32 14.33-32 32v32c0 17.67 14.33 32 32 32h384c17.67 0 32-14.33 32-32v-32c0-17.67-14.33-32-32-32z"></path></svg></span>
+<span class="e-closed"><svg aria-hidden="true" class="e-font-icon-svg e-fas-plus" viewbox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><path d="M416 208H272V64c0-17.67-14.33-32-32-32h-32c-17.67 0-32 14.33-32 32v144H32c-17.67 0-32 14.33-32 32v32c0 17.67 14.33 32 32 32h144v144c0 17.67 14.33 32 32 32h32c17.67 0 32-14.33 32-32V304h144c17.67 0 32-14.33 32-32v-32c0-17.67-14.33-32-32-32z"></path></svg></span>
+</span>
+</summary>
+<div aria-labelledby="e-n-accordion-item-7525" class="elementor-element elementor-element-e84d33b e-con-full e-flex e-con e-child" role="region">
+<div class="elementor-element elementor-element-60aed4c elementor-widget elementor-widget-text-editor">
+<p class="PDq2pG_selectionAnchorContainer">The current product range is available in <strong>1000 ml / 1L bottles</strong>.</p> </div>
+</div>
+</details>
+<details class="e-n-accordion-item" id="e-n-accordion-item-7526">
+<summary aria-controls="e-n-accordion-item-7526" aria-expanded="false" class="e-n-accordion-item-title" tabindex="-1">
+<span class="e-n-accordion-item-title-header"><div class="e-n-accordion-item-title-text"> How many bottles are in one pack? </div></span>
+<span class="e-n-accordion-item-title-icon">
+<span class="e-opened"><svg aria-hidden="true" class="e-font-icon-svg e-fas-minus" viewbox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><path d="M416 208H32c-17.67 0-32 14.33-32 32v32c0 17.67 14.33 32 32 32h384c17.67 0 32-14.33 32-32v-32c0-17.67-14.33-32-32-32z"></path></svg></span>
+<span class="e-closed"><svg aria-hidden="true" class="e-font-icon-svg e-fas-plus" viewbox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><path d="M416 208H272V64c0-17.67-14.33-32-32-32h-32c-17.67 0-32 14.33-32 32v144H32c-17.67 0-32 14.33-32 32v32c0 17.67 14.33 32 32 32h144v144c0 17.67 14.33 32 32 32h32c17.67 0 32-14.33 32-32V304h144c17.67 0 32-14.33 32-32v-32c0-17.67-14.33-32-32-32z"></path></svg></span>
+</span>
+</summary>
+<div aria-labelledby="e-n-accordion-item-7526" class="elementor-element elementor-element-5ebadb2 e-con-full e-flex e-con e-child" role="region">
+<div class="elementor-element elementor-element-5ed2a3d elementor-widget elementor-widget-text-editor">
+<p class="PDq2pG_selectionAnchorContainer">Each pack contains <strong>12 bottles</strong>.</p> </div>
+</div>
+</details>
+<details class="e-n-accordion-item" id="e-n-accordion-item-7527">
+<summary aria-controls="e-n-accordion-item-7527" aria-expanded="false" class="e-n-accordion-item-title" tabindex="-1">
+<span class="e-n-accordion-item-title-header"><div class="e-n-accordion-item-title-text"> What is the TDS of the water? </div></span>
+<span class="e-n-accordion-item-title-icon">
+<span class="e-opened"><svg aria-hidden="true" class="e-font-icon-svg e-fas-minus" viewbox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><path d="M416 208H32c-17.67 0-32 14.33-32 32v32c0 17.67 14.33 32 32 32h384c17.67 0 32-14.33 32-32v-32c0-17.67-14.33-32-32-32z"></path></svg></span>
+<span class="e-closed"><svg aria-hidden="true" class="e-font-icon-svg e-fas-plus" viewbox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><path d="M416 208H272V64c0-17.67-14.33-32-32-32h-32c-17.67 0-32 14.33-32 32v144H32c-17.67 0-32 14.33-32 32v32c0 17.67 14.33 32 32 32h144v144c0 17.67 14.33 32 32 32h32c17.67 0 32-14.33 32-32V304h144c17.67 0 32-14.33 32-32v-32c0-17.67-14.33-32-32-32z"></path></svg></span>
+</span>
+</summary>
+<div aria-labelledby="e-n-accordion-item-7527" class="elementor-element elementor-element-69a9d64 e-con-full e-flex e-con e-child" role="region">
+<div class="elementor-element elementor-element-255aebc elementor-widget elementor-widget-text-editor">
+<p class="PDq2pG_selectionAnchorContainer">The listed product specification is <strong>180 mg/L TDS</strong>.</p> </div>
+</div>
+</details>
+<details class="e-n-accordion-item" id="e-n-accordion-item-7528">
+<summary aria-controls="e-n-accordion-item-7528" aria-expanded="false" class="e-n-accordion-item-title" tabindex="-1">
+<span class="e-n-accordion-item-title-header"><div class="e-n-accordion-item-title-text"> What is the pH? </div></span>
+<span class="e-n-accordion-item-title-icon">
+<span class="e-opened"><svg aria-hidden="true" class="e-font-icon-svg e-fas-minus" viewbox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><path d="M416 208H32c-17.67 0-32 14.33-32 32v32c0 17.67 14.33 32 32 32h384c17.67 0 32-14.33 32-32v-32c0-17.67-14.33-32-32-32z"></path></svg></span>
+<span class="e-closed"><svg aria-hidden="true" class="e-font-icon-svg e-fas-plus" viewbox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><path d="M416 208H272V64c0-17.67-14.33-32-32-32h-32c-17.67 0-32 14.33-32 32v144H32c-17.67 0-32 14.33-32 32v32c0 17.67 14.33 32 32 32h144v144c0 17.67 14.33 32 32 32h32c17.67 0 32-14.33 32-32V304h144c17.67 0 32-14.33 32-32v-32c0-17.67-14.33-32-32-32z"></path></svg></span>
+</span>
+</summary>
+<div aria-labelledby="e-n-accordion-item-7528" class="elementor-element elementor-element-94e0080 e-con-full e-flex e-con e-child" role="region">
+<div class="elementor-element elementor-element-366a9da elementor-widget elementor-widget-text-editor">
+<p class="PDq2pG_selectionAnchorContainer">The listed product specification is <strong>pH 7.4</strong>.</p> </div>
+</div>
+</details>
+<details class="e-n-accordion-item" id="e-n-accordion-item-7529">
+<summary aria-controls="e-n-accordion-item-7529" aria-expanded="false" class="e-n-accordion-item-title" tabindex="-1">
+<span class="e-n-accordion-item-title-header"><div class="e-n-accordion-item-title-text"> Do you offer natural mineral water? </div></span>
+<span class="e-n-accordion-item-title-icon">
+<span class="e-opened"><svg aria-hidden="true" class="e-font-icon-svg e-fas-minus" viewbox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><path d="M416 208H32c-17.67 0-32 14.33-32 32v32c0 17.67 14.33 32 32 32h384c17.67 0 32-14.33 32-32v-32c0-17.67-14.33-32-32-32z"></path></svg></span>
+<span class="e-closed"><svg aria-hidden="true" class="e-font-icon-svg e-fas-plus" viewbox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><path d="M416 208H272V64c0-17.67-14.33-32-32-32h-32c-17.67 0-32 14.33-32 32v144H32c-17.67 0-32 14.33-32 32v32c0 17.67 14.33 32 32 32h144v144c0 17.67 14.33 32 32 32h32c17.67 0 32-14.33 32-32V304h144c17.67 0 32-14.33 32-32v-32c0-17.67-14.33-32-32-32z"></path></svg></span>
+</span>
+</summary>
+<div aria-labelledby="e-n-accordion-item-7529" class="elementor-element elementor-element-8c28123 e-con-full e-flex e-con e-child" role="region">
+<div class="elementor-element elementor-element-a209dd4 elementor-widget elementor-widget-text-editor">
+<p class="PDq2pG_selectionAnchorContainer">Yes. Natural Mineral Water is available in the NPB-PLA™ bottle format.</p> </div>
+</div>
+</details>
+<details class="e-n-accordion-item" id="e-n-accordion-item-75210">
+<summary aria-controls="e-n-accordion-item-75210" aria-expanded="false" class="e-n-accordion-item-title" tabindex="-1">
+<span class="e-n-accordion-item-title-header"><div class="e-n-accordion-item-title-text"> Do you offer packaged drinking water? </div></span>
+<span class="e-n-accordion-item-title-icon">
+<span class="e-opened"><svg aria-hidden="true" class="e-font-icon-svg e-fas-minus" viewbox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><path d="M416 208H32c-17.67 0-32 14.33-32 32v32c0 17.67 14.33 32 32 32h384c17.67 0 32-14.33 32-32v-32c0-17.67-14.33-32-32-32z"></path></svg></span>
+<span class="e-closed"><svg aria-hidden="true" class="e-font-icon-svg e-fas-plus" viewbox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><path d="M416 208H272V64c0-17.67-14.33-32-32-32h-32c-17.67 0-32 14.33-32 32v144H32c-17.67 0-32 14.33-32 32v32c0 17.67 14.33 32 32 32h144v144c0 17.67 14.33 32 32 32h32c17.67 0 32-14.33 32-32V304h144c17.67 0 32-14.33 32-32v-32c0-17.67-14.33-32-32-32z"></path></svg></span>
+</span>
+</summary>
+<div aria-labelledby="e-n-accordion-item-75210" class="elementor-element elementor-element-03c4020 e-con-full e-flex e-con e-child" role="region">
+<div class="elementor-element elementor-element-c1ef4b2 elementor-widget elementor-widget-text-editor">
+<p class="PDq2pG_selectionAnchorContainer">Yes. Packaged Drinking Water is available in the NPB-PLA™ bottle format.</p> </div>
+</div>
+</details>
+<details class="e-n-accordion-item" id="e-n-accordion-item-75211">
+<summary aria-controls="e-n-accordion-item-75211" aria-expanded="false" class="e-n-accordion-item-title" tabindex="-1">
+<span class="e-n-accordion-item-title-header"><div class="e-n-accordion-item-title-text"> Where do you deliver? </div></span>
+<span class="e-n-accordion-item-title-icon">
+<span class="e-opened"><svg aria-hidden="true" class="e-font-icon-svg e-fas-minus" viewbox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><path d="M416 208H32c-17.67 0-32 14.33-32 32v32c0 17.67 14.33 32 32 32h384c17.67 0 32-14.33 32-32v-32c0-17.67-14.33-32-32-32z"></path></svg></span>
+<span class="e-closed"><svg aria-hidden="true" class="e-font-icon-svg e-fas-plus" viewbox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><path d="M416 208H272V64c0-17.67-14.33-32-32-32h-32c-17.67 0-32 14.33-32 32v144H32c-17.67 0-32 14.33-32 32v32c0 17.67 14.33 32 32 32h144v144c0 17.67 14.33 32 32 32h32c17.67 0 32-14.33 32-32V304h144c17.67 0 32-14.33 32-32v-32c0-17.67-14.33-32-32-32z"></path></svg></span>
+</span>
+</summary>
+<div aria-labelledby="e-n-accordion-item-75211" class="elementor-element elementor-element-36e5c27 e-con-full e-flex e-con e-child" role="region">
+<div class="elementor-element elementor-element-0d9c0f7 elementor-widget elementor-widget-text-editor">
+<p class="PDq2pG_selectionAnchorContainer">The current service information states <strong>pan-India delivery</strong>.</p> </div>
+</div>
+</details>
+<details class="e-n-accordion-item" id="e-n-accordion-item-75212">
+<summary aria-controls="e-n-accordion-item-75212" aria-expanded="false" class="e-n-accordion-item-title" tabindex="-1">
+<span class="e-n-accordion-item-title-header"><div class="e-n-accordion-item-title-text"> How long does delivery take? </div></span>
+<span class="e-n-accordion-item-title-icon">
+<span class="e-opened"><svg aria-hidden="true" class="e-font-icon-svg e-fas-minus" viewbox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><path d="M416 208H32c-17.67 0-32 14.33-32 32v32c0 17.67 14.33 32 32 32h384c17.67 0 32-14.33 32-32v-32c0-17.67-14.33-32-32-32z"></path></svg></span>
+<span class="e-closed"><svg aria-hidden="true" class="e-font-icon-svg e-fas-plus" viewbox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><path d="M416 208H272V64c0-17.67-14.33-32-32-32h-32c-17.67 0-32 14.33-32 32v144H32c-17.67 0-32 14.33-32 32v32c0 17.67 14.33 32 32 32h144v144c0 17.67 14.33 32 32 32h32c17.67 0 32-14.33 32-32V304h144c17.67 0 32-14.33 32-32v-32c0-17.67-14.33-32-32-32z"></path></svg></span>
+</span>
+</summary>
+<div aria-labelledby="e-n-accordion-item-75212" class="elementor-element elementor-element-a7182f0 e-con-full e-flex e-con e-child" role="region">
+<div class="elementor-element elementor-element-e77e098 elementor-widget elementor-widget-text-editor">
+<p class="PDq2pG_selectionAnchorContainer">The listed delivery timeframe is <strong>2–4 business days</strong>.</p> </div>
+</div>
+</details>
+<details class="e-n-accordion-item" id="e-n-accordion-item-75213">
+<summary aria-controls="e-n-accordion-item-75213" aria-expanded="false" class="e-n-accordion-item-title" tabindex="-1">
+<span class="e-n-accordion-item-title-header"><div class="e-n-accordion-item-title-text"> Is shipping free? </div></span>
+<span class="e-n-accordion-item-title-icon">
+<span class="e-opened"><svg aria-hidden="true" class="e-font-icon-svg e-fas-minus" viewbox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><path d="M416 208H32c-17.67 0-32 14.33-32 32v32c0 17.67 14.33 32 32 32h384c17.67 0 32-14.33 32-32v-32c0-17.67-14.33-32-32-32z"></path></svg></span>
+<span class="e-closed"><svg aria-hidden="true" class="e-font-icon-svg e-fas-plus" viewbox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><path d="M416 208H272V64c0-17.67-14.33-32-32-32h-32c-17.67 0-32 14.33-32 32v144H32c-17.67 0-32 14.33-32 32v32c0 17.67 14.33 32 32 32h144v144c0 17.67 14.33 32 32 32h32c17.67 0 32-14.33 32-32V304h144c17.67 0 32-14.33 32-32v-32c0-17.67-14.33-32-32-32z"></path></svg></span>
+</span>
+</summary>
+<div aria-labelledby="e-n-accordion-item-75213" class="elementor-element elementor-element-517d23d e-con-full e-flex e-con e-child" role="region">
+<div class="elementor-element elementor-element-636e4da elementor-widget elementor-widget-text-editor">
+<p class="PDq2pG_selectionAnchorContainer">Free shipping is available on orders above <strong>₹999</strong> according to the current product-page information.</p> </div>
+</div>
+</details>
+<details class="e-n-accordion-item" id="e-n-accordion-item-75214">
+<summary aria-controls="e-n-accordion-item-75214" aria-expanded="false" class="e-n-accordion-item-title" tabindex="-1">
+<span class="e-n-accordion-item-title-header"><div class="e-n-accordion-item-title-text"> Can I subscribe to regular bottled-water delivery? </div></span>
+<span class="e-n-accordion-item-title-icon">
+<span class="e-opened"><svg aria-hidden="true" class="e-font-icon-svg e-fas-minus" viewbox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><path d="M416 208H32c-17.67 0-32 14.33-32 32v32c0 17.67 14.33 32 32 32h384c17.67 0 32-14.33 32-32v-32c0-17.67-14.33-32-32-32z"></path></svg></span>
+<span class="e-closed"><svg aria-hidden="true" class="e-font-icon-svg e-fas-plus" viewbox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><path d="M416 208H272V64c0-17.67-14.33-32-32-32h-32c-17.67 0-32 14.33-32 32v144H32c-17.67 0-32 14.33-32 32v32c0 17.67 14.33 32 32 32h144v144c0 17.67 14.33 32 32 32h32c17.67 0 32-14.33 32-32V304h144c17.67 0 32-14.33 32-32v-32c0-17.67-14.33-32-32-32z"></path></svg></span>
+</span>
+</summary>
+<div aria-labelledby="e-n-accordion-item-75214" class="elementor-element elementor-element-29e02a9 e-con-full e-flex e-con e-child" role="region">
+<div class="elementor-element elementor-element-7e73cbf elementor-widget elementor-widget-text-editor">
+<p class="PDq2pG_selectionAnchorContainer">Yes. The current subscription options are <strong>weekly, bi-weekly and monthly</strong>.</p> </div>
+</div>
+</details>
+<details class="e-n-accordion-item" id="e-n-accordion-item-75215">
+<summary aria-controls="e-n-accordion-item-75215" aria-expanded="false" class="e-n-accordion-item-title" tabindex="-1">
+<span class="e-n-accordion-item-title-header"><div class="e-n-accordion-item-title-text"> What are the subscription savings? </div></span>
+<span class="e-n-accordion-item-title-icon">
+<span class="e-opened"><svg aria-hidden="true" class="e-font-icon-svg e-fas-minus" viewbox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><path d="M416 208H32c-17.67 0-32 14.33-32 32v32c0 17.67 14.33 32 32 32h384c17.67 0 32-14.33 32-32v-32c0-17.67-14.33-32-32-32z"></path></svg></span>
+<span class="e-closed"><svg aria-hidden="true" class="e-font-icon-svg e-fas-plus" viewbox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><path d="M416 208H272V64c0-17.67-14.33-32-32-32h-32c-17.67 0-32 14.33-32 32v144H32c-17.67 0-32 14.33-32 32v32c0 17.67 14.33 32 32 32h144v144c0 17.67 14.33 32 32 32h32c17.67 0 32-14.33 32-32V304h144c17.67 0 32-14.33 32-32v-32c0-17.67-14.33-32-32-32z"></path></svg></span>
+</span>
+</summary>
+<div aria-labelledby="e-n-accordion-item-75215" class="elementor-element elementor-element-f5a1dd4 e-con-full e-flex e-con e-child" role="region">
+<div class="elementor-element elementor-element-0c5239b elementor-widget elementor-widget-text-editor">
+<p class="PDq2pG_selectionAnchorContainer">The current offers are:</p><ul><li>Weekly — <strong>15%</strong></li><li>Bi-weekly — <strong>12%</strong></li><li>Monthly — <strong>8%</strong></li></ul> </div>
+</div>
+</details>
+</div>
+<!-- /wp:html --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->

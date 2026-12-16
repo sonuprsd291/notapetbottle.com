@@ -24,7 +24,14 @@ jobs:
         env:
           WPU: ${{ secrets.WP_USER || secrets.WP_USERNAME || secrets.WP_ADMIN_USER || secrets.WP_ADMIN_USERNAME }}
           WPP: ${{ secrets.WP_APP_PASSWORD || secrets.WP_APPLICATION_PASSWORD || secrets.WP_PASSWORD || secrets.WP_ADMIN_PASSWORD || secrets.WP_ADMIN_SECRET }}
-        run: python3 .github/scripts/wp_swap_page.py "$(jq -r .page_id rebuild/next-swap.json)" "$(jq -r .src rebuild/next-swap.json)" "$(jq -r .draft_id rebuild/next-swap.json)"
+        run: |
+          if jq -e 'type=="array"' rebuild/next-swap.json >/dev/null; then
+            jq -c '.[]' rebuild/next-swap.json | while read -r it; do
+              python3 .github/scripts/wp_swap_page.py "$(echo "$it" | jq -r .page_id)" "$(echo "$it" | jq -r .src)" "$(echo "$it" | jq -r .draft_id)"
+            done
+          else
+            python3 .github/scripts/wp_swap_page.py "$(jq -r .page_id rebuild/next-swap.json)" "$(jq -r .src rebuild/next-swap.json)" "$(jq -r .draft_id rebuild/next-swap.json)"
+          fi
       - name: Push backup + result to branch backup-pages
         if: always()
         env:

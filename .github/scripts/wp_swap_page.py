@@ -32,6 +32,6 @@ time.sleep(5)
 req = urllib.request.Request(after['link'] + f'?nocache={int(time.time())}', headers={'User-Agent': 'Mozilla/5.0'})
 html = urllib.request.urlopen(req, timeout=60).read().decode('utf-8', 'replace')
 open(f'out/page-{pid}-live.html', 'w').write(html)
-summary = {'id': pid, 'link': after['link'], 'edit_mode': em, 'live_has_new': 'napb-page' in html, 'live_has_elementor_page': f'data-elementor-id="{pid}"' in html,
-           'rank_math_title': '<title>' + html.split('<title>')[1].split('</title>')[0] if '<title>' in html else None, 'h1_count': html.count('<h1')}
+summary = {'id': pid, 'link': after['link'], 'edit_mode': em, 'live_has_new': ('napb-page' in html or 'napb-el' in html), 'live_has_elementor_page': f'data-elementor-id="{pid}"' in html,
+           'rank_math_title': '<title>' + html.split('<title>')[1].split('</title>')[0] if '<title>' in html else None, 'h1_count': html.count('<h1'), 'html_len': len(html), 'has_napb_el': 'napb-el' in html}
 json.dump(summary, open(f'out/summary-{pid}.json', 'w'), indent=1); print(json.dumps(summary, indent=1))
