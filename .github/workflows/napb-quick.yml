@@ -13,6 +13,9 @@ concurrency:
   group: napb-quick
   cancel-in-progress: true
 
+permissions:
+  contents: write
+
 jobs:
   quick:
     runs-on: ubuntu-latest
@@ -50,10 +53,18 @@ jobs:
           LFTP
           date; lftp -c "open --env-password -u \"$FTP_USER\" \"$HOST\"; source cmds.lftp" || echo "lftp exit $?"; date
           find q -type f | wc -l
-      - if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: napb-quick
-          path: q/
-          retention-days: 1
-          include-hidden-files: true
+      - name: Redact wp-config secrets and push to a private branch
+        if: always()
+        env:
+          BR: snapshot-quick
+          TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          cd q
+          find . \( -name 'wp-config*.php' -o -name '.env' \) -type f | while read -r f; do
+            sed -i -E "s/(define\(\s*['\"](DB_PASSWORD|DB_USER|AUTH_KEY|SECURE_AUTH_KEY|LOGGED_IN_KEY|NONCE_KEY|AUTH_SALT|SECURE_AUTH_SALT|LOGGED_IN_SALT|NONCE_SALT)['\"]\s*,\s*)(['\"]).*\3(\s*\))/\1'REDACTED'\4/" "$f"
+          done
+          git init -q && git checkout -q -b "$BR"
+          git add -A -f
+          git -c user.name=snapshot -c user.email=snapshot@users.noreply.github.com commit -qm "Read-only snapshot $(date -u +%FT%TZ)"
+          git push -q -f "https://x-access-token:${TOKEN}@github.com/${REPO}.git" "$BR"

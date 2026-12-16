@@ -3,7 +3,7 @@ name: notapetbottle.com read-only snapshot
 # Downloads a copy of the notapetbottle.com site files for a malware scan.
 # READ-ONLY: this job never uploads, changes or deletes anything on the server.
 # wp-content/uploads and media files are skipped. Split into 3 parallel parts,
-# each saved as its own private artifact for 1 day (one contains wp-config.php).
+# each pushed to its own snapshot-<part> branch (wp-config secrets redacted).
 
 on:
   push:
@@ -17,12 +17,16 @@ concurrency:
   group: napb-snapshot
   cancel-in-progress: true
 
+permissions:
+  contents: write
+
 jobs:
   snapshot:
     runs-on: ubuntu-latest
     timeout-minutes: 120
     strategy:
       fail-fast: false
+      max-parallel: 2
       matrix:
         part: [content, core, plugins]
     steps:
@@ -40,7 +44,7 @@ jobs:
           HOST="${NAPB_FTP_SERVER:-91.108.107.204}"
           mkdir -p snapshot/site
           MEDIA="-x '\.(jpe?g|png|gif|webp|avif|svg|bmp|tiff?|ico|heic|mp4|mov|webm|m4v|avi|mp3|wav|ogg|pdf|psd|woff2?|ttf|eot|otf|wpress|zip|tar|gz|tgz|rar|7z|sql|map)$'"
-          M="mirror --verbose=1 --parallel=3 --no-perms $MEDIA"
+          M="mirror --verbose=1 --parallel=2 --no-perms $MEDIA"
           {
             echo "set ftp:ssl-force true"
             echo "set ftp:ssl-protect-data true"
@@ -74,13 +78,18 @@ jobs:
         run: |
           echo "Files downloaded: $(find snapshot/site -type f 2>/dev/null | wc -l)"
           du -sh snapshot 2>/dev/null || true
-
-      - name: Upload snapshot (private artifact, 1 day)
+      - name: Redact wp-config secrets and push to a private branch
         if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: napb-snapshot-${{ matrix.part }}
-          path: snapshot/
-          retention-days: 1
-          include-hidden-files: true
-          if-no-files-found: warn
+        env:
+          BR: snapshot-${{ matrix.part }}
+          TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          cd snapshot
+          find . \( -name 'wp-config*.php' -o -name '.env' \) -type f | while read -r f; do
+            sed -i -E "s/(define\(\s*['\"](DB_PASSWORD|DB_USER|AUTH_KEY|SECURE_AUTH_KEY|LOGGED_IN_KEY|NONCE_KEY|AUTH_SALT|SECURE_AUTH_SALT|LOGGED_IN_SALT|NONCE_SALT)['\"]\s*,\s*)(['\"]).*\3(\s*\))/\1'REDACTED'\4/" "$f"
+          done
+          git init -q && git checkout -q -b "$BR"
+          git add -A -f
+          git -c user.name=snapshot -c user.email=snapshot@users.noreply.github.com commit -qm "Read-only snapshot $(date -u +%FT%TZ)"
+          git push -q -f "https://x-access-token:${TOKEN}@github.com/${REPO}.git" "$BR"
