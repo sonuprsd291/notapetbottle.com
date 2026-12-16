@@ -1,0 +1,39 @@
+name: notapetbottle.com swap rebuilt page into live URL
+
+# WRITES TO THE LIVE SITE. Approved by the owner on 16 Dec 2026 for /pla-bottles-in-india/ (page 1644).
+# Backs up the page (incl. Elementor data) to branch backup-pages first.
+on:
+  push:
+    branches: [claude/project-thread-shin0s]
+    paths: [.napb-swap-trigger]
+
+concurrency:
+  group: napb-swap
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  swap:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Swap
+        env:
+          WPU: ${{ secrets.WP_USER || secrets.WP_USERNAME || secrets.WP_ADMIN_USER || secrets.WP_ADMIN_USERNAME }}
+          WPP: ${{ secrets.WP_APP_PASSWORD || secrets.WP_APPLICATION_PASSWORD || secrets.WP_PASSWORD || secrets.WP_ADMIN_PASSWORD || secrets.WP_ADMIN_SECRET }}
+        run: python3 .github/scripts/wp_swap_page.py 1644 rebuild/pla-bottles-in-india.html 3468
+      - name: Push backup + result to branch backup-pages
+        if: always()
+        env:
+          TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          mkdir -p out && cd out
+          git init -q && git remote add origin "https://x-access-token:${TOKEN}@github.com/${REPO}.git"
+          git fetch -q origin backup-pages && git checkout -q -b backup-pages FETCH_HEAD || git checkout -q -b backup-pages
+          git add -A -f
+          git -c user.name=swap -c user.email=swap@users.noreply.github.com commit -qm "Swap page 1644 $(date -u +%FT%TZ)" || exit 0
+          git push -q origin backup-pages
