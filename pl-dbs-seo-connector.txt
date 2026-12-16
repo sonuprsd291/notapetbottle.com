@@ -1,0 +1,3 @@
+drwxr-xr-x  699161282/2005146296 - 2026-11-28 10:13:01 wp-content/plugins/dbs-seo-connector/
+-rw-r--r--  699161282/2005146296 49664 2026-11-28 10:13:01 wp-content/plugins/dbs-seo-connector/dbs-seo-connector.php
+-rw-r--r--  699161282/2005146296 1395 2026-11-28 10:13:01 wp-content/plugins/dbs-seo-connector/readme.txt
