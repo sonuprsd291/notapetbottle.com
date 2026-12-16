@@ -1,11 +1,11 @@
 name: notapetbottle.com swap rebuilt page into live URL
 
-# WRITES TO THE LIVE SITE. Approved by the owner on 16 Dec 2026 for /pla-bottles-in-india/ (page 1644).
+# WRITES TO THE LIVE SITE. Each swap is approved by the owner in the project thread (1644 and 1642 on 16 Dec 2026).
 # Backs up the page (incl. Elementor data) to branch backup-pages first.
 on:
   push:
     branches: [claude/project-thread-shin0s]
-    paths: [.napb-swap-trigger]
+    paths: [rebuild/next-swap.json]
 
 concurrency:
   group: napb-swap
@@ -24,7 +24,7 @@ jobs:
         env:
           WPU: ${{ secrets.WP_USER || secrets.WP_USERNAME || secrets.WP_ADMIN_USER || secrets.WP_ADMIN_USERNAME }}
           WPP: ${{ secrets.WP_APP_PASSWORD || secrets.WP_APPLICATION_PASSWORD || secrets.WP_PASSWORD || secrets.WP_ADMIN_PASSWORD || secrets.WP_ADMIN_SECRET }}
-        run: python3 .github/scripts/wp_swap_page.py 1644 rebuild/pla-bottles-in-india.html 3468
+        run: python3 .github/scripts/wp_swap_page.py "$(jq -r .page_id rebuild/next-swap.json)" "$(jq -r .src rebuild/next-swap.json)" "$(jq -r .draft_id rebuild/next-swap.json)"
       - name: Push backup + result to branch backup-pages
         if: always()
         env:
