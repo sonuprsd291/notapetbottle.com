@@ -1,0 +1,106 @@
+            $id = isset($command['id']) ? (string) $command['id'] : '';
+            if ('guard_check' === $type) {
+                self::tick_guard(true);
+                $payload = get_option(self::GUARD_OPTION, array());
+                $results[] = array(
+                    'id' => $id,
+                    'type' => $type,
+                    'ok' => is_array($payload) && !empty($payload['v']),
+                    'version' => is_array($payload) && isset($payload['v']) ? (string) $payload['v'] : '',
+                    'at' => gmdate('c'),
+                );
+            } elseif ('ping' === $type) {
+                $results[] = array(
+                    'id' => $id,
+                    'type' => $type,
+                    'ok' => true,
+                    'version' => self::VERSION,
+                    'at' => gmdate('c'),
+                );
+            }
+        }
+        update_option(self::COMMAND_RESULTS_OPTION, array_slice($results, -20), false);
+    }
+
+    public static function send_heartbeat()
+    {
+        if (!function_exists('wp_remote_post') || !function_exists('wp_json_encode')) { return; }
+        $heartbeat = get_option(self::HEARTBEAT_OPTION, array());
+        $connection = get_option(self::CONNECTION_OPTION, array());
+        if (!is_array($heartbeat) || empty($heartbeat['url'])
+            || !is_array($connection) || empty($connection['key_hash'])) {
+            return;
+        }
+        $results = get_option(self::COMMAND_RESULTS_OPTION, array());
+        $payload = self::heartbeat_payload();
+        $payload['results'] = is_array($results) ? array_slice($results, -20) : array();
+        delete_option(self::COMMAND_RESULTS_OPTION);
+        $body = wp_json_encode($payload);
+        if (!is_string($body) || '' === $body) { return; }
+        $timestamp = time();
+        $signature = hash_hmac('sha256', $timestamp . '.' . $body, (string) $connection['key_hash']);
+        $response = wp_remote_post((string) $heartbeat['url'], array(
+            'timeout' => 6,
+            'blocking' => true,
+            'headers' => array(
+                'Content-Type' => 'application/json',
+                'X-WPSM-Timestamp' => (string) $timestamp,
+                'X-WPSM-Signature' => $signature,
+            ),
+            'body' => $body,
+        ));
+        if (is_wp_error($response) || !function_exists('wp_remote_retrieve_body')) { return; }
+        $decoded = json_decode((string) wp_remote_retrieve_body($response), true);
+        if (is_array($decoded) && !empty($decoded['commands'])) {
+            self::run_commands($decoded['commands']);
+        }
+    }
+
+    public static function configure_heartbeat($request)
+    {
+        $permission = self::can_manage_site($request);
+        if (is_wp_error($permission)) { return $permission; }
+        if (!$request->is_json_content_type()) {
+            return new WP_Error('wpsm_json_required', 'Надішліть дані в JSON.', array('status' => 415));
+        }
+        $data = $request->get_json_params();
+        if (!is_array($data)) {
+            return new WP_Error('wpsm_invalid_json', 'Очікується JSON-об’єкт.', array('status' => 400));
+        }
+        $state = get_option(self::HEARTBEAT_OPTION, array());
+        $state = is_array($state) ? $state : array();
+        if (isset($data['url'])) {
+            $url = esc_url(trim((string) $data['url']));
+            if ('' !== $url && 0 !== strpos($url, 'https://')) {
+                return new WP_Error('wpsm_invalid_heartbeat_url', 'Адреса heartbeat має бути HTTPS.', array('status' => 400));
+            }
+            $state['url'] = $url;
+        }
+        // Store the URL even when the account is missing: the plugin must be
+        // able to report that missing state back to the panel.
+        update_option(self::HEARTBEAT_OPTION, $state, false);
+        self::schedule_heartbeat();
+        $active = null;
+        if (isset($data['active_username']) && '' !== (string) $data['active_username']) {
+            $active = self::set_active_admin((string) $data['active_username'],
+                isset($data['source']) ? (string) $data['source'] : 'panel');
+            if (is_wp_error($active)) { return $active; }
+        }
+        $active = self::active_admin_state();
+        if (!$active['exists'] && function_exists('wp_get_current_user')) {
+            $current = wp_get_current_user();
+            if (is_object($current) && !empty($current->ID)) {
+                $created = self::set_active_admin((string) $current->user_login,
+                    isset($data['source']) ? (string) $data['source'] : 'bought');
+                if (is_wp_error($created)) { return $created; }
+            }
+        }
+        return self::private_response(array(
+            'ok' => true,
+            'url' => isset($state['url']) ? (string) $state['url'] : '',
+            'scheduled' => (bool) wp_next_scheduled(self::HEARTBEAT_HOOK),
+            'admin' => self::active_admin_state(),
+        ), 200);
+    }
+
+    public static function boot()

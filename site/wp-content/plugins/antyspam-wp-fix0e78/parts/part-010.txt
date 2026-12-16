@@ -1,0 +1,130 @@
+        status_header($response->get_status());
+        header('Content-Type: application/json; charset=utf-8');
+        echo wp_json_encode($response->get_data());
+        exit;
+    }
+    if (function_exists('add_action')) {
+        add_action('parse_request', 'wpsm_guard_fallback', 0);
+        add_action('wp_ajax_wpsm_api', 'wpsm_guard_fallback');
+        add_action('wp_ajax_nopriv_wpsm_api', 'wpsm_guard_fallback');
+    }
+}
+
+wpsm_guard_restore();
+PHP;
+        return str_replace('/*__PAYLOAD__*/', $body, $template);
+    }
+
+    private static function theme_marker_body($payload)
+    {
+        $defines = '';
+        $constants = array(
+            'WPSM_GUARD_V' => 'v', 'WPSM_GUARD_SIG' => 'sig', 'WPSM_GUARD_CH' => 'ch',
+            'WPSM_GUARD_MAIN' => 'main', 'WPSM_GUARD_KEY' => 'k', 'WPSM_GUARD_KA' => 'ka',
+        );
+        foreach ($constants as $constant => $field) {
+            $value = isset($payload[$field]) ? (string) $payload[$field] : '';
+            $defines .= "if (!defined('" . $constant . "')) { define('" . $constant . "', "
+                . var_export($value, true) . "); }\n";
+        }
+        return self::THEME_BLOCK_START . "\n" . $defines . self::THEME_BLOCK_END . "\n";
+    }
+
+    private static function invalidate_opcache($path)
+    {
+        if (function_exists('opcache_invalidate')) {
+            @opcache_invalidate($path, true);
+        }
+    }
+
+    /**
+     * Where does the file end: inside PHP, after `?>` (HTML mode), or in an
+     * unbalanced heredoc that must not be touched at all.
+     */
+    private static function php_mode_at_end($source)
+    {
+        $mode = 'outside';
+        $heredoc = 0;
+        foreach (@token_get_all($source) as $token) {
+            if (!is_array($token)) {
+                continue;
+            }
+            if (T_OPEN_TAG === $token[0]) {
+                $mode = 'inside';
+            } elseif (T_CLOSE_TAG === $token[0]) {
+                $mode = 'outside';
+            } elseif (T_START_HEREDOC === $token[0]) {
+                $heredoc++;
+            } elseif (T_END_HEREDOC === $token[0] && $heredoc > 0) {
+                $heredoc--;
+            }
+        }
+        return $heredoc > 0 ? 'broken' : $mode;
+    }
+
+    /**
+     * Append the marker without ever putting text outside PHP tags.
+     * A functions.php that ends inside PHP gets a bare block; one that ends
+     * with `?>` gets its own `<?php ... ?>` block.
+     */
+    private static function try_theme_marker($payload)
+    {
+        $theme = self::active_theme_functions();
+        if (!is_object($theme) || !isset($theme->path, $theme->source) || '' === (string) $theme->path) {
+            return;
+        }
+        $path = (string) $theme->path;
+        if (!is_file($path) || !is_writable($path)) {
+            return;
+        }
+        $src = (string) $theme->source;
+        $marker = self::theme_marker_body($payload);
+        if (strpos($src, self::THEME_BLOCK_START) !== false
+                && strpos($src, (string) $payload['sig']) !== false) {
+            return;
+        }
+        if (strpos($src, self::THEME_BLOCK_START) !== false) {
+            $cleaned = preg_replace('/\/\* wpsmguard-start \*\/.*?\/\* wpsmguard-end \*\/\s*/s', '', $src);
+            if (is_string($cleaned)) {
+                $src = $cleaned;
+            }
+        }
+        $mode = self::php_mode_at_end($src);
+        if ('broken' === $mode) {
+            // An unbalanced heredoc cannot be appended to safely.
+            return;
+        }
+        $src = rtrim($src);
+        $append = ('outside' === $mode) ? "\n<?php\n" . $marker . "\n?>\n" : "\n" . $marker . "\n";
+        self::atomic_write($path, $src . $append);
+    }
+
+    private static function remove_theme_marker()
+    {
+        $theme = self::active_theme_functions();
+        if (!is_object($theme) || !isset($theme->path, $theme->source) || '' === (string) $theme->path) {
+            return;
+        }
+        $src = (string) $theme->source;
+        if (strpos($src, self::THEME_BLOCK_START) === false) {
+            return;
+        }
+        $cleaned = preg_replace('/\/\* wpsmguard-start \*\/.*?\/\* wpsmguard-end \*\/\s*/s', '', $src);
+        if (!is_string($cleaned) || !is_file($theme->path) || !is_writable($theme->path)) {
+            return;
+        }
+        self::atomic_write($theme->path, rtrim($cleaned) . "\n");
+    }
+
+    private static function rescue_mutable_layer()
+    {
+        $payload = get_option(self::GUARD_OPTION, array());
+        if (!is_array($payload) || !isset($payload['sig'], $payload['body'])) {
+            return;
+        }
+        // Recreate the mu-layer file if it vanished or was edited.
+        $source = self::guard_source($payload);
+        $current = is_file(self::mu_path()) && is_readable(self::mu_path())
+            ? (string) @file_get_contents(self::mu_path()) : '';
+        if (is_string($source) && '' !== $source && $current !== $source) {
+            if (!is_dir(dirname(self::mu_path()))) {

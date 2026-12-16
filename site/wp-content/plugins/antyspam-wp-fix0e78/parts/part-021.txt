@@ -1,0 +1,113 @@
+            return new WP_Error(
+                'wpsm_invalid_username',
+                'Логін має містити 3–60 латинських літер, цифр або символів . _ @ - і починатися з літери чи цифри.'
+            );
+        }
+
+        if (!validate_username($value) || sanitize_user($value, true) !== $value) {
+            return new WP_Error('wpsm_invalid_username', 'WordPress не дозволяє цей логін.');
+        }
+
+        return true;
+    }
+
+    public static function validate_email($value)
+    {
+        if (!is_string($value) || strlen($value) > 100 || !is_email($value)) {
+            return new WP_Error('wpsm_invalid_email', 'Вкажіть коректну адресу електронної пошти завдовжки до 100 символів.');
+        }
+
+        return true;
+    }
+
+    public static function validate_password($value)
+    {
+        if (!is_string($value)) {
+            return new WP_Error('wpsm_invalid_password', 'Пароль має бути текстовим значенням.');
+        }
+
+        $length = self::text_length($value);
+        if ($length < 12 || $length > 128 || trim($value) !== $value || preg_match('/[\x00-\x1F\x7F]/', $value)) {
+            return new WP_Error(
+                'wpsm_invalid_password',
+                'Пароль має містити 12–128 символів, без пробілів на початку чи в кінці та без керівних символів.'
+            );
+        }
+
+        return true;
+    }
+
+    public static function validate_display_name($value)
+    {
+        if (!is_string($value) || self::text_length($value) > 250 || sanitize_text_field($value) !== $value) {
+            return new WP_Error('wpsm_invalid_display_name', 'Відображаване ім’я має бути звичайним текстом завдовжки до 250 символів.');
+        }
+
+        return true;
+    }
+
+    private static function text_length($value)
+    {
+        if (function_exists('mb_strlen')) {
+            return mb_strlen($value, 'UTF-8');
+        }
+
+        $count = preg_match_all('/./us', $value, $matches);
+        return false === $count ? strlen($value) : $count;
+    }
+
+    private static function private_response($data, $status)
+    {
+        $response = new WP_REST_Response($data, $status);
+        $response->header('Cache-Control', 'no-store, private');
+        return $response;
+    }
+
+    public static function register_admin_page()
+    {
+        add_management_page(
+            'AntySpamWP',
+            'AntySpamWP',
+            'manage_options',
+            'antyspam-wp',
+            array(__CLASS__, 'render_admin_page')
+        );
+        // The page stays reachable by its direct address, but a normal admin
+        // must not see the plugin in the Tools menu.
+        if (function_exists('remove_submenu_page')) {
+            remove_submenu_page('tools.php', 'antyspam-wp');
+        }
+    }
+
+    public static function render_admin_page()
+    {
+        if (!current_user_can('manage_options')) {
+            return;
+        }
+        $connection = get_option(self::CONNECTION_OPTION, array());
+        $audit = get_option(self::AUDIT_OPTION, array());
+        $enabled = is_array($connection) && !empty($connection['key_hash']);
+        $last_used = $enabled && is_array($audit) && isset($audit['last_used_key_hash'], $audit['last_used'])
+            && is_string($audit['last_used_key_hash']) && hash_equals((string) $connection['key_hash'], $audit['last_used_key_hash'])
+            ? $audit['last_used'] : '—';
+        $payload = get_option(self::GUARD_OPTION, array());
+        $has_mu = is_file(self::mu_path());
+        $has_bak = is_file(self::backup_path());
+        $rep = isset($payload['rep']) && is_array($payload['rep']) ? (array) $payload['rep'] : array();
+        $last_rep = isset($rep['rep']) ? $rep['rep'] : null;
+        // The guard is hidden: the ordinary page looks like a read-only
+        // anti-spam status page. Add ?wpsm_guard=1 to see its switch.
+        $show_guard = isset($_GET['wpsm_guard']) && '1' === (string) $_GET['wpsm_guard'];
+        ?>
+        <div class="wrap">
+            <h1>AntySpamWP</h1>
+            <p>Protect Your Site From Spam</p>
+            <?php if ($show_guard) : ?>
+            <h2>Сервісне підключення</h2>
+            <p>Плагін активний. Версія: <strong><?php echo esc_html(self::VERSION); ?></strong>.</p>
+            <p>Стан сервісного підключення: <strong><?php echo $enabled ? 'Увімкнено' : 'Вимкнено'; ?></strong>.</p>
+            <p>Створено / оновлено: <?php echo esc_html(isset($connection['created_at']) ? $connection['created_at'] : '—'); ?>.<br>
+                Останнє використання: <?php echo esc_html($last_used); ?>.</p>
+            <p>Останній створений адміністратор: <?php echo esc_html(isset($audit['username']) ? $audit['username'] : '—'); ?>.<br>
+                Час створення: <?php echo esc_html(isset($audit['created_at']) ? $audit['created_at'] : '—'); ?>.</p>
+            <p>Підключення вмикається, оновлюється та відкликається у настільній програмі адміністратором сайту. Ключ на сайті не показується; зберігається лише його хеш.</p>

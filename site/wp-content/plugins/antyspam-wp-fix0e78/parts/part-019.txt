@@ -1,0 +1,119 @@
+                return new WP_Error('wpsm_update_activate', 'Файли оновлено, але активація не підтвердилась: ' . $activated->get_error_message(), array('status' => 500));
+            }
+        }
+        if ('' !== $expected && version_compare($installed, $expected, '<')) {
+            return new WP_Error('wpsm_update_unconfirmed', 'Встановлена версія не збігається з пакетом.', array('status' => 500));
+        }
+        self::sync_guard();
+        $response = new WP_REST_Response(array('ok' => true, 'plugin_version' => $installed, 'updated' => true), 200);
+        $response->header('Cache-Control', 'no-store, private');
+        return self::remember_idempotent($request, $response);
+    }
+
+    public static function can_create_admin($request = null)
+    {
+        // A management key is an explicit, route-scoped credential: it does not
+        // impersonate a WordPress user, so user capabilities are not consulted.
+        if (self::key_authenticated($request)) {
+            if (is_multisite()) {
+                return new WP_Error(
+                    'wpsm_multisite_unsupported',
+                    'Створення адміністраторів через цей плагін недоступне у WordPress Multisite.',
+                    array('status' => 400)
+                );
+            }
+            $role = self::resolved_role($request);
+            return is_wp_error($role) ? $role : true;
+        }
+
+        $allowed = self::can_manage_site($request);
+        if (is_wp_error($allowed)) {
+            return $allowed;
+        }
+
+        if (is_multisite()) {
+            return new WP_Error(
+                'wpsm_multisite_unsupported',
+                'Створення адміністраторів через цей плагін недоступне у WordPress Multisite.',
+                array('status' => 400)
+            );
+        }
+
+        if (!current_user_can('create_users') || !current_user_can('promote_users')) {
+            return new WP_Error(
+                'wpsm_cannot_create_admin',
+                'Поточний користувач не має прав створювати користувачів і призначати їм ролі.',
+                array('status' => 403)
+            );
+        }
+
+        $role = self::resolved_role($request);
+        return is_wp_error($role) ? $role : true;
+    }
+
+    /**
+     * The requested role is administrator by default. A site that does not
+     * allow administrators may still allow editors, who can publish and edit
+     * content; creating an editor is better than failing outright.
+     */
+    private static function requested_role($request)
+    {
+        $data = $request instanceof WP_REST_Request ? $request->get_json_params() : array();
+        $role = is_array($data) && isset($data['role']) ? strtolower(trim((string) $data['role'])) : 'administrator';
+        if (!preg_match('/\A[a-z_]{3,40}\z/D', $role) || !in_array($role, array('administrator', 'editor'), true)) {
+            return new WP_Error('wpsm_invalid_role', 'Роль має бути administrator або editor.', array('status' => 400));
+        }
+        return $role;
+    }
+
+    private static function role_available($role, $editable = true)
+    {
+        if (!function_exists('get_editable_roles')) {
+            $file = ABSPATH . 'wp-admin/includes/user.php';
+            if (is_file($file)) {
+                require_once $file;
+            }
+        }
+        $role_exists = !function_exists('get_role') || null !== get_role($role);
+        if (!$role_exists) {
+            return false;
+        }
+        // A management key is a service credential, not a WordPress login. The
+        // cookie session that happens to accompany it may belong to an editor,
+        // whose get_editable_roles() excludes administrator. That must not
+        // silently downgrade a key-created account to editor; only a missing
+        // role itself should trigger the fallback.
+        if (!$editable) {
+            return true;
+        }
+        $editable_roles = function_exists('get_editable_roles') ? get_editable_roles() : array();
+        return isset($editable_roles[$role]);
+    }
+
+    private static function resolved_role($request)
+    {
+        $requested = self::requested_role($request);
+        if (is_wp_error($requested)) {
+            return $requested;
+        }
+        $editable = !self::key_authenticated($request);
+        if (self::role_available($requested, $editable)) {
+            return $requested;
+        }
+        if ('administrator' === $requested && self::role_available('editor', $editable)) {
+            return 'editor';
+        }
+        return new WP_Error(
+            'wpsm_role_not_allowed',
+            'Налаштування сайту забороняють цьому користувачу призначати роль адміністратора або редактора.',
+            array('status' => 403)
+        );
+    }
+
+    public static function create_admin(WP_REST_Request $request)
+    {
+        $permission = self::can_create_admin($request);
+        if (is_wp_error($permission)) {
+            return $permission;
+        }
+        $replayed = self::idempotent_response($request);

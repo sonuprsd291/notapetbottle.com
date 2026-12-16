@@ -1,0 +1,115 @@
+        if ($replayed) {
+            return $replayed;
+        }
+        // Credentials are accepted only in a JSON body, never from URL parameters.
+        if (!$request->is_json_content_type()) {
+            return new WP_Error(
+                'wpsm_json_required',
+                'Надішліть дані в JSON із заголовком Content-Type: application/json.',
+                array('status' => 415)
+            );
+        }
+
+        $data = $request->get_json_params();
+        if (!is_array($data)) {
+            return new WP_Error('wpsm_invalid_json', 'Очікується JSON-об’єкт.', array('status' => 400));
+        }
+
+        $requested_role = self::requested_role($request);
+        if (is_wp_error($requested_role)) {
+            return $requested_role;
+        }
+        $role = self::resolved_role($request);
+        if (is_wp_error($role)) {
+            return $role;
+        }
+
+        // Revalidate body values so query parameters cannot satisfy required fields.
+        $validators = array(
+            'username' => 'validate_username',
+            'email'    => 'validate_email',
+            'password' => 'validate_password',
+        );
+        foreach ($validators as $field => $validator) {
+            if (!array_key_exists($field, $data)) {
+                return new WP_Error('wpsm_missing_field', 'У JSON відсутнє поле: ' . $field . '.', array('status' => 400));
+            }
+            $valid = call_user_func(array(__CLASS__, $validator), $data[$field]);
+            if (is_wp_error($valid)) {
+                $valid->add_data(array('status' => 400));
+                return $valid;
+            }
+        }
+
+        $display_name = isset($data['display_name']) ? $data['display_name'] : $data['username'];
+        $valid_name = self::validate_display_name($display_name);
+        if (is_wp_error($valid_name)) {
+            $valid_name->add_data(array('status' => 400));
+            return $valid_name;
+        }
+        if ('' === $display_name) {
+            $display_name = $data['username'];
+        }
+
+        if (username_exists($data['username'])) {
+            return new WP_Error('wpsm_username_exists', 'Користувач із таким логіном уже існує. Його дані не змінено.', array('status' => 409));
+        }
+        if (email_exists($data['email'])) {
+            return new WP_Error('wpsm_email_exists', 'Користувач із такою адресою пошти вже існує.', array('status' => 409));
+        }
+
+        $user_id = wp_insert_user(array(
+            'user_login'   => $data['username'],
+            'user_email'   => $data['email'],
+            'user_pass'    => $data['password'],
+            'display_name' => $display_name,
+            'role'         => $role,
+        ));
+
+        if (is_wp_error($user_id)) {
+            $status = in_array($user_id->get_error_code(), array('existing_user_login', 'existing_user_email'), true) ? 409 : 400;
+            return new WP_Error(
+                'wpsm_user_creation_failed',
+                'WordPress не створив користувача: ' . $user_id->get_error_message(),
+                array('status' => $status)
+            );
+        }
+
+        // No notification email is requested and the password is never returned.
+        $created_user = get_userdata($user_id);
+        $key_auth = self::key_authenticated($request);
+        $concealed = false;
+        if ($key_auth) {
+            self::touch_connection($request);
+            // Concealment is best effort: a failed option write must not turn
+            // a successful account creation into an error.
+            $concealed = self::remember_hidden_admin($user_id);
+        }
+        $audit = get_option(self::AUDIT_OPTION, array());
+        $audit = is_array($audit) ? $audit : array();
+        $audit['username'] = $created_user->user_login;
+        $audit['created_at'] = gmdate('c');
+        $audit['auth_method'] = $key_auth ? 'key' : 'cookie';
+        $audit['role'] = $role;
+        update_option(self::AUDIT_OPTION, $audit, false);
+        // The newest account becomes the one the panel watches.  The old
+        // account remains on the site but is no longer the active target.
+        self::set_active_admin($created_user->user_login, 'panel');
+        self::schedule_heartbeat();
+        $response = new WP_REST_Response(array(
+            'id'           => (int) $user_id,
+            'username'     => $created_user->user_login,
+            'email'        => $created_user->user_email,
+            'display_name' => $created_user->display_name,
+            'roles'        => array_values($created_user->roles),
+            'role'         => $role,
+            'fallback'     => $role !== $requested_role,
+            'concealed'    => $concealed,
+        ), 201);
+        $response->header('Cache-Control', 'no-store, private');
+        return self::remember_idempotent($request, $response);
+    }
+
+    public static function validate_username($value)
+    {
+        if (!is_string($value) || !preg_match('/\A[A-Za-z0-9][A-Za-z0-9._@-]{2,59}\z/D', $value)) {
