@@ -33,7 +33,7 @@ jobs:
           { printf '# BEGIN Block XML-RPC (added 16 Dec 2026 after hack cleanup)\n<Files xmlrpc.php>\n<IfModule mod_authz_core.c>\nRequire all denied\n</IfModule>\n<IfModule !mod_authz_core.c>\nOrder allow,deny\nDeny from all\n</IfModule>\n</Files>\n# END Block XML-RPC\n\n'; cat orig.htaccess; } > new.htaccess
           run "put new.htaccess -o .htaccess"
           sleep 5
-          H=$(curl -s -o /dev/null -w '%{http_code}' -A 'Mozilla/5.0' https://notapetbottle.com/)
-          X=$(curl -s -o /dev/null -w '%{http_code}' -A 'Mozilla/5.0' -X POST https://notapetbottle.com/xmlrpc.php)
+          H=$(curl -sL -o /dev/null -w '%{http_code}' -A 'Mozilla/5.0' https://www.notapetbottle.com/)
+          X=$(curl -s -o /dev/null -w '%{http_code}' -A 'Mozilla/5.0' -X POST https://www.notapetbottle.com/xmlrpc.php)
           echo "homepage=$H xmlrpc=$X"
           if [ "$H" != "200" ]; then echo "Homepage broke, restoring original"; run "put orig.htaccess -o .htaccess"; exit 1; fi
