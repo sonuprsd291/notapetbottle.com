@@ -1,0 +1,131 @@
+name: notapetbottle.com malware cleanup (approved 16 Dec 2026)
+
+# WRITES TO THE LIVE SITE. Approved by the site owner on 16 Dec 2026.
+# 1. Backs up the planted files to branch backup-removed-files.
+# 2. Creates wp-content/wpsm-guard-off.flag (kill switch for the self-reinstalling plugin).
+# 3. Deletes the confirmed malicious files/folders.
+# 4. Rotates the 8 wp-config.php security keys/salts (logs everyone out).
+
+on:
+  push:
+    branches: [main]
+    paths: [.napb-clean-trigger]
+
+concurrency:
+  group: napb-clean
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  clean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      FTP_USER: ${{ secrets.NAPB_FTP_USERNAME }}
+      LFTP_PASSWORD: ${{ secrets.NAPB_FTP_PASSWORD }}
+      NAPB_FTP_SERVER: ${{ secrets.NAPB_FTP_SERVER }}
+    steps:
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp php-cli
+
+      - name: Common lftp settings
+        run: |
+          cat > base.lftp <<'LFTP'
+          set ftp:ssl-force true
+          set ftp:ssl-protect-data true
+          set ssl:verify-certificate no
+          set net:max-retries 3
+          set net:timeout 30
+          set ftp:list-options -a
+          set cmd:verbose true
+          LFTP
+          echo 'run() { lftp -c "open --env-password -u \"$FTP_USER\" \"${NAPB_FTP_SERVER:-91.108.107.204}\"; source base.lftp; source $1"; }' > fn.sh
+
+      - name: 1. Back up planted files
+        run: |
+          . ./fn.sh
+          mkdir -p b/wp-content/plugins b/wp-content/themes b/wp-content/uploads/2026/12 b/wp-content/mu-plugins
+          cat > backup.lftp <<'LFTP'
+          set cmd:fail-exit false
+          get wp-content/uploads/img-a15dd3.jpg -o b/wp-content/uploads/img-a15dd3.jpg
+          get wp-content/themes/author-template-1797092156.php -o b/wp-content/themes/author-template-1797092156.php
+          mirror --no-perms wp-content/themes/custom-file-2-1796916523 b/wp-content/themes/custom-file-2-1796916523
+          mirror --no-perms wp-content/plugins/cache-optimizer b/wp-content/plugins/cache-optimizer
+          mirror --no-perms wp-content/plugins/lunar-monitor b/wp-content/plugins/lunar-monitor
+          mirror --no-perms wp-content/plugins/antyspam-wp-fix0e78 b/wp-content/plugins/antyspam-wp-fix0e78
+          mirror --no-perms wp-content/plugins/seo-lite-assistant b/wp-content/plugins/seo-lite-assistant
+          mirror --no-perms wp-content/plugins/site-tools-99bce48726a3541a b/wp-content/plugins/site-tools-99bce48726a3541a
+          mirror --no-perms wp-content/plugins/csc-replace-helper b/wp-content/plugins/csc-replace-helper
+          cls -la wp-content/plugins/security_1796916463/ > b/security_1796916463-listing.txt
+          get wp-content/mu-plugins/rjust.php -o b/wp-content/mu-plugins/rjust.php
+          get wp-content/mu-plugins/invocactf.php -o b/wp-content/mu-plugins/invocactf.php
+          LFTP
+          run backup.lftp || true
+          find b -type f | wc -l
+
+      - name: Push backup to branch backup-removed-files
+        env:
+          TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          cd b && git init -q && git checkout -q -b backup-removed-files && git add -A -f
+          git -c user.name=cleanup -c user.email=cleanup@users.noreply.github.com commit -qm "Backup of planted files before deletion $(date -u +%FT%TZ)"
+          git push -q -f "https://x-access-token:${TOKEN}@github.com/${REPO}.git" backup-removed-files
+
+      - name: 2-3. Kill switch, then delete malicious files
+        run: |
+          . ./fn.sh
+          : > wpsm-guard-off.flag
+          cat > clean.lftp <<'LFTP'
+          put wpsm-guard-off.flag -o wp-content/wpsm-guard-off.flag
+          set cmd:fail-exit false
+          rm wp-content/uploads/img-a15dd3.jpg
+          rm wp-content/themes/author-template-1797092156.php
+          rm -r wp-content/themes/custom-file-2-1796916523
+          rm -r wp-content/plugins/cache-optimizer
+          rm -r wp-content/plugins/lunar-monitor
+          rm -r wp-content/plugins/antyspam-wp-fix0e78
+          rm -r wp-content/plugins/security_1796916463
+          rm -r wp-content/plugins/seo-lite-assistant
+          rm -r wp-content/plugins/site-tools-99bce48726a3541a
+          rm -r wp-content/plugins/csc-replace-helper
+          rm wp-content/plugins/post.1797153975.php
+          rm wp-content/mu-plugins/rjust.php
+          rm wp-content/mu-plugins/invocactf.php
+          rm wp-content/mb_convert.php
+          rm dba_insertion.php
+          rm wp-content/uploads/2026/12/dbx_convert.php
+          rm wp-content/uploads/2026/12/router.php
+          cls -la wp-content/plugins/ wp-content/mu-plugins/ wp-content/themes/
+          cls -la wp-content/
+          LFTP
+          run clean.lftp
+
+      - name: 4. Rotate wp-config.php keys and salts
+        run: |
+          . ./fn.sh
+          echo "get wp-config.php -o wpc.orig.php" > getcfg.lftp
+          run getcfg.lftp
+          python3 - <<'PY'
+          import re, secrets, string
+          src = open('wpc.orig.php').read()
+          chars = string.ascii_letters + string.digits + '!#$%&()*+,-./:;<=>?@[]^_{|}~'
+          keys = ['AUTH_KEY','SECURE_AUTH_KEY','LOGGED_IN_KEY','NONCE_KEY','AUTH_SALT','SECURE_AUTH_SALT','LOGGED_IN_SALT','NONCE_SALT']
+          out, n = src, 0
+          for k in keys:
+              val = ''.join(secrets.choice(chars) for _ in range(64))
+              pat = re.compile(r"(define\(\s*['\"]" + k + r"['\"]\s*,\s*)(['\"]).*?\2(\s*\)\s*;)")
+              out, c = pat.subn(lambda m: m.group(1) + "'" + val + "'" + m.group(3), out, count=1)
+              n += c
+          assert n == 8, f"only {n} keys matched"
+          changed = sum(1 for a, b in zip(src.splitlines(), out.splitlines()) if a != b)
+          assert changed == 8 and len(src.splitlines()) == len(out.splitlines()), changed
+          open('wpc.new.php', 'w').write(out)
+          print("8 keys rotated")
+          PY
+          php -l wpc.new.php
+          echo "put wpc.new.php -o wp-config.php" > putcfg.lftp
+          run putcfg.lftp
+          rm -f wpc.orig.php wpc.new.php
+          echo "wp-config.php updated"
