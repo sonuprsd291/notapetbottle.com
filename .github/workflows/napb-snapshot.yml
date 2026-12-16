@@ -2,8 +2,8 @@ name: notapetbottle.com read-only snapshot
 
 # Downloads a copy of the notapetbottle.com site files for a malware scan.
 # READ-ONLY: this job never uploads, changes or deletes anything on the server.
-# wp-content/uploads and media files are skipped; PHP/JS/config/.htaccess etc. are copied.
-# The copy is stored as a private workflow artifact for 1 day (it contains wp-config.php).
+# wp-content/uploads and media files are skipped. Split into 3 parallel parts,
+# each saved as its own private artifact for 1 day (one contains wp-config.php).
 
 on:
   push:
@@ -20,50 +20,67 @@ concurrency:
 jobs:
   snapshot:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [content, core, plugins]
     steps:
-      - name: Check secrets
-        env:
-          U: ${{ secrets.NAPB_FTP_USERNAME }}
-          P: ${{ secrets.NAPB_FTP_PASSWORD }}
-        run: |
-          if [ -z "$U" ] || [ -z "$P" ]; then
-            echo "::error::Add repo secrets NAPB_FTP_USERNAME and NAPB_FTP_PASSWORD first."
-            exit 1
-          fi
-
       - name: Install lftp
         run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
 
-      - name: Mirror site files (download only)
+      - name: Mirror ${{ matrix.part }} (download only)
+        timeout-minutes: 100
         env:
+          PART: ${{ matrix.part }}
           NAPB_FTP_SERVER: ${{ secrets.NAPB_FTP_SERVER }}
           FTP_USER: ${{ secrets.NAPB_FTP_USERNAME }}
           LFTP_PASSWORD: ${{ secrets.NAPB_FTP_PASSWORD }}
         run: |
           HOST="${NAPB_FTP_SERVER:-91.108.107.204}"
           mkdir -p snapshot/site
-          cat > cmds.lftp <<'LFTP'
-          set ftp:ssl-force true
-          set ftp:ssl-protect-data true
-          set ssl:verify-certificate no
-          set net:max-retries 3
-          set net:timeout 30
-          set net:reconnect-interval-base 5
-          set ftp:list-options -a
-          pwd > snapshot/ftp-root.txt
-          cls -la > snapshot/listing-root.txt
-          cls -la wp-content/ > snapshot/listing-wp-content.txt
-          mirror --verbose=1 --parallel=4 --no-perms --exclude-glob .git/ --exclude-glob wp-content/uploads/ --exclude-glob wp-content/cache/ --exclude-glob wp-content/litespeed/ --exclude-glob wp-content/ai1wm-backups/ --exclude-glob wp-content/updraft/ -x '\.(jpe?g|png|gif|webp|avif|svg|bmp|tiff?|ico|heic|mp4|mov|webm|m4v|avi|mp3|wav|ogg|pdf|psd|woff2?|ttf|eot|otf|wpress)$' -x '\.(zip|tar|gz|tgz|rar|7z|sql)$' . snapshot/site
-          LFTP
+          MEDIA="-x '\.(jpe?g|png|gif|webp|avif|svg|bmp|tiff?|ico|heic|mp4|mov|webm|m4v|avi|mp3|wav|ogg|pdf|psd|woff2?|ttf|eot|otf|wpress|zip|tar|gz|tgz|rar|7z|sql|map)$'"
+          M="mirror --verbose=1 --parallel=3 --no-perms $MEDIA"
+          {
+            echo "set ftp:ssl-force true"
+            echo "set ftp:ssl-protect-data true"
+            echo "set ssl:verify-certificate no"
+            echo "set net:max-retries 3"
+            echo "set net:timeout 30"
+            echo "set net:reconnect-interval-base 5"
+            echo "set ftp:list-options -a"
+            case "$PART" in
+              content)
+                echo "cls -la > snapshot/listing-root.txt"
+                echo "cls -la wp-content/ > snapshot/listing-wp-content.txt"
+                echo "cls -la wp-content/uploads/ > snapshot/listing-uploads.txt"
+                echo "$M -r . snapshot/site"
+                echo "$M --exclude-glob plugins/ --exclude-glob uploads/ --exclude-glob cache/ --exclude-glob litespeed/ --exclude-glob ai1wm-backups/ --exclude-glob updraft/ wp-content snapshot/site/wp-content"
+                ;;
+              core)
+                echo "$M wp-admin snapshot/site/wp-admin"
+                echo "$M wp-includes snapshot/site/wp-includes"
+                ;;
+              plugins)
+                echo "cls -la wp-content/plugins/ > snapshot/listing-plugins.txt"
+                echo "$M wp-content/plugins snapshot/site/wp-content/plugins"
+                ;;
+            esac
+          } > cmds.lftp
           lftp -c "open --env-password -u \"$FTP_USER\" \"$HOST\"; source cmds.lftp"
-          echo "Files downloaded: $(find snapshot/site -type f | wc -l)"
-          du -sh snapshot/site
+
+      - name: Summary
+        if: always()
+        run: |
+          echo "Files downloaded: $(find snapshot/site -type f 2>/dev/null | wc -l)"
+          du -sh snapshot 2>/dev/null || true
 
       - name: Upload snapshot (private artifact, 1 day)
+        if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: napb-snapshot
+          name: napb-snapshot-${{ matrix.part }}
           path: snapshot/
           retention-days: 1
           include-hidden-files: true
+          if-no-files-found: warn
