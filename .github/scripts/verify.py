@@ -8,7 +8,7 @@ def ls_parse(path):
     for line in open(path, errors='replace'):
         m = re.match(r'^([-dl])\S+\s+\S+\s+(\d+)\s+(\d{4}-\d\d-\d\d \d\d:\d\d:\d\d)\s+(.+)$', line.rstrip('\n'))
         if m and m.group(1) == '-':
-            out[m.group(4).lstrip('./')] = (int(m.group(2)), m.group(3))
+            out[m.group(4).removeprefix('./')] = (int(m.group(2)), m.group(3))
     return out
 
 def fetch(url):
