@@ -1,0 +1,27 @@
+name: notapetbottle.com move spam posts to trash
+
+# Moves the listed post IDs to the WordPress trash (reversible: Posts > Trash > Restore).
+on:
+  push:
+    branches: [main]
+    paths: [.napb-trash-ids]
+
+concurrency:
+  group: napb-wp-trash
+  cancel-in-progress: false
+
+jobs:
+  trash:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Trash posts (no force delete)
+        env:
+          WPU: ${{ secrets.WP_USER || secrets.WP_USERNAME || secrets.WP_ADMIN_USER || secrets.WP_ADMIN_USERNAME }}
+          WPP: ${{ secrets.WP_APP_PASSWORD || secrets.WP_APPLICATION_PASSWORD || secrets.WP_PASSWORD || secrets.WP_ADMIN_PASSWORD || secrets.WP_ADMIN_SECRET }}
+        run: |
+          grep -oE '^[0-9]+' .napb-trash-ids | while read -r id; do
+            code=$(curl -s -o r.json -w '%{http_code}' -X DELETE -u "$WPU:$WPP" -A 'Mozilla/5.0 site-cleanup' "https://notapetbottle.com/wp-json/wp/v2/posts/$id")
+            echo "$id -> HTTP $code $(python3 -c "import json;d=json.load(open('r.json'));print(d.get('status'), d.get('slug') or d.get('code'))" 2>/dev/null)"
+          done
