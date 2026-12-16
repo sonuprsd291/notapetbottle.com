@@ -26,7 +26,7 @@ jobs:
         run: |
           curl -fsSL -o t.zip https://downloads.wordpress.org/theme/hello-elementor.3.5.1.zip
           unzip -q t.zip
-          grep -i '^Version' hello-elementor/style.css
+          grep -i 'Version:' hello-elementor/style.css | head -3; ls hello-elementor | head -40
           php -l hello-elementor/header.php
           sha256sum hello-elementor/header.php
           cat hello-elementor/header.php
