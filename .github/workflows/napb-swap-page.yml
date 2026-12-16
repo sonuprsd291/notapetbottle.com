@@ -31,9 +31,8 @@ jobs:
           TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
         run: |
-          mkdir -p out && cd out
-          git init -q && git remote add origin "https://x-access-token:${TOKEN}@github.com/${REPO}.git"
-          git fetch -q origin backup-pages && git checkout -q -b backup-pages FETCH_HEAD || git checkout -q -b backup-pages
-          git add -A -f
-          git -c user.name=swap -c user.email=swap@users.noreply.github.com commit -qm "Swap page 1644 $(date -u +%FT%TZ)" || exit 0
+          git clone -q --branch backup-pages --single-branch "https://x-access-token:${TOKEN}@github.com/${REPO}.git" bp || (mkdir bp && cd bp && git init -q && git checkout -q -b backup-pages && git remote add origin "https://x-access-token:${TOKEN}@github.com/${REPO}.git")
+          cp -r out/. bp/
+          cd bp && git add -A -f
+          git -c user.name=swap -c user.email=swap@users.noreply.github.com commit -qm "Swap page $(date -u +%FT%TZ)" || exit 0
           git push -q origin backup-pages
