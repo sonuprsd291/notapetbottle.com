@@ -1,0 +1,87 @@
+name: notapetbottle.com verify core + plugins (read-only)
+
+# Lists live files over FTP (read-only), compares sizes with clean wordpress.org copies,
+# downloads only files that differ or are extra, and pushes a report to branch verify-report.
+on:
+  push:
+    branches: [main]
+    paths: [.napb-verify-trigger, .github/scripts/verify.py]
+  workflow_dispatch:
+
+concurrency:
+  group: napb-verify
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      FTP_USER: ${{ secrets.NAPB_FTP_USERNAME }}
+      LFTP_PASSWORD: ${{ secrets.NAPB_FTP_PASSWORD }}
+      NAPB_FTP_SERVER: ${{ secrets.NAPB_FTP_SERVER }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+      - name: Listings (read-only)
+        timeout-minutes: 80
+        run: |
+          mkdir -p work/top
+          cat > base.lftp <<'LFTP'
+          set ftp:ssl-force true
+          set ftp:ssl-protect-data true
+          set ssl:verify-certificate no
+          set net:max-retries 3
+          set net:timeout 30
+          set ftp:list-options -a
+          set cmd:fail-exit false
+          LFTP
+          run() { lftp -c "open --env-password -u \"$FTP_USER\" \"${NAPB_FTP_SERVER:-91.108.107.204}\"; source base.lftp; source $1"; }
+          { echo "get wp-includes/version.php -o work/version.php"
+            echo "cls -1 wp-content/plugins/ > work/plugins.lst"
+            echo "find -l --maxdepth=1 . > work/root.txt"
+            echo "find -l wp-admin > work/core-admin.txt"
+            echo "find -l wp-includes > work/core-inc.txt"; } > a.lftp
+          date; run a.lftp; date
+          cat work/root.txt work/core-admin.txt work/core-inc.txt > work/core.txt
+          : > b.lftp
+          for d in $(sed -n 's#^wp-content/plugins/\(.*\)/$#\1#p' work/plugins.lst); do
+            echo "find -l wp-content/plugins/$d > work/pl-$d.txt" >> b.lftp
+            echo "mget -O work/top/$d wp-content/plugins/$d/*.php" >> b.lftp
+            mkdir -p work/top/$d
+          done
+          run b.lftp; date
+          python3 - <<'PY'
+          import os, re, json
+          out = {}
+          for d in os.listdir('work/top'):
+              v = None
+              for f in os.listdir(f'work/top/{d}'):
+                  m = re.search(r'^\s*\*?\s*Version:\s*([0-9][^\s*]*)', open(f'work/top/{d}/{f}', errors='replace').read(8192), re.M)
+                  if m and re.search(r'Plugin Name:', open(f'work/top/{d}/{f}', errors='replace').read(8192)):
+                      v = m.group(1); break
+              out[d] = {'version': v}
+          json.dump(out, open('work/plugins.json', 'w'), indent=1); print(out)
+          PY
+      - name: Compare with clean copies
+        run: python3 .github/scripts/verify.py
+      - name: Download differing files (read-only)
+        timeout-minutes: 30
+        run: |
+          run() { lftp -c "open --env-password -u \"$FTP_USER\" \"${NAPB_FTP_SERVER:-91.108.107.204}\"; source base.lftp; source $1"; }
+          : > c.lftp
+          while read -r p; do [ -n "$p" ] && mkdir -p "work/files/$(dirname "$p")" && echo "get \"$p\" -o \"work/files/$p\"" >> c.lftp; done < work/fetch.txt
+          run c.lftp || true
+      - name: Push report to branch verify-report
+        if: always()
+        env:
+          TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          rm -rf work/top
+          cd work && git init -q && git checkout -q -b verify-report && git add -A -f
+          git -c user.name=verify -c user.email=verify@users.noreply.github.com commit -qm "Verify report $(date -u +%FT%TZ)"
+          git push -q -f "https://x-access-token:${TOKEN}@github.com/${REPO}.git" verify-report
