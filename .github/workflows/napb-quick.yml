@@ -1,0 +1,59 @@
+name: notapetbottle.com quick grab (read-only)
+
+# Small, fast, download-only grab: listings + root files + active theme + mu-plugins.
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/napb-quick.yml
+      - .napb-quick-trigger
+  workflow_dispatch:
+
+concurrency:
+  group: napb-quick
+  cancel-in-progress: true
+
+jobs:
+  quick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+      - name: Grab (download only)
+        timeout-minutes: 25
+        env:
+          NAPB_FTP_SERVER: ${{ secrets.NAPB_FTP_SERVER }}
+          FTP_USER: ${{ secrets.NAPB_FTP_USERNAME }}
+          LFTP_PASSWORD: ${{ secrets.NAPB_FTP_PASSWORD }}
+        run: |
+          HOST="${NAPB_FTP_SERVER:-91.108.107.204}"
+          mkdir -p q/site/wp-content/themes q/site/wp-content/mu-plugins
+          cat > cmds.lftp <<'LFTP'
+          set ftp:ssl-force true
+          set ftp:ssl-protect-data true
+          set ssl:verify-certificate no
+          set net:max-retries 2
+          set net:timeout 20
+          set ftp:list-options -a
+          set cmd:verbose true
+          set xfer:log true
+          set xfer:log-file q/xfer.log
+          cls -la > q/listing-root.txt
+          cls -la wp-content/ > q/listing-wp-content.txt
+          cls -la wp-content/themes/ > q/listing-themes.txt
+          cls -la wp-content/plugins/ > q/listing-plugins.txt
+          cls -la wp-content/uploads/ > q/listing-uploads.txt
+          mirror -r --no-perms -x '\.(jpe?g|png|gif|webp|zip|gz|tar|sql|wpress|pdf|mp4)$' . q/site
+          mirror --no-perms -x '\.(jpe?g|png|gif|webp|svg|woff2?|ttf|eot)$' wp-content/themes/hello-elementor q/site/wp-content/themes/hello-elementor
+          mirror --no-perms wp-content/mu-plugins q/site/wp-content/mu-plugins
+          mirror -r --no-perms wp-content q/site/wp-content
+          LFTP
+          date; lftp -c "open --env-password -u \"$FTP_USER\" \"$HOST\"; source cmds.lftp" || echo "lftp exit $?"; date
+          find q -type f | wc -l
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: napb-quick
+          path: q/
+          retention-days: 1
+          include-hidden-files: true
