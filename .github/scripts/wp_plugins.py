@@ -11,17 +11,26 @@ def call(method, path, body=None):
     with urllib.request.urlopen(req, timeout=120) as r: return json.load(r)
 ORDER = ['unlimited-elements-for-elementor-premium', 'marquee-addons-for-elementor', 'animation-addons-for-elementor-pro', 'animation-addons-for-elementor', 'elementor-pro', 'elementor']
 mode = sys.argv[1]
+if mode == 'status':
+    targets_only = True
 os.makedirs('out', exist_ok=True)
 plugins = call('GET', '/plugins?context=edit')
 json.dump([{k: p.get(k) for k in ('plugin', 'name', 'status', 'version')} for p in plugins], open('out/plugins-before.json', 'w'), indent=1)
 by_dir = {p['plugin'].split('/')[0]: p for p in plugins}
-targets = [by_dir[d] for d in (ORDER if mode == 'deactivate' else reversed(ORDER)) if d in by_dir]
+targets = [] if mode == 'status' else [by_dir[d] for d in (ORDER if mode == 'deactivate' else reversed(ORDER)) if d in by_dir]
+for d in ORDER:
+    if d in by_dir: print('STATUS', d, by_dir[d]['status'])
 want = 'inactive' if mode == 'deactivate' else 'active'
 changed = []
 for p in targets:
     print(p['plugin'], p['status'], '->', want)
     if p['status'] == want: continue
-    r = call('POST', '/plugins/' + p['plugin'], {'status': want})
+    try:
+        r = call('POST', '/plugins/' + p['plugin'], {'status': want})
+    except urllib.error.HTTPError as e:
+        print('  POST error', e.code, e.read()[:300])
+        time.sleep(3)
+        r = next((x for x in call('GET', '/plugins?context=edit') if x['plugin'] == p['plugin']), {})
     print('  now', r.get('status')); changed.append(p['plugin'])
     if r.get('status') != want:
         print('REFUSED - undoing'); break
@@ -35,7 +44,7 @@ ok = True; report = {}
 for u in ['/', '/our-products/', '/material/', '/impact/', '/contact/', '/pla-bottles-in-india/', '/what-is-pla/', '/alternatives-to-plastic-water-bottles/', '/guide/', '/category/guide/', '/privacy-policy/']:
     code, html = page(u)
     checks = {'code': code, 'header': 'data-elementor-type="header"' in html, 'footer': 'data-elementor-type="footer"' in html,
-              'napb_css': 'napb-theme.css' in html if mode == 'deactivate' else None, 'fatal': 'critical error' in html.lower()}
+              'napb_css': 'napb-theme.css' in html, 'fatal': 'critical error' in html.lower()}
     if u == '/alternatives-to-plastic-water-bottles/': checks['single'] = 'elementor-location-single' in html
     if u == '/guide/': checks['archive'] = html.count('<article') >= 1
     report[u] = checks; print(u, checks)
