@@ -1,0 +1,43 @@
+name: notapetbottle.com publish buyer pages
+
+# WRITES TO THE LIVE SITE. Owner said "Publish" in the project thread on 17 Dec 2026.
+# rebuild/buyer-publish.json: {"swap":[{"page_id","src","draft_id"}], "publish":[ids]}
+on:
+  push:
+    branches: [claude/project-thread-8aoxbg]
+    paths: [rebuild/buyer-publish.json]
+
+concurrency:
+  group: napb-swap
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Swap product pages and publish new pages
+        env:
+          WPU: ${{ secrets.WP_USER || secrets.WP_USERNAME || secrets.WP_ADMIN_USER || secrets.WP_ADMIN_USERNAME }}
+          WPP: ${{ secrets.WP_APP_PASSWORD || secrets.WP_APPLICATION_PASSWORD || secrets.WP_PASSWORD || secrets.WP_ADMIN_PASSWORD || secrets.WP_ADMIN_SECRET }}
+        run: |
+          set -e
+          jq -c '.swap[]' rebuild/buyer-publish.json | while read -r it; do
+            python3 .github/scripts/wp_swap_page.py "$(echo "$it" | jq -r .page_id)" "$(echo "$it" | jq -r .src)" "$(echo "$it" | jq -r .draft_id)"
+          done
+          python3 .github/scripts/wp_publish_drafts.py $(jq -r '.publish[]' rebuild/buyer-publish.json)
+      - name: Push backup + result to branch backup-pages
+        if: always()
+        env:
+          TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          git clone -q --branch backup-pages --single-branch "https://x-access-token:${TOKEN}@github.com/${REPO}.git" bp
+          mkdir -p bp/buyer-publish && cp -r out/. bp/buyer-publish/
+          cd bp && git add -A -f
+          git -c user.name=swap -c user.email=swap@users.noreply.github.com commit -qm "Buyer pages publish $(date -u +%FT%TZ)" || exit 0
+          git push -q origin backup-pages
