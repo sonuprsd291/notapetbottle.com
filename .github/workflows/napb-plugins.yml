@@ -1,0 +1,36 @@
+name: notapetbottle.com deactivate/reactivate Elementor plugins
+
+# WRITES TO THE LIVE SITE. Owner chose "Deactivate now" on 17 Dec 2026.
+# rebuild/plugins-action.txt holds "deactivate" or "activate". Auto-reactivates if the health check fails.
+on:
+  push:
+    branches: [claude/project-thread-shin0s]
+    paths: [rebuild/plugins-action.txt]
+
+concurrency:
+  group: napb-plugins
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Plugins
+        env:
+          WPU: ${{ secrets.WP_USER || secrets.WP_USERNAME || secrets.WP_ADMIN_USER || secrets.WP_ADMIN_USERNAME }}
+          WPP: ${{ secrets.WP_APP_PASSWORD || secrets.WP_APPLICATION_PASSWORD || secrets.WP_PASSWORD || secrets.WP_ADMIN_PASSWORD || secrets.WP_ADMIN_SECRET }}
+        run: python3 .github/scripts/wp_plugins.py "$(tr -d '[:space:]' < rebuild/plugins-action.txt)"
+      - name: Save result to branch wp-plugins
+        if: always()
+        env:
+          TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          cd out && git init -q && git checkout -q -b wp-plugins && git add -A -f
+          git -c user.name=fetch -c user.email=fetch@users.noreply.github.com commit -qm "plugins $(date -u +%FT%TZ)"
+          git push -q -f "https://x-access-token:${TOKEN}@github.com/${REPO}.git" wp-plugins
