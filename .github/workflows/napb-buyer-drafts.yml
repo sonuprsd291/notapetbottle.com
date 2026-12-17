@@ -1,0 +1,44 @@
+name: notapetbottle.com buyer pages as drafts
+
+# Creates or updates DRAFT pages only (never publishes). List in rebuild/buyer-drafts.json.
+on:
+  push:
+    branches: [claude/project-thread-8aoxbg]
+    paths: [rebuild/buyer-drafts.json, rebuild/buyer/**, .github/workflows/napb-buyer-drafts.yml]
+  workflow_dispatch:
+
+concurrency:
+  group: napb-draft-page
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  drafts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Create/update drafts
+        env:
+          WPU: ${{ secrets.WP_USER || secrets.WP_USERNAME || secrets.WP_ADMIN_USER || secrets.WP_ADMIN_USERNAME }}
+          WPP: ${{ secrets.WP_APP_PASSWORD || secrets.WP_APPLICATION_PASSWORD || secrets.WP_PASSWORD || secrets.WP_ADMIN_PASSWORD || secrets.WP_ADMIN_SECRET }}
+        run: |
+          mkdir -p results
+          jq -c '.[]' rebuild/buyer-drafts.json | while read -r it; do
+            slug=$(echo "$it" | jq -r .slug)
+            rm -rf out
+            python3 .github/scripts/wp_draft_page.py "$(echo "$it" | jq -r .src)" "$slug" "$(echo "$it" | jq -r .title)" > "results/$slug.log" 2>&1 || echo "FAILED" >> "results/$slug.log"
+            [ -d out ] && cp out/summary.json "results/$slug.json" && cp out/rendered.html "results/$slug.rendered.html" || true
+          done
+          cat results/*.log
+      - name: Push results to branch wp-buyer-drafts
+        if: always()
+        env:
+          TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          cd results && git init -q && git checkout -q -b wp-buyer-drafts && git add -A -f
+          git -c user.name=draft -c user.email=draft@users.noreply.github.com commit -qm "Buyer drafts $(date -u +%FT%TZ)" || exit 0
+          git push -q -f "https://x-access-token:${TOKEN}@github.com/${REPO}.git" wp-buyer-drafts
