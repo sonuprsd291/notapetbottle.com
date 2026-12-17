@@ -25,6 +25,7 @@ def menus(s):
         ul=m.group(0); first=re.search(r'menu-item-(\d+)"',ul).group(1)
         return '{{MENU:%s:%s:%s:%s}}'%(m.group(1), m.group(2).strip(), first, 'tab' if 'tabindex="-1"' in ul else '')
     return re.sub(r'<ul id="(menu-\d-[0-9a-f]+)" class="(elementor-nav-menu[^"]*)">.*?</ul>', r, s, flags=re.S)
+hd_raw=clean(hd); ft_raw=clean(ft)
 hd=menus(clean(hd)).replace(POPUP_HREF,'#napb-lead')
 ft=menus(clean(ft))
 # popup: keep heading markup, replace rendered form with shortcode placeholder
@@ -48,7 +49,7 @@ ni=sp.find('post-navigation__arrow-next'); icons['next']=re.search(r'<svg.*?</sv
 li=ar.find('e-load-more-spinner'); icons['spinner']=re.search(r'<svg.*?</svg>',ar[li:],re.S).group(0)
 json.dump(icons, open(OUT+'/icons.json','w'))
 # ---------------- CSS
-frag=hd+ft+pp+clean(sp)+clean(ar)
+frag=hd_raw+ft_raw+pp+clean(sp)+clean(ar)
 soup=BeautifulSoup(frag,'html.parser'); used=set()
 for t in soup.find_all(True): used.update(t.get('class',[]))
 used |= {'elementor-kit-32','elementor','e-con-inner','elementor-item','elementor-item-active','current-menu-item','menu-item','sub-menu',

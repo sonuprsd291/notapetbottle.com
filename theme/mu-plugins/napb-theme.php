@@ -6,7 +6,7 @@
  */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 define( 'NAPB_THEME_DIR', __DIR__ . '/napb-theme/' );
-define( 'NAPB_THEME_VER', '1.0.0' );
+define( 'NAPB_THEME_VER', '1.0.1' );
 
 /* Test mode: ?napb_noel=1 turns the Elementor plugins off for that one request only. Remove after the switch-over. */
 if ( isset( $_GET['napb_noel'] ) && '1' === $_GET['napb_noel'] && ! is_admin() ) {
@@ -138,7 +138,7 @@ function napb_render_single() {
 <div class="elementor-post-navigation__separator-wrapper"><div class="elementor-post-navigation__separator"></div></div>
 <div class="elementor-post-navigation__next elementor-post-navigation__link"><?php next_post_link( '%link', '<span class="elementor-post-navigation__link__next"><span class="post-navigation__next--label">Next</span></span><span class="post-navigation__arrow-wrapper post-navigation__arrow-next">' . $ic['next'] . '<span class="elementor-screen-only">Next</span></span>' ); ?></div>
 </div></div>
-</div>
+</div></div>
 <div class="elementor-element elementor-element-00ee16e e-con-full e-flex e-con e-child">
 <div class="elementor-element elementor-element-3a78726 e-con-full e-flex e-con e-child">
 <div class="elementor-element elementor-element-3d652e6 elementor-widget elementor-widget-heading"><h3 class="elementor-heading-title elementor-size-default">Related Post</h3></div>

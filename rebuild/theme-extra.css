@@ -2,7 +2,7 @@
 .napb-popup{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.8);padding:20px;box-sizing:border-box}
 .napb-popup.is-open{display:flex}
 .napb-popup__box{position:relative;width:547px;max-width:100%;max-height:calc(100vh - 40px);overflow:auto;background:#FAF8F4;border-radius:20px;box-sizing:border-box}
-.napb-popup__close{position:absolute;top:12px;right:12px;width:28px;height:28px;padding:0;border:0;background:transparent;color:#1f2124;font-size:22px;line-height:28px;cursor:pointer;z-index:2}
+.napb-popup__close{position:absolute;top:12px;right:12px;width:28px;height:28px;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;color:#1f2124!important;font-size:24px;line-height:28px;cursor:pointer;z-index:2}
 .napb-popup__close:hover{opacity:.7}
 @media (max-width:767px){.napb-popup__box{width:314px}}
 body.napb-popup-open{overflow:hidden}
@@ -12,3 +12,4 @@ body.napb-popup-open{overflow:hidden}
 .e-load-more-pagination-loading .e-load-more-spinner{display:flex}
 .e-load-more-spinner svg{width:24px;height:24px;animation:napb-spin 1s linear infinite}
 @keyframes napb-spin{to{transform:rotate(360deg)}}
+.napb-popup [data-elementor-type=popup]{display:block!important}
