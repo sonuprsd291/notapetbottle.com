@@ -26,6 +26,11 @@ for m in cfg.get('menu_add', []):
     r = call('POST', '/wp/v2/menu-items', body); ids[m['key']] = r.get('id') if isinstance(r, dict) else None; log[f"menu {m['title']}"] = {k: r.get(k) for k in ('id', 'url', 'parent', 'menu_order', 'error')} if isinstance(r, dict) else r
 for o in cfg.get('menu_order', []):
     r = call('POST', f"/wp/v2/menu-items/{o['id']}", {'menu_order': o['order']}); log[f"order {o['id']}"] = r.get('menu_order') if isinstance(r, dict) and 'error' not in r else r
+for i in cfg.get('menu_delete', []):
+    r = call('DELETE', f"/wp/v2/menu-items/{i}?force=true"); log[f"delete {i}"] = 'ok' if isinstance(r, dict) and 'error' not in r else r
+for u in cfg.get('menu_update', []):
+    b = {k: u[k] for k in ('parent', 'menu_order', 'title') if k in u}
+    r = call('POST', f"/wp/v2/menu-items/{u['id']}", b); log[f"update {u['id']}"] = r.get('error') or 'ok'
 # report menus
 menus = call('GET', '/wp/v2/menus?context=edit&per_page=50')
 log['menus'] = [{k: x.get(k) for k in ('id', 'name', 'locations')} for x in menus] if isinstance(menus, list) else menus

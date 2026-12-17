@@ -1,79 +1,52 @@
 {
  "seo": [],
- "menu_add": [
-  {
-   "key": "pdw",
-   "menu": 21,
-   "parent": 65,
-   "title": "Packaged Drinking Water",
-   "object_id": 1676,
-   "order": 3
-  },
-  {
-   "key": "nmw",
-   "menu": 21,
-   "parent": 65,
-   "title": "Natural Mineral Water",
-   "object_id": 1678,
-   "order": 4
-  },
-  {
-   "key": "sol",
-   "menu": 21,
-   "parent": 0,
-   "title": "Solutions",
-   "object_id": 3510,
-   "order": 5
-  },
-  {
-   "key": "wl",
-   "menu": 21,
-   "parent": "sol",
-   "title": "White-Label Water",
-   "object_id": 3510,
-   "order": 6
-  },
-  {
-   "key": "hr",
-   "menu": 21,
-   "parent": "sol",
-   "title": "Hotels & Restaurants",
-   "object_id": 3511,
-   "order": 7
-  },
-  {
-   "key": "we",
-   "menu": 21,
-   "parent": "sol",
-   "title": "Weddings & Events",
-   "object_id": 3512,
-   "order": 8
-  },
-  {
-   "key": "co",
-   "menu": 21,
-   "parent": "sol",
-   "title": "Corporate Offices",
-   "object_id": 3513,
-   "order": 9
-  }
+ "menu_add": [],
+ "menu_order": [],
+ "menu_delete": [
+  3524,
+  3522,
+  3523
  ],
- "menu_order": [
+ "menu_update": [
+  {
+   "id": 3525,
+   "parent": 0,
+   "menu_order": 3,
+   "title": "White-Label Water"
+  },
+  {
+   "id": 3526,
+   "parent": 0,
+   "menu_order": 4,
+   "title": "Hotels"
+  },
+  {
+   "id": 3527,
+   "parent": 0,
+   "menu_order": 5,
+   "title": "Weddings & Events"
+  },
+  {
+   "id": 3528,
+   "parent": 0,
+   "menu_order": 6,
+   "title": "Corporate"
+  },
   {
    "id": 64,
-   "order": 10
+   "menu_order": 7
   },
   {
    "id": 1623,
-   "order": 11
+   "menu_order": 8
   },
   {
    "id": 1815,
-   "order": 12
+   "menu_order": 9
   },
   {
    "id": 3017,
-   "order": 13
+   "menu_order": 10
   }
  ]
 }
