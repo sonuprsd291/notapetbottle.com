@@ -1,0 +1,44 @@
+name: notapetbottle.com restructure main menu
+# WRITES TO THE LIVE SITE. Owner approved "Yes, as proposed" in the project thread, 17 Dec 2026.
+on:
+  push:
+    branches: [claude/project-thread-rzkd9r]
+    paths: [.napb-menu-trigger]
+concurrency:
+  group: napb-swap
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  menu:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          WPU: ${{ secrets.WP_USER || secrets.WP_USERNAME || secrets.WP_ADMIN_USER || secrets.WP_ADMIN_USERNAME }}
+          WPP: ${{ secrets.WP_APP_PASSWORD || secrets.WP_APPLICATION_PASSWORD || secrets.WP_PASSWORD || secrets.WP_ADMIN_PASSWORD || secrets.WP_ADMIN_SECRET }}
+        run: python3 .github/scripts/wp_menu.py
+      - name: Screenshots
+        if: always()
+        run: |
+          npm i -s playwright@1 >/dev/null 2>&1 && npx playwright install --with-deps chromium >/dev/null 2>&1
+          node -e '
+            const {chromium}=require("playwright");(async()=>{const b=await chromium.launch();
+            for (const [n,w,h] of [["d1440",1440,500],["d1280",1280,500],["d1100",1100,500]]){const p=await b.newPage({viewport:{width:w,height:h}});
+            await p.goto("https://www.notapetbottle.com/?nc="+Date.now(),{waitUntil:"networkidle",timeout:60000});await p.waitForTimeout(1500);
+            await p.screenshot({path:"out/menu-"+n+".png"});
+            if(n==="d1440"){await p.hover("#menu-1-1b1bfb7 > li.menu-item-has-children >> nth=0");await p.waitForTimeout(500);await p.screenshot({path:"out/menu-hover.png"});}}
+            const m=await b.newPage({viewport:{width:390,height:844},deviceScaleFactor:1});await m.goto("https://www.notapetbottle.com/?nc="+Date.now(),{waitUntil:"networkidle",timeout:60000});
+            await m.click(".elementor-element-40a1869 .elementor-menu-toggle");await m.waitForTimeout(700);await m.screenshot({path:"out/menu-mobile.png"});
+            await b.close();})()' || true
+      - if: always()
+        env:
+          TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          git clone -q --branch backup-pages --single-branch "https://x-access-token:${TOKEN}@github.com/${REPO}.git" bp
+          mkdir -p bp/optimise && cp -r out/. bp/optimise/
+          cd bp && git add -A -f
+          git -c user.name=opt -c user.email=opt@users.noreply.github.com commit -qm "Menu $(date -u +%FT%TZ)" || exit 0
+          git push -q origin backup-pages
