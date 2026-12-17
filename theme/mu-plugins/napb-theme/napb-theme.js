@@ -69,3 +69,21 @@
     io.observe(anchor);
   }
 })();
+
+/* custom cursor (was in Elementor custom code) */
+(function () {
+  var follower = document.querySelector('.cursor-follower');
+  if (!follower || window.napbCursor) return;
+  window.napbCursor = true;
+  var mouseX = 0, mouseY = 0, posX = 0, posY = 0;
+  document.addEventListener('mousemove', function (e) { mouseX = e.clientX; mouseY = e.clientY; });
+  (function animate() {
+    posX += (mouseX - posX) * 0.12; posY += (mouseY - posY) * 0.12;
+    follower.style.left = posX + 'px'; follower.style.top = posY + 'px';
+    requestAnimationFrame(animate);
+  })();
+  document.querySelectorAll('a, button').forEach(function (el) {
+    el.addEventListener('mouseenter', function () { follower.style.width = '50px'; follower.style.height = '50px'; });
+    el.addEventListener('mouseleave', function () { follower.style.width = '20px'; follower.style.height = '20px'; });
+  });
+})();
