@@ -6,7 +6,7 @@
  */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 define( 'NAPB_THEME_DIR', __DIR__ . '/napb-theme/' );
-define( 'NAPB_THEME_VER', '1.0.3' );
+define( 'NAPB_THEME_VER', '1.0.4' );
 
 /* Test mode: ?napb_noel=1 turns the Elementor plugins off for that one request only. Remove after the switch-over. */
 if ( isset( $_GET['napb_noel'] ) && '1' === $_GET['napb_noel'] && ! is_admin() ) {
@@ -18,7 +18,7 @@ if ( isset( $_GET['napb_noel'] ) && '1' === $_GET['napb_noel'] && ! is_admin() )
 }
 
 function napb_theme_active() {
-	return ! defined( 'ELEMENTOR_PRO_VERSION' ) && ! defined( 'ELEMENTOR_VERSION' );
+	return ! defined( 'ELEMENTOR_PRO_VERSION' ); // theme locations come from Elementor Pro only
 }
 
 add_action( 'template_redirect', function () {
