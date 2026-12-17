@@ -6,7 +6,7 @@
  */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 define( 'NAPB_THEME_DIR', __DIR__ . '/napb-theme/' );
-define( 'NAPB_THEME_VER', '1.0.5' );
+define( 'NAPB_THEME_VER', '1.0.6' );
 
 /* Test mode: ?napb_noel=1 turns the Elementor plugins off for that one request only. Remove after the switch-over. */
 if ( isset( $_GET['napb_noel'] ) && '1' === $_GET['napb_noel'] && ! is_admin() ) {
@@ -200,3 +200,11 @@ function napb_render_archive() {
 </div>
 	<?php
 }
+
+/* 1.0.6: hide the theme's page title (an extra H1) on pages whose content has its own H1 (owner approved 17 Dec 2026). */
+add_filter( 'hello_elementor_page_title', function ( $show ) {
+	if ( is_singular( 'page' ) && false !== stripos( (string) get_post_field( 'post_content', get_queried_object_id() ), '<h1' ) ) {
+		return false;
+	}
+	return $show;
+} );

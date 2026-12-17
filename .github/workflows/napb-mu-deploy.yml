@@ -1,6 +1,6 @@
 name: notapetbottle.com deploy NAPB theme mu-plugin (Elementor-free header/footer/single/archive/popup)
 
-# WRITES TO THE LIVE SITE (owner approved "Upload and test it", 17 Dec 2026; 1.0.5 dropdown menu CSS approved 17 Dec):
+# WRITES TO THE LIVE SITE (owner approved "Upload and test it", 17 Dec 2026; 1.0.5 dropdown menu CSS and 1.0.6 duplicate-H1 fix approved 17 Dec):
 # wp-content/mu-plugins/napb-theme.php + wp-content/mu-plugins/napb-theme/.
 # Inert while Elementor is active; ?napb_noel=1 previews one request with the Elementor plugins off.
 # Rolls itself back (deletes napb-theme.php) if the normal pages stop returning 200 after upload.
