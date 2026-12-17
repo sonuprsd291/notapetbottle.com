@@ -1,0 +1,35 @@
+name: notapetbottle.com buyer pages SEO titles and menu
+
+# WRITES TO THE LIVE SITE. Owner approved ("yes") in the project thread on 17 Dec 2026.
+on:
+  push:
+    branches: [claude/project-thread-8aoxbg]
+    paths: [rebuild/buyer-finish.json]
+
+concurrency:
+  group: napb-swap
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  finish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply
+        env:
+          WPU: ${{ secrets.WP_USER || secrets.WP_USERNAME || secrets.WP_ADMIN_USER || secrets.WP_ADMIN_USERNAME }}
+          WPP: ${{ secrets.WP_APP_PASSWORD || secrets.WP_APPLICATION_PASSWORD || secrets.WP_PASSWORD || secrets.WP_ADMIN_PASSWORD || secrets.WP_ADMIN_SECRET }}
+        run: python3 .github/scripts/wp_buyer_finish.py
+      - name: Push result to branch wp-buyer-finish
+        if: always()
+        env:
+          TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          cd out && git init -q && git checkout -q -b wp-buyer-finish && git add -A -f
+          git -c user.name=finish -c user.email=finish@users.noreply.github.com commit -qm "Finish $(date -u +%FT%TZ)" || exit 0
+          git push -q -f "https://x-access-token:${TOKEN}@github.com/${REPO}.git" wp-buyer-finish
