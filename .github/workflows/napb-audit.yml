@@ -1,0 +1,25 @@
+name: notapetbottle.com SEO audit dump (read-only)
+on:
+  push:
+    branches: [claude/project-thread-rzkd9r]
+    paths: [audit/urls.txt, .github/scripts/wp_audit.py, .github/workflows/napb-audit.yml]
+permissions:
+  contents: write
+jobs:
+  dump:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          WPU: ${{ secrets.WP_USER || secrets.WP_USERNAME || secrets.WP_ADMIN_USER || secrets.WP_ADMIN_USERNAME }}
+          WPP: ${{ secrets.WP_APP_PASSWORD || secrets.WP_APPLICATION_PASSWORD || secrets.WP_PASSWORD || secrets.WP_ADMIN_PASSWORD || secrets.WP_ADMIN_SECRET }}
+        run: python3 .github/scripts/wp_audit.py
+      - if: always()
+        env:
+          TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          mkdir -p out && cd out && git init -q && git checkout -q -b wp-audit && git add -A -f
+          git -c user.name=audit -c user.email=audit@users.noreply.github.com commit -qm "Audit $(date -u +%FT%TZ)" || exit 0
+          git push -q -f "https://x-access-token:${TOKEN}@github.com/${REPO}.git" wp-audit
