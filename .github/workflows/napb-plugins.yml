@@ -24,7 +24,7 @@ jobs:
         env:
           WPU: ${{ secrets.WP_USER || secrets.WP_USERNAME || secrets.WP_ADMIN_USER || secrets.WP_ADMIN_USERNAME }}
           WPP: ${{ secrets.WP_APP_PASSWORD || secrets.WP_APPLICATION_PASSWORD || secrets.WP_PASSWORD || secrets.WP_ADMIN_PASSWORD || secrets.WP_ADMIN_SECRET }}
-        run: python3 .github/scripts/wp_plugins.py "$(tr -d '[:space:]' < rebuild/plugins-action.txt)"
+        run: python3 .github/scripts/wp_plugins.py "$(head -1 rebuild/plugins-action.txt | tr -d '[:space:]')"
       - name: Save result to branch wp-plugins
         if: always()
         env:
