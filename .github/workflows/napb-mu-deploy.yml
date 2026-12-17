@@ -1,0 +1,75 @@
+name: notapetbottle.com deploy NAPB theme mu-plugin (Elementor-free header/footer/single/archive/popup)
+
+# WRITES TO THE LIVE SITE (owner approved "Upload and test it", 17 Dec 2026):
+# wp-content/mu-plugins/napb-theme.php + wp-content/mu-plugins/napb-theme/.
+# Inert while Elementor is active; ?napb_noel=1 previews one request with the Elementor plugins off.
+# Rolls itself back (deletes napb-theme.php) if the normal pages stop returning 200 after upload.
+on:
+  push:
+    branches: [claude/project-thread-shin0s]
+    paths: [theme/mu-plugins/**, .napb-mu-trigger]
+
+concurrency:
+  group: napb-ftp-write
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      FTP_USER: ${{ secrets.NAPB_FTP_USERNAME }}
+      LFTP_PASSWORD: ${{ secrets.NAPB_FTP_PASSWORD }}
+      NAPB_FTP_SERVER: ${{ secrets.NAPB_FTP_SERVER }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp php-cli
+      - run: php -l theme/mu-plugins/napb-theme.php
+      - name: Upload
+        run: |
+          cat > base.lftp <<'LFTP'
+          set ftp:ssl-force true
+          set ftp:ssl-protect-data true
+          set ssl:verify-certificate no
+          set net:max-retries 3
+          set net:timeout 30
+          LFTP
+          S="${NAPB_FTP_SERVER:-91.108.107.204}"
+          lftp -c "open --env-password -u \"$FTP_USER\" \"$S\"; source base.lftp; cls -l wp-content/mu-plugins/" || echo "no mu-plugins dir yet"
+          lftp -c "open --env-password -u \"$FTP_USER\" \"$S\"; source base.lftp; mkdir -p wp-content/mu-plugins/napb-theme; mirror -R --no-perms theme/mu-plugins/napb-theme wp-content/mu-plugins/napb-theme; put theme/mu-plugins/napb-theme.php -o wp-content/mu-plugins/napb-theme.php; cls -l wp-content/mu-plugins/ wp-content/mu-plugins/napb-theme/"
+      - name: Health check (rollback on failure)
+        run: |
+          S="${NAPB_FTP_SERVER:-91.108.107.204}"
+          sleep 5
+          ok=1
+          for u in "/" "/alternatives-to-plastic-water-bottles/" "/guide/"; do
+            c=$(curl -s -o /dev/null -w '%{http_code}' -A 'Mozilla/5.0' "https://www.notapetbottle.com${u}?nocache=$(date +%s)")
+            echo "$u $c"; [ "$c" = "200" ] || ok=0
+          done
+          if [ $ok = 0 ]; then
+            lftp -c "open --env-password -u \"$FTP_USER\" \"$S\"; source base.lftp; rm wp-content/mu-plugins/napb-theme.php"
+            echo "ROLLED BACK"; exit 1
+          fi
+      - name: Fetch previews (normal and ?napb_noel=1)
+        run: |
+          mkdir -p out/css && cd out
+          UA='Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 Chrome/131 Safari/537.36'
+          for p in "home:/" "contact:/contact/" "our-products:/our-products/" "post:/alternatives-to-plastic-water-bottles/" "guide:/guide/" "guide2:/guide/page/2/" "catguide:/category/guide/" "pla:/pla-bottles-in-india/"; do
+            n=${p%%:*}; u=${p#*:}
+            curl -sS -A "$UA" "https://www.notapetbottle.com${u}?nocache=$(date +%s)" -o "$n.html" -w "$n %{http_code} %{size_download}\n"
+            curl -sS -A "$UA" "https://www.notapetbottle.com${u}?napb_noel=1&nocache=$(date +%s)" -o "noel-$n.html" -w "noel-$n %{http_code} %{size_download}\n"
+          done
+          grep -c 'elementor-frontend' noel-*.html || true
+          grep -ohE 'https://www\.notapetbottle\.com/wp-content/[^"'"'"' ]+\.(css|js)[^"'"'"' ]*' *.html | sed 's/&#038;/\&/g; s/&amp;/\&/g' | sort -u > asset-urls.txt
+          grep '\.css' asset-urls.txt > css-urls.txt || true
+          while read -r u; do f=$(echo "$u" | sed 's#https://www.notapetbottle.com/##; s#?.*##; s#/#__#g'); curl -fsSL -A "$UA" "$u" -o "css/$f" || true; done < css-urls.txt
+      - env:
+          TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          cd out && git init -q && git checkout -q -b wp-noel && git add -A -f
+          git -c user.name=fetch -c user.email=fetch@users.noreply.github.com commit -qm "noel preview $(date -u +%FT%TZ)"
+          git push -q -f "https://x-access-token:${TOKEN}@github.com/${REPO}.git" wp-noel
