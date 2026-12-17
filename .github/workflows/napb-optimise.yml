@@ -1,0 +1,40 @@
+name: notapetbottle.com apply approved page optimisation
+# WRITES TO THE LIVE SITE. Each page is approved by the owner in the project thread (Home: 17 Dec 2026).
+on:
+  push:
+    branches: [claude/project-thread-rzkd9r]
+    paths: [optimise/apply.json]
+concurrency:
+  group: napb-swap
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          WPU: ${{ secrets.WP_USER || secrets.WP_USERNAME || secrets.WP_ADMIN_USER || secrets.WP_ADMIN_USERNAME }}
+          WPP: ${{ secrets.WP_APP_PASSWORD || secrets.WP_APPLICATION_PASSWORD || secrets.WP_PASSWORD || secrets.WP_ADMIN_PASSWORD || secrets.WP_ADMIN_SECRET }}
+        run: python3 .github/scripts/wp_optimise.py
+      - name: Screenshots
+        if: always()
+        run: |
+          npm i -s playwright@1 >/dev/null 2>&1 && npx playwright install --with-deps chromium >/dev/null 2>&1
+          URL=$(jq -r .url optimise/apply.json) node -e '
+            const {chromium}=require("playwright");(async()=>{const b=await chromium.launch();
+            for (const [n,w,h] of [["desktop",1440,900],["mobile",390,844]]){const p=await b.newPage({viewport:{width:w,height:h}});
+            await p.goto(process.env.URL+"?nc="+Date.now(),{waitUntil:"networkidle",timeout:60000});await p.waitForTimeout(2000);
+            await p.screenshot({path:"out/shot-"+n+".jpg",fullPage:true,quality:60,type:"jpeg"});}await b.close();})()'
+      - if: always()
+        env:
+          TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          git clone -q --branch backup-pages --single-branch "https://x-access-token:${TOKEN}@github.com/${REPO}.git" bp
+          mkdir -p bp/optimise && cp -r out/. bp/optimise/
+          cd bp && git add -A -f
+          git -c user.name=opt -c user.email=opt@users.noreply.github.com commit -qm "Optimise $(date -u +%FT%TZ)" || exit 0
+          git push -q origin backup-pages
