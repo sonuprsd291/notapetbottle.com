@@ -17,18 +17,11 @@ def add(title, obj, parent, order):
     r = call('POST', '/menu-items', {'title': title, 'menus': 21, 'parent': parent, 'type': 'post_type', 'object': 'page', 'object_id': obj, 'status': 'publish', 'menu_order': order})
     log[f'add {title}'] = r.get('error') or r['id']; return r.get('id')
 def upd(i, **b): r = call('POST', f'/menu-items/{i}', b); log[f'upd {i}'] = r.get('error') or 'ok'
-sol = add('Solutions', 3510, 0, 2)
-upd(62, menu_order=1, parent=0)
-upd(3525, parent=sol, menu_order=1, title='White-Label Water')
-upd(3526, parent=sol, menu_order=2, title='Hotels & Restaurants')
-upd(3527, parent=sol, menu_order=3, title='Weddings & Events')
-upd(3528, parent=sol, menu_order=4, title='Corporate Offices')
-upd(65, menu_order=3, parent=0)
-add('Packaged Drinking Water', 1676, 65, 1)
-add('Natural Mineral Water', 1678, 65, 2)
-add('PLA Bottles', 1644, 65, 3)
-upd(64, parent=65, menu_order=4, title='NPB-PLA Material')
-upd(1623, menu_order=4, parent=0); upd(1815, menu_order=5, parent=0); upd(3017, menu_order=6, parent=0)
+# fix-up: the Solutions parent reused item 3525; rename it and add White-Label Water as its first child
+upd(3525, title='Solutions', parent=0, menu_order=2)
+r = call('POST', '/menu-items', {'title': 'White-Label Water', 'menus': 21, 'parent': 3525, 'type': 'post_type', 'object': 'page', 'object_id': 3510, 'status': 'publish', 'menu_order': 1})
+log['add White-Label child'] = r.get('error') or r['id']
+upd(3526, menu_order=2); upd(3527, menu_order=3); upd(3528, menu_order=4)
 after = items(); json.dump(after, open('out/menu-after.json', 'w'), indent=1)
 log['after'] = [[i['id'], i['parent'], i['menu_order'], i['title'].get('raw') if isinstance(i['title'], dict) else i['title']] for i in after]
 json.dump(log, open('out/menu-log.json', 'w'), indent=1); print(json.dumps(log, indent=1))
