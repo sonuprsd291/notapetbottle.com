@@ -30,7 +30,7 @@ jobs:
           LFTP_PASSWORD: ${{ secrets.NAPB_FTP_PASSWORD }}
         run: |
           HOST="${NAPB_FTP_SERVER:-91.108.107.204}"
-          mkdir -p q/site/wp-content/plugins/advanced-custom-fields-pro q/site/wp-includes/rest-api/endpoints
+          mkdir -p q/site/wp-content/plugins/gravityforms
           cat > cmds.lftp <<'LFTP'
           set ftp:ssl-force true
           set ftp:ssl-protect-data true
@@ -42,38 +42,22 @@ jobs:
           set cmd:fail-exit false
           set xfer:log true
           set xfer:log-file q/xfer.log
-          get wp-content/plugins/advanced-custom-fields-pro/acf.php -o q/site/wp-content/plugins/advanced-custom-fields-pro/acf.php
-          get wp-includes/version.php -o q/site/wp-includes/version.php
-          get wp-includes/template.php -o q/site/wp-includes/template.php
-          get wp-includes/load.php -o q/site/wp-includes/load.php
-          get wp-includes/post.php -o q/site/wp-includes/post.php
-          get wp-settings.php -o q/site/wp-settings.php
-          get wp-load.php -o q/site/wp-load.php
-          get index.php -o q/site/index.php
-          get wp-blog-header.php -o q/site/wp-blog-header.php
-          get wp-includes/class-wp-xmlrpc-server.php -o q/site/wp-includes/class-wp-xmlrpc-server.php
-          get wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php -o q/site/wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php
-          find -l wp-content/plugins/gravityforms > q/pl-gravityforms.txt
-          find -l wp-content/plugins/insert-headers-and-footers > q/pl-insert-headers-and-footers.txt
-          find -l wp-content/plugins/duplicate-post > q/pl-duplicate-post.txt
-          find -l wp-content/themes > q/themes.txt
-          find -l wp-content/upgrade > q/upgrade.txt
-          find -l wp-content/upgrade-temp-backup > q/upgrade-temp-backup.txt
+          get wp-content/plugins/gravityforms/gravityforms.php -o q/site/wp-content/plugins/gravityforms/gravityforms.php
+          find -l wp-content/plugins/header-footer-code-manager > q/pl-hfcm.txt
+          find -l wp-content/plugins/wp-file-manager > q/pl-wpfm.txt
+          find -l wp-content/plugins/unlimited-elements-for-elementor-premium > q/pl-ue.txt
+          find -l wp-content/plugins/seo-by-rank-math-pro > q/pl-rmpro.txt
+          find -l wp-content/plugins/gosmtp-pro > q/pl-gosmtp-pro.txt
+          find -l wp-content/plugins/wp-mail-smtp-pro > q/pl-wpmailsmtp-pro.txt
+          cls -la > q/listing-root.txt
+          cls -la wp-content/ wp-content/plugins/ wp-content/mu-plugins/ wp-content/themes/ wp-content/uploads/ > q/listing-wpc.txt
           LFTP
           date; lftp -c "open --env-password -u \"$FTP_USER\" \"$HOST\"; source cmds.lftp" || echo "lftp exit $?"; date
           find q -type f | wc -l
-      - name: Diff core files against clean WordPress
-        if: always()
-        run: |
-          V=$(grep -oP "wp_version = '\K[^']+" q/site/wp-includes/version.php 2>/dev/null || echo 7.1.5)
-          curl -sSfL -o wp.zip "https://wordpress.org/wordpress-$V.zip" && unzip -q wp.zip
-          for f in wp-includes/template.php wp-includes/load.php wp-includes/post.php wp-settings.php wp-load.php index.php wp-blog-header.php wp-includes/class-wp-xmlrpc-server.php wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php; do
-            if [ -f "q/site/$f" ]; then diff -u "wordpress/$f" "q/site/$f" > /dev/null && echo "SAME     $f" || { echo "DIFFERENT $f"; diff -u "wordpress/$f" "q/site/$f" | head -80 >> q/core-diff.txt; }; fi
-          done | tee q/core-compare.txt
       - name: Redact wp-config secrets and push to a private branch
         if: always()
         env:
-          BR: snapshot-suspects2
+          BR: snapshot-suspects3
           TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
         run: |
