@@ -485,3 +485,12 @@ body.napb-popup-open{overflow:hidden}
 .e-load-more-spinner svg{width:24px;height:24px;animation:napb-spin 1s linear infinite}
 @keyframes napb-spin{to{transform:rotate(360deg)}}
 .napb-popup [data-elementor-type=popup]{display:block!important}
+/* mobile/tablet fixes (17 Dec) */
+@media (max-width:767px){
+.elementor-1800 .elementor-element.elementor-element-2ed62a0 .elementor-icon-list-items.elementor-inline-items{margin-left:0;margin-right:0;justify-content:center;row-gap:8px}
+.elementor-1800 .elementor-element.elementor-element-2ed62a0 .elementor-icon-list-items.elementor-inline-items .elementor-icon-list-item{margin-left:10px;margin-right:10px}
+.elementor-1800 .elementor-element.elementor-element-2ed62a0 .elementor-icon-list-items.elementor-inline-items .elementor-icon-list-item:after{display:none}
+}
+@media (min-width:768px) and (max-width:1024px){
+.elementor-113 .elementor-element.elementor-element-b6f4c73{--container-widget-width:140px;width:140px;max-width:100%}
+}
