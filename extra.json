@@ -1,0 +1,221 @@
+{
+ "timezone": "",
+ "gmt_offset": null,
+ "app_passwords_user_1": [],
+ "app_passwords_user_2": [
+  {
+   "uuid": "45aa4d1b-8c6a-4fa7-b3d6-514f8f45f696",
+   "name": "DBS Marketing Hub",
+   "created": "2026-11-18T10:48:17",
+   "last_used": "2026-12-17T13:45:10",
+   "last_ip": "93.127.214.128"
+  },
+  {
+   "uuid": "85154e79-65a8-4ce7-bccf-9d450b80633d",
+   "name": "Claude Git",
+   "created": "2026-12-16T10:09:16",
+   "last_used": "2026-12-17T13:07:49",
+   "last_ip": "20.118.239.146"
+  }
+ ],
+ "latest_posts": [
+  {
+   "id": 3476,
+   "date": "2026-12-16T16:30:28",
+   "date_gmt": "2026-12-16T11:00:28",
+   "modified_gmt": "2026-12-16T11:00:28",
+   "slug": "custom-branding-for-eco-friendly-water-bottles",
+   "status": "draft",
+   "author": 2
+  },
+  {
+   "id": 3214,
+   "date": "2026-12-16T12:26:51",
+   "date_gmt": "2026-12-16T06:56:51",
+   "modified_gmt": "2026-12-16T06:56:51",
+   "slug": "",
+   "status": "draft",
+   "author": 2
+  },
+  {
+   "id": 3215,
+   "date": "2026-12-16T12:26:51",
+   "date_gmt": "2026-12-16T06:56:51",
+   "modified_gmt": "2026-12-16T06:56:51",
+   "slug": "",
+   "status": "draft",
+   "author": 2
+  },
+  {
+   "id": 3221,
+   "date": "2026-12-16T12:26:51",
+   "date_gmt": "2026-12-16T06:56:51",
+   "modified_gmt": "2026-12-16T06:56:51",
+   "slug": "",
+   "status": "draft",
+   "author": 2
+  },
+  {
+   "id": 3226,
+   "date": "2026-12-16T12:26:51",
+   "date_gmt": "2026-12-16T06:56:51",
+   "modified_gmt": "2026-12-16T06:56:51",
+   "slug": "white-label-bottled-water-responsibility-matrix",
+   "status": "draft",
+   "author": 2
+  },
+  {
+   "id": 3240,
+   "date": "2026-12-16T12:26:51",
+   "date_gmt": "2026-12-16T06:56:51",
+   "modified_gmt": "2026-12-16T06:56:51",
+   "slug": "",
+   "status": "draft",
+   "author": 2
+  },
+  {
+   "id": 3241,
+   "date": "2026-12-16T12:26:51",
+   "date_gmt": "2026-12-16T06:56:51",
+   "modified_gmt": "2026-12-16T06:56:51",
+   "slug": "",
+   "status": "draft",
+   "author": 2
+  },
+  {
+   "id": 3246,
+   "date": "2026-12-16T12:26:51",
+   "date_gmt": "2026-12-16T06:56:51",
+   "modified_gmt": "2026-12-16T06:56:51",
+   "slug": "",
+   "status": "draft",
+   "author": 2
+  },
+  {
+   "id": 3252,
+   "date": "2026-12-16T12:26:51",
+   "date_gmt": "2026-12-16T06:56:51",
+   "modified_gmt": "2026-12-16T06:56:51",
+   "slug": "benefits-of-using-pla-bottles-for-corporate-events",
+   "status": "draft",
+   "author": 2
+  },
+  {
+   "id": 3268,
+   "date": "2026-12-16T12:26:51",
+   "date_gmt": "2026-12-16T06:56:51",
+   "modified_gmt": "2026-12-16T06:56:51",
+   "slug": "how-to-successfully-launch-your-own-private-label-water-brand",
+   "status": "draft",
+   "author": 2
+  }
+ ],
+ "trash_count": "21",
+ "trash_sample": [
+  {
+   "id": 3470,
+   "date_gmt": "2026-12-16T10:33:27",
+   "slug": "pinco-kazino-il-baslamaq-yeni-oyuncular-ucun-sad-addimlar__trashed"
+  },
+  {
+   "id": 3466,
+   "date_gmt": "2026-12-16T09:52:36",
+   "slug": "melbet-casino-download-and-quick-start-guide-2026__trashed"
+  },
+  {
+   "id": 3248,
+   "date_gmt": "2026-12-16T06:58:55",
+   "slug": "__trashed"
+  },
+  {
+   "id": 3348,
+   "date_gmt": "2026-12-14T14:36:48",
+   "slug": "pin-up-casino-kzt-payments-deposits-and-withdrawals-in-kazakhstan__trashed"
+  },
+  {
+   "id": 3313,
+   "date_gmt": "2026-12-12T19:47:54",
+   "slug": "felixspin-casino-en-espana-metodos-de-pago-y-operaciones-en-euros__trashed"
+  },
+  {
+   "id": 3311,
+   "date_gmt": "2026-12-12T16:17:20",
+   "slug": "sadan-vaelger-du-et-casino-til-spil-uden-om-rofus__trashed"
+  },
+  {
+   "id": 3310,
+   "date_gmt": "2026-12-12T15:49:55",
+   "slug": "felixspin-casino-online-licencia-y-situacion-legal-en-espana__trashed"
+  },
+  {
+   "id": 3309,
+   "date_gmt": "2026-12-12T15:49:54",
+   "slug": "dudespin-casino-for-canadian-players-cryptocurrency-payments-and-financial-risks__trashed"
+  },
+  {
+   "id": 3308,
+   "date_gmt": "2026-12-12T15:49:52",
+   "slug": "dudespin-casino-canada-provincial-gambling-restrictions-and-player-protection__trashed"
+  },
+  {
+   "id": 3307,
+   "date_gmt": "2026-12-12T15:49:51",
+   "slug": "dragonia-casino-suomessa-livekasino-ja-poytapelit__trashed"
+  },
+  {
+   "id": 3306,
+   "date_gmt": "2026-12-12T15:49:49",
+   "slug": "dragonia-kasyno-w-polskiej-wersji-gra-mobilna-na-smartfonach-i-tabletach__trashed"
+  },
+  {
+   "id": 3305,
+   "date_gmt": "2026-12-12T15:30:38",
+   "slug": "top-1xbet-promo-codes-ghana-account-verification-bangladesh__trashed"
+  },
+  {
+   "id": 3304,
+   "date_gmt": "2026-12-12T14:41:56",
+   "slug": "dragonia-casino-w-polsce-bezpieczenstwo-konta-i-ochrona-danych__trashed"
+  },
+  {
+   "id": 3303,
+   "date_gmt": "2026-12-12T14:41:54",
+   "slug": "casino-dragonia-dla-polskich-graczy-mobilna-platforma-i-wygoda-gry__trashed"
+  },
+  {
+   "id": 3302,
+   "date_gmt": "2026-12-12T14:41:53",
+   "slug": "dragonia-casino-suomessa-tietoturva-ja-vastuullinen-pelaaminen__trashed"
+  },
+  {
+   "id": 3267,
+   "date_gmt": "2026-12-08T20:55:47",
+   "slug": "minerals-and-the-order-within-materials__trashed"
+  },
+  {
+   "id": 3207,
+   "date_gmt": "2026-11-17T12:20:20",
+   "slug": "white-label-water-quote-revisions-checklist__trashed"
+  },
+  {
+   "id": 3198,
+   "date_gmt": "2026-11-13T12:58:15",
+   "slug": "white-label-water-finished-product-sample-review-checklist__trashed"
+  },
+  {
+   "id": 3193,
+   "date_gmt": "2026-11-13T12:22:06",
+   "slug": "white-label-water-artwork-proof-approval-checklist__trashed"
+  },
+  {
+   "id": 3284,
+   "date_gmt": "2026-11-10T18:30:00",
+   "slug": "test-post-eab80c0c-2dd9-4824-b421-2a96f09d4756-f49b46ce5234547b__trashed"
+  },
+  {
+   "id": 3256,
+   "date_gmt": "2026-11-07T18:30:00",
+   "slug": "test-post-b1a498b8-4d1b-4a62-934f-ae6cc8480a15-b8eb3e7e35fc1ba2__trashed"
+  }
+ ]
+}
