@@ -1,0 +1,82 @@
+[
+ {
+  "plugin": "advanced-custom-fields-pro/acf",
+  "status": "active",
+  "version": "6.8.9"
+ },
+ {
+  "plugin": "dbs-easy-forms/dbs-easy-forms",
+  "status": "active",
+  "version": "1.1.0"
+ },
+ {
+  "plugin": "dbs-seo-connector/dbs-seo-connector",
+  "status": "active",
+  "version": "1.6.1"
+ },
+ {
+  "plugin": "elementor/elementor",
+  "status": "active",
+  "version": "4.4.1"
+ },
+ {
+  "plugin": "gosmtp/gosmtp",
+  "status": "active",
+  "version": "1.2.1"
+ },
+ {
+  "plugin": "gosmtp-pro/gosmtp-pro",
+  "status": "active",
+  "version": "1.2.0"
+ },
+ {
+  "plugin": "gravityforms/gravityforms",
+  "status": "active",
+  "version": "2.10.4"
+ },
+ {
+  "plugin": "gravity-forms-spreadsheet-addon/gravity-forms-spreadsheet-addon",
+  "status": "active",
+  "version": "4.5"
+ },
+ {
+  "plugin": "header-footer-code-manager/99robots-header-footer-code-manager",
+  "status": "active",
+  "version": "1.1.47"
+ },
+ {
+  "plugin": "creame-whatsapp-me/joinchat",
+  "status": "active",
+  "version": "6.4.6"
+ },
+ {
+  "plugin": "seo-by-rank-math/rank-math",
+  "status": "active",
+  "version": "1.0.285"
+ },
+ {
+  "plugin": "seo-by-rank-math-pro/rank-math-pro",
+  "status": "active",
+  "version": "3.0.117"
+ },
+ {
+  "plugin": "insert-headers-and-footers/ihaf",
+  "status": "active",
+  "version": "2.4.3"
+ },
+ {
+  "plugin": "wp-mail-logging/wp-mail-logging",
+  "status": "active",
+  "version": "1.17.1"
+ },
+ {
+  "plugin": "wp-mail-smtp-pro/wp_mail_smtp",
+  "status": "active",
+  "version": "4.7.1"
+ },
+ {
+  "plugin": "duplicate-post/duplicate-post",
+  "status": "active",
+  "version": "4.7"
+ }
+]

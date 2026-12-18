@@ -1,0 +1,130 @@
+{
+ "changed": [
+  "elementor/elementor"
+ ],
+ "ue_path": null,
+ "needs_ftp": false,
+ "ok": true,
+ "report": {
+  "/": {
+   "code": 200,
+   "header": true,
+   "footer": true,
+   "popup": true,
+   "gform": true,
+   "fatal": false,
+   "elementor_frontend_js": false
+  },
+  "/our-products/": {
+   "code": 200,
+   "header": true,
+   "footer": true,
+   "popup": true,
+   "gform": true,
+   "fatal": false,
+   "elementor_frontend_js": false
+  },
+  "/material/": {
+   "code": 200,
+   "header": true,
+   "footer": true,
+   "popup": true,
+   "gform": true,
+   "fatal": false,
+   "elementor_frontend_js": false
+  },
+  "/impact/": {
+   "code": 200,
+   "header": true,
+   "footer": true,
+   "popup": true,
+   "gform": true,
+   "fatal": false,
+   "elementor_frontend_js": false
+  },
+  "/contact/": {
+   "code": 200,
+   "header": true,
+   "footer": true,
+   "popup": true,
+   "gform": true,
+   "fatal": false,
+   "elementor_frontend_js": false
+  },
+  "/pla-bottles-in-india/": {
+   "code": 200,
+   "header": true,
+   "footer": true,
+   "popup": true,
+   "gform": true,
+   "fatal": false,
+   "elementor_frontend_js": false
+  },
+  "/what-is-pla/": {
+   "code": 200,
+   "header": true,
+   "footer": true,
+   "popup": true,
+   "gform": true,
+   "fatal": false,
+   "elementor_frontend_js": false
+  },
+  "/sustainable-water-bottle-in-india/": {
+   "code": 200,
+   "header": true,
+   "footer": true,
+   "popup": true,
+   "gform": true,
+   "fatal": false,
+   "elementor_frontend_js": false
+  },
+  "/alternatives-to-plastic-water-bottles/": {
+   "code": 200,
+   "header": true,
+   "footer": true,
+   "popup": true,
+   "gform": true,
+   "fatal": false,
+   "elementor_frontend_js": false,
+   "single": true
+  },
+  "/what-is-pla-used-for/": {
+   "code": 200,
+   "header": true,
+   "footer": true,
+   "popup": true,
+   "gform": true,
+   "fatal": false,
+   "elementor_frontend_js": false,
+   "single": true
+  },
+  "/guide/": {
+   "code": 200,
+   "header": true,
+   "footer": true,
+   "popup": true,
+   "gform": true,
+   "fatal": false,
+   "elementor_frontend_js": false,
+   "archive": true
+  },
+  "/category/guide/": {
+   "code": 200,
+   "header": true,
+   "footer": true,
+   "popup": true,
+   "gform": true,
+   "fatal": false,
+   "elementor_frontend_js": false
+  },
+  "/privacy-policy/": {
+   "code": 200,
+   "header": true,
+   "footer": true,
+   "popup": true,
+   "gform": true,
+   "fatal": false,
+   "elementor_frontend_js": false
+  }
+ }
+}
