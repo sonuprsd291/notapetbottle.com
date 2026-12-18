@@ -1,0 +1,51 @@
+name: notapetbottle.com HFCM snippet tool (list / apply approved schema clean-ups)
+# Uploads the admin-only mu-plugin wp-content/mu-plugins/napb-hfcm-tool.php (user approved remote clean-up of HFCM snippets, 18 Dec 2026),
+# lists snippets, applies entries in hfcm/action.json (sha1-guarded, backed up in wp_options), fetches live pages. Results -> branch wp-hfcm.
+on:
+  push:
+    branches: [claude/project-thread-rzkd9r]
+    paths: [hfcm/action.json]
+concurrency:
+  group: napb-ftp-write
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      FTP_USER: ${{ secrets.NAPB_FTP_USERNAME }}
+      LFTP_PASSWORD: ${{ secrets.NAPB_FTP_PASSWORD }}
+      NAPB_FTP_SERVER: ${{ secrets.NAPB_FTP_SERVER }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp php-cli
+      - run: php -l hfcm/napb-hfcm-tool.php
+      - name: Upload or remove tool
+        run: |
+          printf 'set ftp:ssl-force true\nset ftp:ssl-protect-data true\nset ssl:verify-certificate no\nset net:max-retries 3\nset net:timeout 30\n' > base.lftp
+          S="${NAPB_FTP_SERVER:-91.108.107.204}"
+          if [ "$(jq -r '.remove_tool // false' hfcm/action.json)" = "true" ]; then
+            lftp -c "open --env-password -u \"$FTP_USER\" \"$S\"; source base.lftp; rm -f wp-content/mu-plugins/napb-hfcm-tool.php; cls -l wp-content/mu-plugins/"
+            echo REMOVED; exit 0
+          fi
+          lftp -c "open --env-password -u \"$FTP_USER\" \"$S\"; source base.lftp; put hfcm/napb-hfcm-tool.php -o wp-content/mu-plugins/napb-hfcm-tool.php; cls -l wp-content/mu-plugins/"
+          sleep 5; ok=1
+          for u in "/" "/pla-bottles-in-india/" "/guide/"; do c=$(curl -s -o /dev/null -w '%{http_code}' -A 'Mozilla/5.0' "https://www.notapetbottle.com${u}?nc=$(date +%s)"); echo "$u $c"; [ "$c" = "200" ] || ok=0; done
+          if [ $ok = 0 ]; then lftp -c "open --env-password -u \"$FTP_USER\" \"$S\"; source base.lftp; rm wp-content/mu-plugins/napb-hfcm-tool.php"; echo ROLLED BACK; exit 1; fi
+      - if: ${{ !cancelled() }}
+        env:
+          WPU: ${{ secrets.WP_USER || secrets.WP_USERNAME || secrets.WP_ADMIN_USER || secrets.WP_ADMIN_USERNAME }}
+          WPP: ${{ secrets.WP_APP_PASSWORD || secrets.WP_APPLICATION_PASSWORD || secrets.WP_PASSWORD || secrets.WP_ADMIN_PASSWORD || secrets.WP_ADMIN_SECRET }}
+        run: |
+          if [ "$(jq -r '.remove_tool // false' hfcm/action.json)" = "true" ]; then exit 0; fi
+          python3 .github/scripts/wp_hfcm.py
+      - if: ${{ always() }}
+        env:
+          TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          mkdir -p out && cd out && git init -q && git checkout -q -b wp-hfcm && git add -A -f
+          git -c user.name=fetch -c user.email=fetch@users.noreply.github.com commit -qm "hfcm $(date -u +%FT%TZ)" --allow-empty
+          git push -q -f "https://x-access-token:${TOKEN}@github.com/${REPO}.git" wp-hfcm
