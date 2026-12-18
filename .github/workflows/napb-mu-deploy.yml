@@ -6,8 +6,8 @@ name: notapetbottle.com deploy NAPB theme mu-plugin (Elementor-free header/foote
 # Rolls itself back (deletes napb-theme.php) if the normal pages stop returning 200 after upload.
 on:
   push:
-    branches: [claude/project-thread-rzkd9r]
-    paths: [theme/mu-plugins/**, .napb-mu-trigger]
+    branches: [claude/project-thread-rzkd9r, claude/project-thread-abdaoc]
+    paths: [.napb-mu-trigger]
 
 concurrency:
   group: napb-ftp-write
