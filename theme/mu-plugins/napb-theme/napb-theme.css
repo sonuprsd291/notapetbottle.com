@@ -509,3 +509,7 @@ body.napb-popup-open{overflow:hidden}
 .elementor-nav-menu--main>.elementor-nav-menu{flex-wrap:nowrap}
 .elementor-nav-menu--main .elementor-nav-menu>li>a.elementor-item{white-space:nowrap}
 @media (min-width:1025px) and (max-width:1280px){.elementor-nav-menu--main .elementor-nav-menu>li>a.elementor-item{padding-left:10px!important;padding-right:10px!important}}
+/* 1.0.5.1: blog card thumbnails. Elementor's JS used to add .elementor-has-item-ratio, which pinned the image inside the
+   ratio box (padding-bottom 66% desktop, 50% mobile). Without it the image sat above an empty box, leaving a large gap
+   before the title. Fill the box and crop like Elementor did. */
+.elementor-1816 .elementor-posts-container .elementor-post__thumbnail img,.elementor-1800 .elementor-posts-container .elementor-post__thumbnail img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;object-position:center}

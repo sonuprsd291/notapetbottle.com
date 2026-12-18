@@ -1,0 +1,23 @@
+name: notapetbottle.com blog grid before/after preview (read-only)
+# READ-ONLY: screenshots the live Guide page and a post, as-is and with the proposed CSS injected in the browser.
+on:
+  push:
+    branches: [claude/project-thread-abdaoc]
+    paths: [preview/**, .github/workflows/napb-blog-preview.yml, theme/mu-plugins/napb-theme/napb-theme.css]
+permissions:
+  contents: write
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm i --no-save playwright@1.49.1 && npx playwright install --with-deps chromium
+      - run: node preview/shots.js
+      - env:
+          TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          cd out && cat metrics.txt && git init -q && git checkout -q -b wp-blog-preview && git add -A
+          git -c user.name=preview -c user.email=preview@users.noreply.github.com commit -qm "blog grid preview $(date -u +%FT%TZ)"
+          git push -q -f "https://x-access-token:${TOKEN}@github.com/${REPO}.git" wp-blog-preview
