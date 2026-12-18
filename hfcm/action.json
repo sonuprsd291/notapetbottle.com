@@ -1,1 +1,1 @@
-{"apply": [{"id": 5, "src": "hfcm/snippet-5.html", "expect_sha1": "acf19c7125014a506f2a2ee2b01ae014a8597d98"}], "check": ["https://www.notapetbottle.com/pla-packaging-in-india/"]}
+{"apply":[{"id":10,"src":"hfcm/snippet-10.html","expect_sha1":"b49410b49c8b313291b4d790e5deeaed9cb9f710"}],"check":["https://www.notapetbottle.com/sustainable-water-bottles/"]}
