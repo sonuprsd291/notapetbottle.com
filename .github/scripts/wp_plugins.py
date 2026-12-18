@@ -9,7 +9,7 @@ def call(method, path, body=None):
     req = urllib.request.Request(BASE + path, data=json.dumps(body).encode() if body is not None else None, method=method,
                                  headers={'Authorization': AUTH, 'User-Agent': UA, 'Content-Type': 'application/json'})
     with urllib.request.urlopen(req, timeout=120) as r: return json.load(r)
-ORDER = ['unlimited-elements-for-elementor-premium', 'marquee-addons-for-elementor', 'animation-addons-for-elementor-pro', 'animation-addons-for-elementor', 'elementor-pro', 'elementor']
+ORDER = ['marquee-addons-for-elementor', 'animation-addons-for-elementor-pro', 'animation-addons-for-elementor', 'elementor-pro', 'unlimited-elements-for-elementor-premium', 'elementor']
 mode = sys.argv[1]
 if mode == 'status':
     targets_only = True

@@ -1,7 +1,9 @@
 name: notapetbottle.com deactivate/reactivate Elementor plugins
 
-# WRITES TO THE LIVE SITE. Owner chose "Deactivate now" on 17 Dec 2026.
-# rebuild/plugins-action.txt holds "deactivate" or "activate". Auto-reactivates if the health check fails.
+# WRITES TO THE LIVE SITE. Owner approved deactivating the 6 Elementor plugins (17 Dec, again 18 Dec 17:12Z).
+# rebuild/plugins-action.txt line 1: deactivate | status
+# If Unlimited Elements refuses REST deactivation (it 500s), its folder is renamed to <dir>.off over FTPS
+# (same effect as deactivating, reversible by renaming back). Any failed health check rolls everything back.
 on:
   push:
     branches: [claude/project-thread-shin0s]
@@ -17,20 +19,56 @@ permissions:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
+    env:
+      WPU: ${{ secrets.WP_USER || secrets.WP_USERNAME || secrets.WP_ADMIN_USER || secrets.WP_ADMIN_USERNAME }}
+      WPP: ${{ secrets.WP_APP_PASSWORD || secrets.WP_APPLICATION_PASSWORD || secrets.WP_PASSWORD || secrets.WP_ADMIN_PASSWORD || secrets.WP_ADMIN_SECRET }}
+      FTP_USER: ${{ secrets.NAPB_FTP_USERNAME }}
+      LFTP_PASSWORD: ${{ secrets.NAPB_FTP_PASSWORD }}
+      S: 91.108.107.204
     steps:
       - uses: actions/checkout@v4
-      - name: Plugins
-        env:
-          WPU: ${{ secrets.WP_USER || secrets.WP_USERNAME || secrets.WP_ADMIN_USER || secrets.WP_ADMIN_USERNAME }}
-          WPP: ${{ secrets.WP_APP_PASSWORD || secrets.WP_APPLICATION_PASSWORD || secrets.WP_PASSWORD || secrets.WP_ADMIN_PASSWORD || secrets.WP_ADMIN_SECRET }}
-        run: python3 .github/scripts/wp_plugins.py "$(head -1 rebuild/plugins-action.txt | tr -d '[:space:]')"
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp jq
+      - run: |
+          cat > base.lftp <<'LFTP'
+          set ftp:ssl-force true
+          set ftp:ssl-protect-data true
+          set ssl:verify-certificate no
+          set net:max-retries 3
+          set net:timeout 30
+          LFTP
+      - name: Status only
+        if: ${{ hashFiles('rebuild/plugins-action.txt') != '' }}
+        run: |
+          A=$(head -1 rebuild/plugins-action.txt | tr -d '[:space:]'); echo "A=$A" >> $GITHUB_ENV
+          if [ "$A" = status ]; then python3 .github/scripts/wp_plugins2.py status; fi
+      - name: Phase 1 (addons, Elementor Pro, Unlimited Elements)
+        if: env.A == 'deactivate'
+        run: python3 .github/scripts/wp_plugins2.py phase1
+      - name: Unlimited Elements folder rename fallback
+        id: ftp
+        if: env.A == 'deactivate'
+        run: |
+          if [ "$(jq -r .needs_ftp out/state.json)" = true ]; then
+            D=$(jq -r .ue_path out/state.json | cut -d/ -f1)
+            lftp -c "open --env-password -u \"$FTP_USER\" \"$S\"; source base.lftp; mv wp-content/plugins/$D wp-content/plugins/$D.off; cls -d wp-content/plugins/$D.off"
+            echo "renamed=$D" >> $GITHUB_OUTPUT; echo "UE_RENAMED=$D" >> $GITHUB_ENV
+          fi
+      - name: Phase 2 (Elementor) + health check
+        id: p2
+        if: env.A == 'deactivate'
+        run: python3 .github/scripts/wp_plugins2.py phase2
+      - name: Roll back on failure
+        if: failure() && env.A == 'deactivate'
+        run: |
+          if [ -n "$UE_RENAMED" ]; then lftp -c "open --env-password -u \"$FTP_USER\" \"$S\"; source base.lftp; mv wp-content/plugins/$UE_RENAMED.off wp-content/plugins/$UE_RENAMED"; fi
+          python3 .github/scripts/wp_plugins2.py rollback
       - name: Save result to branch wp-plugins
         if: always()
         env:
           TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
         run: |
-          cd out && git init -q && git checkout -q -b wp-plugins && git add -A -f
-          git -c user.name=fetch -c user.email=fetch@users.noreply.github.com commit -qm "plugins $(date -u +%FT%TZ)"
+          mkdir -p out && cd out && git init -q && git checkout -q -b wp-plugins && git add -A -f
+          git -c user.name=fetch -c user.email=fetch@users.noreply.github.com commit -qm "plugins $(date -u +%FT%TZ)" || true
           git push -q -f "https://x-access-token:${TOKEN}@github.com/${REPO}.git" wp-plugins
