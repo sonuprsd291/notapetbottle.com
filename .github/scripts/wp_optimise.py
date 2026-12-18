@@ -9,13 +9,15 @@ def call(method, path, body=None):
         with urllib.request.urlopen(req, timeout=90) as r: return json.load(r)
     except urllib.error.HTTPError as e:
         return {'error': f'{method} {path} -> {e.code}: {e.read()[:500].decode("utf-8","replace")}'}
-cfg = json.load(open('optimise/apply.json')); pid = cfg['page_id']; log = {}
+cfg = json.load(open('optimise/apply.json')); pid = cfg['page_id']; kind = cfg.get('kind', 'pages'); log = {}
 os.makedirs('out', exist_ok=True)
-before = call('GET', f'/wp/v2/pages/{pid}?context=edit')
+before = call('GET', f'/wp/v2/{kind}/{pid}?context=edit')
 json.dump(before, open(f'out/page-{pid}-before-{int(time.time())}.json', 'w'), indent=1)
 if cfg.get('src'):
     if before.get('modified') != cfg['expect_modified']: sys.exit(f"page changed since review: {before.get('modified')}")
-    r = call('POST', f'/wp/v2/pages/{pid}', {'content': open(cfg['src'], encoding='utf-8').read()})
+    body = {'content': open(cfg['src'], encoding='utf-8').read()}
+    if cfg.get('post_title'): body['title'] = cfg['post_title']
+    r = call('POST', f'/wp/v2/{kind}/{pid}', body)
     log['content'] = r.get('error') or {'modified': r.get('modified'), 'raw_len': len(r['content']['raw'])} 
 for f in ('title', 'meta'):
     if cfg.get(f): log[f] = call('POST', '/dbs-seo/v1/apply', {'url': cfg['url'], 'field': f, 'value': cfg[f]})
