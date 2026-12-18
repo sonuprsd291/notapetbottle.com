@@ -1,10 +1,10 @@
 name: notapetbottle.com security fixes via REST (approved 18 Dec 2026)
 
-# Deactivates + deletes WP File Manager (owner approved 18 Dec). Everything else in the script is read-only.
+# 18 Dec (owner approved): WP File Manager removed (wp_fix.py); now ACF Pro + WPCode removal with auto-rollback (wp_fix2.py).
 on:
   push:
     branches: [main]
-    paths: [.napb-wp-fix-trigger, .github/scripts/wp_fix.py]
+    paths: [.napb-wp-fix-trigger, .github/scripts/wp_fix2.py]
 
 concurrency:
   group: napb-wp-fix
@@ -21,4 +21,4 @@ jobs:
           WPU: ${{ secrets.WP_USER || secrets.WP_USERNAME || secrets.WP_ADMIN_USER || secrets.WP_ADMIN_USERNAME }}
           WPP: ${{ secrets.WP_APP_PASSWORD || secrets.WP_APPLICATION_PASSWORD || secrets.WP_PASSWORD || secrets.WP_ADMIN_PASSWORD || secrets.WP_ADMIN_SECRET }}
           DO_WPFM: '1'
-        run: python3 .github/scripts/wp_fix.py
+        run: python3 .github/scripts/wp_fix2.py
