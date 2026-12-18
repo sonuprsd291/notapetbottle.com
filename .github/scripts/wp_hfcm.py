@@ -17,7 +17,7 @@ os.makedirs('out', exist_ok=True)
 cfg = json.load(open('hfcm/action.json'))
 lst = call('GET', '/napb/v1/hfcm'); json.dump(lst, open(f'out/list-{int(time.time())}.json', 'w'), indent=1)
 if 'rows' in lst:
-    for r in lst['rows']: print(r['script_id'], r.get('name'), r.get('status'), r.get('display_on'), r.get('s_pages'), r['sha1'])
+    for r in lst['rows']: print(r['script_id'], r.get('name'), r.get('status'), r.get('display_on'), r.get('s_pages'), r.get('sha1'))
 else: print(lst)
 log = []
 for a in cfg.get('apply', []):

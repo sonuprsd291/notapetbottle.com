@@ -10,7 +10,7 @@ add_action( 'rest_api_init', function () {
 		array( 'methods' => 'GET', 'permission_callback' => $perm, 'callback' => function () {
 			global $wpdb; $t = $wpdb->prefix . 'hfcm_scripts';
 			$rows = $wpdb->get_results( "SELECT * FROM $t ORDER BY script_id", ARRAY_A );
-			foreach ( (array) $rows as &$r ) { $r['sha1'] = sha1( (string) $r['snippet'] ); $r['decoded'] = html_entity_decode( (string) $r['snippet'] ); }
+			$rows = (array) $rows; foreach ( $rows as &$r ) { $r['sha1'] = sha1( (string) $r['snippet'] ); $r['decoded'] = html_entity_decode( (string) $r['snippet'] ); } unset( $r );
 			return array( 'table' => $t, 'rows' => $rows );
 		} ),
 		array( 'methods' => 'POST', 'permission_callback' => $perm, 'callback' => function ( WP_REST_Request $q ) {
