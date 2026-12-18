@@ -71,3 +71,37 @@ extra['trash_count'] = th.get('X-WP-Total') if th else trash
 extra['trash_sample'] = [{'id': t['id'], 'date_gmt': t['date_gmt'], 'slug': t['slug']} for t in trash][:100] if isinstance(trash, list) else trash
 json.dump(extra, open('out/extra.json', 'w'), indent=1, default=str)
 print(json.dumps({k: v for k, v in extra.items() if k != 'trash_sample'}, indent=1, default=str)[:6000])
+
+# --- content scan: hidden/spam links in published posts and pages ---
+import html as _h
+LINK = re.compile(r'<a\s[^>]*href=["\']([^"\']+)["\'][^>]*>(.*?)</a>', re.I | re.S)
+HIDE = re.compile(r'display\s*:\s*none|visibility\s*:\s*hidden|font-size\s*:\s*0|left\s*:\s*-\d{3,}|opacity\s*:\s*0[;"]', re.I)
+findings = []
+for kind in ('posts', 'pages'):
+    page = 1
+    while True:
+        data, h = get(f'/wp/v2/{kind}?context=edit&status=publish&per_page=50&page={page}&_fields=id,slug,link,content,modified_gmt,meta')
+        if not isinstance(data, list) or not data: break
+        for p in data:
+            c = p['content'].get('raw', '') + p['content'].get('rendered', '')
+            ext = sorted(set(u for u, _ in LINK.findall(c) if u.startswith('http') and 'notapetbottle' not in u))
+            spam = sorted(set(m.lower() for m in SPAM.findall(c)))
+            hid = bool(HIDE.search(c))
+            if ext or spam or hid:
+                findings.append({'type': kind, 'id': p['id'], 'slug': p['slug'], 'modified_gmt': p['modified_gmt'], 'spam_words': spam[:8], 'hidden_css': hid, 'external_links': ext[:15]})
+        if page >= int(h.get('X-WP-TotalPages', 1)): break
+        page += 1
+json.dump(findings, open('out/content-scan.json', 'w'), indent=1)
+print('CONTENT FINDINGS', len(findings))
+for f in findings: print(json.dumps(f)[:400])
+# rendered homepage HTML (public) for injected links
+try:
+    req = urllib.request.Request('https://www.notapetbottle.com/?nocache=' + str(os.getpid()), headers={'User-Agent': 'Mozilla/5.0'})
+    home = urllib.request.urlopen(req, timeout=60).read().decode('utf-8', 'replace')
+    open('out/home.html', 'w').write(home)
+    ext = sorted(set(u for u, _ in LINK.findall(home) if u.startswith('http') and 'notapetbottle' not in u))
+    print('HOME external links:', ext)
+    print('HOME spam words:', sorted(set(m.lower() for m in SPAM.findall(home))))
+    print('HOME scripts:', sorted(set(re.findall(r'<script[^>]+src=["\']([^"\']+)', home))))
+except Exception as e:
+    print('home fetch failed', e)

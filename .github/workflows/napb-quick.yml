@@ -30,7 +30,7 @@ jobs:
           LFTP_PASSWORD: ${{ secrets.NAPB_FTP_PASSWORD }}
         run: |
           HOST="${NAPB_FTP_SERVER:-91.108.107.204}"
-          mkdir -p q/site/wp-content/plugins/gravityforms
+          mkdir -p q/site/mu
           cat > cmds.lftp <<'LFTP'
           set ftp:ssl-force true
           set ftp:ssl-protect-data true
@@ -42,22 +42,25 @@ jobs:
           set cmd:fail-exit false
           set xfer:log true
           set xfer:log-file q/xfer.log
-          get wp-content/plugins/gravityforms/gravityforms.php -o q/site/wp-content/plugins/gravityforms/gravityforms.php
-          find -l wp-content/plugins/header-footer-code-manager > q/pl-hfcm.txt
-          find -l wp-content/plugins/wp-file-manager > q/pl-wpfm.txt
-          find -l wp-content/plugins/unlimited-elements-for-elementor-premium > q/pl-ue.txt
-          find -l wp-content/plugins/seo-by-rank-math-pro > q/pl-rmpro.txt
-          find -l wp-content/plugins/gosmtp-pro > q/pl-gosmtp-pro.txt
-          find -l wp-content/plugins/wp-mail-smtp-pro > q/pl-wpmailsmtp-pro.txt
           cls -la > q/listing-root.txt
-          cls -la wp-content/ wp-content/plugins/ wp-content/mu-plugins/ wp-content/themes/ wp-content/uploads/ > q/listing-wpc.txt
+          cls -la wp-content/ > q/listing-wp-content.txt
+          cls -la wp-content/mu-plugins/ > q/listing-mu-plugins.txt
+          cls -la wp-content/plugins/ > q/listing-plugins.txt
+          cls -la wp-content/themes/ > q/listing-themes.txt
+          cls -la wp-content/themes/hello-elementor/ > q/listing-hello.txt
+          cls -la wp-content/uploads/ > q/listing-uploads.txt
+          find -l wp-content/uploads/2026/12/ > q/listing-uploads-2026-12.txt
+          find -l wp-content/mu-plugins > q/find-mu-plugins.txt
+          get .htaccess -o q/site/.htaccess
+          get wp-content/themes/hello-elementor/functions.php -o q/site/functions.php
+          mget -O q/site/mu wp-content/mu-plugins/*.php
           LFTP
           date; lftp -c "open --env-password -u \"$FTP_USER\" \"$HOST\"; source cmds.lftp" || echo "lftp exit $?"; date
           find q -type f | wc -l
       - name: Redact wp-config secrets and push to a private branch
         if: always()
         env:
-          BR: snapshot-suspects3
+          BR: snapshot-recheck
           TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
         run: |
