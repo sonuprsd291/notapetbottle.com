@@ -1,0 +1,53 @@
+name: notapetbottle.com forms audit (read-only)
+# READ-ONLY: downloads dbs-easy-forms + the GF Google Sheets add-on source over FTPS, and reads form 1 + feeds via REST.
+on:
+  push:
+    branches: [claude/project-thread-shin0s]
+    paths: [.napb-forms-trigger]
+permissions:
+  contents: write
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      WPU: ${{ secrets.WP_USER || secrets.WP_USERNAME || secrets.WP_ADMIN_USER || secrets.WP_ADMIN_USERNAME }}
+      WPP: ${{ secrets.WP_APP_PASSWORD || secrets.WP_APPLICATION_PASSWORD || secrets.WP_PASSWORD || secrets.WP_ADMIN_PASSWORD || secrets.WP_ADMIN_SECRET }}
+      FTP_USER: ${{ secrets.NAPB_FTP_USERNAME }}
+      LFTP_PASSWORD: ${{ secrets.NAPB_FTP_PASSWORD }}
+    steps:
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+      - name: Source
+        run: |
+          mkdir -p out/src
+          lftp -c "open --env-password -u \"$FTP_USER\" 91.108.107.204; set ftp:ssl-force true; set ftp:ssl-protect-data true; set ssl:verify-certificate no; set net:max-retries 3; mirror --parallel=2 -X '*.png' -X '*.jpg' -X '*.svg' -X '*.woff*' -X 'vendor/' wp-content/plugins/dbs-easy-forms out/src/dbs-easy-forms; mirror --parallel=2 -X '*.png' -X '*.jpg' -X '*.svg' -X '*.woff*' -X 'vendor/' -X 'lib/' wp-content/plugins/gravity-forms-spreadsheet-addon out/src/gf-sheet-addon; cls -l wp-content/plugins/" > out/plugins-dir.txt || true
+          du -sh out/src/* || true
+      - name: REST
+        run: |
+          cd out
+          A="$WPU:$WPP"; B=https://notapetbottle.com/wp-json
+          for p in "gf/v2/forms/1" "gf/v2/feeds" "gf/v2/forms/1/feeds" "dbs-easy-forms/v1" ""; do
+            f=$(echo "rest_${p:-index}" | tr '/' '_').json
+            curl -s -u "$A" -A 'Mozilla/5.0 site-rebuild' "$B/$p" -o "$f" -w "$p %{http_code} %{size_download}\n"
+          done
+          python3 - <<'PY'
+          import json
+          d=json.load(open('rest_index.json')); ns=d.get('namespaces',[]); print('namespaces', ns)
+          json.dump({'namespaces':ns,'routes':[r for r in d.get('routes',{}) if 'dbs' in r or 'gf' in r]}, open('rest_index.json','w'), indent=1)
+          PY
+          # redact any secrets in feed meta
+          python3 - <<'PY'
+          import json,glob,re
+          for f in glob.glob('rest_gf*.json'):
+              s=open(f).read()
+              s=re.sub(r'("(?:[^"]*(?:token|secret|key|password|private)[^"]*)"\s*:\s*")[^"]*"', r'\1REDACTED"', s, flags=re.I)
+              open(f,'w').write(s)
+          PY
+      - env:
+          TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          cd out && grep -rlIiE '(client_secret|private_key|BEGIN PRIVATE)' . | xargs -r sed -i -E 's/(BEGIN PRIVATE KEY-----).*/\1 REDACTED/' || true
+          git init -q && git checkout -q -b wp-forms && git add -A -f
+          git -c user.name=fetch -c user.email=fetch@users.noreply.github.com commit -qm "forms audit $(date -u +%FT%TZ)"
+          git push -q -f "https://x-access-token:${TOKEN}@github.com/${REPO}.git" wp-forms
