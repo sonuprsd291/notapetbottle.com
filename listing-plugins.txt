@@ -1,0 +1,20 @@
+drwxr-xr-x 69916128 20051462          Dec 17 09:40 wp-content/plugins/./
+drwxr-xr-x 69916128 20051462          Dec 16 09:52 wp-content/plugins/../
+drwxr-xr-x 69916128 20051462          Dec  7 21:20 wp-content/plugins/advanced-custom-fields-pro/
+drwxr-xr-x 69916128 20051462          Dec 16 10:02 wp-content/plugins/creame-whatsapp-me/
+drwxr-xr-x 69916128 20051462          Dec 16 18:37 wp-content/plugins/dbs-easy-forms/
+drwxr-xr-x 69916128 20051462          Dec 17 09:40 wp-content/plugins/dbs-seo-connector/
+drwxr-xr-x 69916128 20051462          Jul 27 09:28 wp-content/plugins/duplicate-post/
+drwxr-xr-x 69916128 20051462          Nov 20 00:52 wp-content/plugins/elementor/
+drwxr-xr-x 69916128 20051462          Aug 29 10:37 wp-content/plugins/gosmtp/
+drwxr-xr-x 69916128 20051462          Aug 29 10:36 wp-content/plugins/gosmtp-pro/
+drwxr-xr-x 69916128 20051462          Sep 14 07:32 wp-content/plugins/gravity-forms-spreadsheet-addon/
+drwxr-xr-x 69916128 20051462          Dec  8 19:57 wp-content/plugins/gravityforms/
+drwxr-xr-x 69916128 20051462          Dec 16 10:02 wp-content/plugins/header-footer-code-manager/
+-rw-r--r-- 69916128 20051462       28 May 12  2026 wp-content/plugins/index.php
+drwxr-xr-x 69916128 20051462          Dec 13 09:27 wp-content/plugins/insert-headers-and-footers/
+drwxr-xr-x 69916128 20051462          Dec 16 10:02 wp-content/plugins/seo-by-rank-math/
+drwxr-xr-x 69916128 20051462          Jul 27 07:40 wp-content/plugins/seo-by-rank-math-pro/
+drwxr-xr-x 69916128 20051462          Nov 21 00:49 wp-content/plugins/wp-file-manager/
+drwxr-xr-x 69916128 20051462          Oct 16 02:22 wp-content/plugins/wp-mail-logging/
+drwxr-xr-x 69916128 20051462          Aug 29 10:22 wp-content/plugins/wp-mail-smtp-pro/

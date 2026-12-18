@@ -1,0 +1,18 @@
+drwxr-xr-x 69916128 20051462          Dec 16 10:40 wp-content/themes/hello-elementor/./
+drwxr-xr-x 69916128 20051462          Dec 16 09:49 wp-content/themes/hello-elementor/../
+drwxr-xr-x 69916128 20051462          Sep 24 07:38 wp-content/themes/hello-elementor/assets/
+-rw-r--r-- 69916128 20051462     1490 Sep 24 07:38 wp-content/themes/hello-elementor/comments.php
+-rw-r--r-- 69916128 20051462      615 Sep 24 07:38 wp-content/themes/hello-elementor/footer.php
+-rw-r--r-- 69916128 20051462     7824 Dec  8 19:57 wp-content/themes/hello-elementor/functions.php
+-rw-r--r-- 69916128 20051462     1458 Aug 25 13:25 wp-content/themes/hello-elementor/header.php
+drwxr-xr-x 69916128 20051462          Sep 24 07:38 wp-content/themes/hello-elementor/includes/
+-rw-r--r-- 69916128 20051462     1066 Sep 24 07:38 wp-content/themes/hello-elementor/index.php
+drwxr-xr-x 69916128 20051462          Sep 24 07:38 wp-content/themes/hello-elementor/modules/
+-rw-r--r-- 69916128 20051462    17514 Sep 24 07:38 wp-content/themes/hello-elementor/readme.txt
+-rw-r--r-- 69916128 20051462   110816 Sep 24 07:38 wp-content/themes/hello-elementor/screenshot.png
+-rw-r--r-- 69916128 20051462      270 Sep 24 07:38 wp-content/themes/hello-elementor/sidebar.php
+-rw-r--r-- 69916128 20051462     1215 Sep 24 07:38 wp-content/themes/hello-elementor/style.css
+drwxr-xr-x 69916128 20051462          Sep 24 07:38 wp-content/themes/hello-elementor/template-parts/
+-rw-r--r-- 69916128 20051462      533 Sep 24 07:38 wp-content/themes/hello-elementor/theme.json
+-rw-r--r-- 69916128 20051462     4109 Sep 24 07:38 wp-content/themes/hello-elementor/theme.php
+drwxr-xr-x 69916128 20051462          Sep 24 07:38 wp-content/themes/hello-elementor/vendor/
