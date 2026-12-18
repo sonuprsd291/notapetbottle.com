@@ -9,21 +9,27 @@ def call(method, path, body=None):
         with urllib.request.urlopen(req, timeout=90) as r: return json.load(r)
     except urllib.error.HTTPError as e:
         return {'error': f'{method} {path} -> {e.code}: {e.read()[:500].decode("utf-8","replace")}'}
-cfg = json.load(open('optimise/apply.json')); pid = cfg['page_id']; kind = cfg.get('kind', 'pages'); log = {}
-os.makedirs('out', exist_ok=True)
-before = call('GET', f'/wp/v2/{kind}/{pid}?context=edit')
-json.dump(before, open(f'out/page-{pid}-before-{int(time.time())}.json', 'w'), indent=1)
-if cfg.get('src'):
-    if before.get('modified') != cfg['expect_modified']: sys.exit(f"page changed since review: {before.get('modified')}")
-    body = {'content': open(cfg['src'], encoding='utf-8').read()}
-    if cfg.get('post_title'): body['title'] = cfg['post_title']
-    r = call('POST', f'/wp/v2/{kind}/{pid}', body)
-    log['content'] = r.get('error') or {'modified': r.get('modified'), 'raw_len': len(r['content']['raw'])} 
-for f in ('title', 'meta'):
-    if cfg.get(f): log[f] = call('POST', '/dbs-seo/v1/apply', {'url': cfg['url'], 'field': f, 'value': cfg[f]})
-time.sleep(5)
-html = urllib.request.urlopen(urllib.request.Request(cfg['url'] + f'?nc={int(time.time())}', headers={'User-Agent': 'Mozilla/5.0'}), timeout=60).read().decode('utf-8', 'replace')
-open(f'out/page-{pid}-live.html', 'w').write(html)
-import re
-log['live'] = {'title': re.findall(r'<title>(.*?)</title>', html), 'meta': re.findall(r'<meta name="description" content="(.*?)"', html), 'h1': re.findall(r'<h1[^>]*>(.*?)</h1>', html), 'spam': 'casino' in html.lower()}
-json.dump(log, open(f'out/result-{pid}.json', 'w'), indent=1); print(json.dumps(log, indent=1))
+def run(cfg):
+    pid = cfg['page_id']; kind = cfg.get('kind', 'pages'); log = {}
+    os.makedirs('out', exist_ok=True)
+    before = call('GET', f'/wp/v2/{kind}/{pid}?context=edit')
+    json.dump(before, open(f'out/page-{pid}-before-{int(time.time())}.json', 'w'), indent=1)
+    if cfg.get('src'):
+        if before.get('modified') != cfg['expect_modified']: print(f"SKIP {pid}: page changed since review: {before.get('modified')}"); return
+        body = {'content': open(cfg['src'], encoding='utf-8').read()}
+        if cfg.get('post_title'): body['title'] = cfg['post_title']
+        r = call('POST', f'/wp/v2/{kind}/{pid}', body)
+        log['content'] = r.get('error') or {'modified': r.get('modified'), 'raw_len': len(r['content']['raw'])} 
+    for f in ('title', 'meta'):
+        if cfg.get(f): log[f] = call('POST', '/dbs-seo/v1/apply', {'url': cfg['url'], 'field': f, 'value': cfg[f]})
+    time.sleep(5)
+    html = urllib.request.urlopen(urllib.request.Request(cfg['url'] + f'?nc={int(time.time())}', headers={'User-Agent': 'Mozilla/5.0'}), timeout=60).read().decode('utf-8', 'replace')
+    open(f'out/page-{pid}-live.html', 'w').write(html)
+    import re
+    log['live'] = {'title': re.findall(r'<title>(.*?)</title>', html), 'meta': re.findall(r'<meta name="description" content="(.*?)"', html), 'h1': re.findall(r'<h1[^>]*>(.*?)</h1>', html), 'spam': 'casino' in html.lower()}
+    json.dump(log, open(f'out/result-{pid}.json', 'w'), indent=1); print(json.dumps(log, indent=1))
+
+
+_c = json.load(open('optimise/apply.json'))
+for _x in (_c if isinstance(_c, list) else [_c]):
+    run(_x)
