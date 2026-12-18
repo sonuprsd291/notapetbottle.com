@@ -2,7 +2,7 @@ name: notapetbottle.com SEO audit dump (read-only)
 on:
   push:
     branches: [claude/project-thread-rzkd9r]
-    paths: [audit/urls.txt, .github/scripts/wp_audit.py, .github/workflows/napb-audit.yml]
+    paths: [audit/check-urls.txt, audit/urls.txt, .github/scripts/wp_audit.py, .github/workflows/napb-audit.yml]
 permissions:
   contents: write
 jobs:
