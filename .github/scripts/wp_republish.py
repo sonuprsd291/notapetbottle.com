@@ -8,7 +8,18 @@ def call(m, p, b=None):
         with urllib.request.urlopen(req, timeout=90) as r: return json.load(r)
     except urllib.error.HTTPError as e: return {'error': f'{m} {p} -> {e.code}: {e.read()[:300].decode("utf-8","replace")}'}
 os.makedirs('out', exist_ok=True); log = {}
-for pid in json.load(open('optimise/republish.json')):
+cfg = json.load(open('optimise/republish.json'))
+if isinstance(cfg, dict):
+    import re
+    for pid, slug in cfg.get('restore', []):
+        b = call('GET', f'/posts/{pid}?context=edit&_fields=id,status,slug,content')
+        c = (b.get('content') or {}).get('raw', '')
+        bad = re.findall(r'casino|1xbet|left:\s*-\d{3,}px', c, re.I)
+        if b.get('status') != 'trash' or bad: log[pid] = ['skipped', b.get('status'), bad[:3], b.get('error')]; continue
+        r = call('POST', f'/posts/{pid}', {'status': 'publish', 'slug': slug})
+        log[pid] = [slug, '', r.get('error') or [r.get('status'), r.get('date'), r.get('link')]]
+    cfg = []
+for pid in cfg:
     b = call('GET', f'/posts/{pid}?context=edit&_fields=id,status,slug,date,date_gmt,modified')
     if b.get('status') != 'draft': log[pid] = ['skipped', b.get('status'), b.get('error')]; continue
     r = call('POST', f'/posts/{pid}', {'status': 'publish'})

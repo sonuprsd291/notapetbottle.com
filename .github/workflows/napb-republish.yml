@@ -1,5 +1,5 @@
 name: notapetbottle.com republish approved drafts
-# WRITES TO THE LIVE SITE. Owner approved "Republish the 25" (22 found as drafts) in the project thread, 18 Dec 2026.
+# WRITES TO THE LIVE SITE. Owner approved "Republish the 25" (22 found as drafts) and "Restore the 2 linked ones" (3193, 3198 from Bin), 18 Dec 2026.
 on:
   push:
     branches: [claude/project-thread-rzkd9r]
