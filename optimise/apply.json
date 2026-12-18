@@ -1,28 +1,8 @@
 [
  {
-  "page_id": 51,
-  "src": "optimise/page-51.html",
-  "expect_modified": "2026-12-17T10:38:41",
-  "url": "https://www.notapetbottle.com/our-products/",
-  "title": "Sustainable Bottled Water Options in India | Not A PET Bottle",
-  "meta": "Packaged drinking water and natural mineral water in 1 litre NPB-PLA\u2122 bottles with 0% PET, for hotels, offices and events, with your own label if you want it."
- },
- {
-  "page_id": 3511,
-  "src": "optimise/page-3511.html",
-  "expect_modified": "2026-12-18T14:46:36",
-  "url": "https://www.notapetbottle.com/hotels-restaurants/"
- },
- {
-  "page_id": 3512,
-  "src": "optimise/page-3512.html",
-  "expect_modified": "2026-12-18T14:49:37",
-  "url": "https://www.notapetbottle.com/weddings-events/"
- },
- {
-  "page_id": 3513,
-  "src": "optimise/page-3513.html",
-  "expect_modified": "2026-12-18T14:54:38",
-  "url": "https://www.notapetbottle.com/corporate-water-supply/"
+  "page_id": 1676,
+  "src": "optimise/page-1676.html",
+  "expect_modified": "2026-12-17T15:11:57",
+  "url": "https://www.notapetbottle.com/our-products/packaged-drinking-water/"
  }
 ]
