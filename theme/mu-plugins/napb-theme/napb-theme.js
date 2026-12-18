@@ -87,3 +87,25 @@
     el.addEventListener('mouseleave', function () { follower.style.width = '20px'; follower.style.height = '20px'; });
   });
 })();
+
+/* sub-menus (replaces SmartMenus): hover/focus on desktop, tap to expand in the mobile dropdown */
+(function () {
+  function show(li, on) {
+    var ul = li.querySelector(':scope > ul'); if (!ul) return;
+    ul.style.display = on ? 'block' : '';
+    var a = li.querySelector(':scope > a'); if (a) { a.classList.toggle('highlighted', on); a.setAttribute('aria-expanded', on ? 'true' : 'false'); }
+  }
+  document.querySelectorAll('.elementor-nav-menu--main .menu-item-has-children').forEach(function (li) {
+    var t;
+    li.addEventListener('mouseenter', function () { clearTimeout(t); show(li, true); });
+    li.addEventListener('mouseleave', function () { t = setTimeout(function () { show(li, false); }, 250); });
+    li.addEventListener('focusin', function () { show(li, true); });
+    li.addEventListener('focusout', function (e) { if (!li.contains(e.relatedTarget)) show(li, false); });
+  });
+  document.querySelectorAll('nav.elementor-nav-menu--dropdown .menu-item-has-children > a').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      var li = a.parentElement, ul = li.querySelector(':scope > ul');
+      if (ul && ul.style.display !== 'block') { e.preventDefault(); show(li, true); }
+    });
+  });
+})();

@@ -6,7 +6,7 @@
  */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 define( 'NAPB_THEME_DIR', __DIR__ . '/napb-theme/' );
-define( 'NAPB_THEME_VER', '1.0.4' );
+define( 'NAPB_THEME_VER', '1.0.5' );
 
 /* Test mode: ?napb_noel=1 turns the Elementor plugins off for that one request only. Remove after the switch-over. */
 if ( isset( $_GET['napb_noel'] ) && '1' === $_GET['napb_noel'] && ! is_admin() ) {
@@ -80,12 +80,22 @@ function napb_menu( $ul_id, $ul_class, $item_id, $tab ) {
 	if ( is_wp_error( $terms ) || empty( $terms ) ) { return ''; }
 	$cb = function ( $atts, $item ) use ( $tab ) {
 		$cls = 'elementor-item';
-		if ( ! empty( $item->current ) ) { $cls .= ' elementor-item-active'; }
+		if ( ! empty( $item->current ) || ! empty( $item->current_item_ancestor ) ) { $cls .= ' elementor-item-active'; }
+		if ( in_array( 'menu-item-has-children', (array) $item->classes, true ) ) { $cls .= ' has-submenu'; }
 		$atts['class'] = trim( ( $atts['class'] ?? '' ) . ' ' . $cls );
 		if ( $tab ) { $atts['tabindex'] = '-1'; }
 		return $atts;
 	};
+	$sub_cls = function ( $classes ) { $classes[] = 'elementor-nav-menu--dropdown'; return $classes; };
+	$title_cb = function ( $title, $item ) {
+		if ( in_array( 'menu-item-has-children', (array) $item->classes, true ) ) {
+			$title .= '<span class="sub-arrow"><svg aria-hidden="true" class="e-font-icon-svg e-fas-caret-down" viewBox="0 0 320 512" xmlns="http://www.w3.org/2000/svg"><path d="M31.3 192h257.3c17.8 0 26.7 21.5 14.1 34.1L174.1 354.8c-7.8 7.8-20.5 7.8-28.3 0L17.2 226.1C4.6 213.5 13.5 192 31.3 192z"></path></svg></span>';
+		}
+		return $title;
+	};
 	add_filter( 'nav_menu_link_attributes', $cb, 10, 2 );
+	add_filter( 'nav_menu_submenu_css_class', $sub_cls );
+	add_filter( 'nav_menu_item_title', $title_cb, 10, 2 );
 	$out = wp_nav_menu( array(
 		'menu'        => $terms[0]->term_id,
 		'container'   => false,
@@ -96,6 +106,8 @@ function napb_menu( $ul_id, $ul_class, $item_id, $tab ) {
 		'items_wrap'  => '<ul id="%1$s" class="%2$s">%3$s</ul>',
 	) );
 	remove_filter( 'nav_menu_link_attributes', $cb, 10 );
+	remove_filter( 'nav_menu_submenu_css_class', $sub_cls );
+	remove_filter( 'nav_menu_item_title', $title_cb, 10 );
 	return (string) $out;
 }
 
