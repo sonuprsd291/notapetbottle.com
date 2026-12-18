@@ -1,0 +1,38 @@
+name: notapetbottle.com WP access check (read-only)
+on:
+  push:
+    branches: [claude/project-thread-8aoxbg]
+    paths: [rebuild/access-check.txt]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: REST check
+        env:
+          WPU: ${{ secrets.WP_USER || secrets.WP_USERNAME || secrets.WP_ADMIN_USER || secrets.WP_ADMIN_USERNAME }}
+          WPP: ${{ secrets.WP_APP_PASSWORD || secrets.WP_APPLICATION_PASSWORD || secrets.WP_PASSWORD || secrets.WP_ADMIN_PASSWORD || secrets.WP_ADMIN_SECRET }}
+        run: python3 .github/scripts/wp_access_check.py
+      - name: FTP login check
+        if: always()
+        env:
+          FU: ${{ secrets.NAPB_FTP_USERNAME }}
+          FP: ${{ secrets.NAPB_FTP_PASSWORD }}
+        run: |
+          sudo apt-get -qq install -y lftp >/dev/null 2>&1
+          mkdir -p out
+          timeout 240 lftp -e "set ftp:ssl-force true; set ssl:verify-certificate no; set net:max-retries 1; set net:timeout 30; cls -1 / | head -5; bye" -u "$FU,$FP" 91.108.107.204 > out/ftp.txt 2>&1 && echo OK >> out/ftp.txt || echo "FAIL $?" >> out/ftp.txt
+          cat out/ftp.txt
+      - name: Push result to branch wp-access
+        if: always()
+        env:
+          TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          cd out && git init -q && git checkout -q -b wp-access && git add -A -f
+          git -c user.name=check -c user.email=check@users.noreply.github.com commit -qm "Access $(date -u +%FT%TZ)" || exit 0
+          git push -q -f "https://x-access-token:${TOKEN}@github.com/${REPO}.git" wp-access
