@@ -24,11 +24,11 @@ idx = []
 for kind in ('pages', 'posts'):
     n = 1
     while True:
-        try: items = json.loads(get(f'{BASE}/{kind}?context=edit&per_page=100&page={n}&status=publish,draft,future,private,pending&_fields=status,=id,slug,link,title,content,excerpt,modified,parent,categories', True))
+        try: items = json.loads(get(f'{BASE}/{kind}?context=edit&per_page=100&page={n}&status=publish,draft,future,private,pending&_fields=status,id,slug,link,title,content,excerpt,modified,parent,categories', True))
         except Exception as e: print('stop', kind, n, e); break
         for p in items:
             json.dump(p, open(f"out/raw/{kind[:-1]}-{p['id']}.json", 'w'), indent=1)
-            idx.append([kind[:-1], p['id'], p['slug'], p['link'], p['modified'], len(p['content']['raw'])])
+            idx.append([kind[:-1], p.get('status'), p['id'], p['slug'], p['link'], p['modified'], len(p['content']['raw'])])
         if len(items) < 100: break
         n += 1
 json.dump(idx, open('out/index.json', 'w'), indent=1); print(len(idx), 'items')
