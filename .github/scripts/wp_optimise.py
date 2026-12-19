@@ -20,6 +20,13 @@ def run(cfg):
         if cfg.get('post_title'): body['title'] = cfg['post_title']
         r = call('POST', f'/wp/v2/{kind}/{pid}', body)
         log['content'] = r.get('error') or {'modified': r.get('modified'), 'raw_len': len(r['content']['raw'])} 
+    if cfg.get('replace'):
+        raw = before['content']['raw']
+        for a, b in cfg['replace']:
+            if raw.count(a) != 1: print(f"SKIP {pid}: replace text found {raw.count(a)} times: {a[:60]}"); return
+            raw = raw.replace(a, b)
+        r = call('POST', f'/wp/v2/{kind}/{pid}', {'content': raw})
+        log['replace'] = r.get('error') or {'modified': r.get('modified'), 'raw_len': len(r['content']['raw'])}
     for f in ('title', 'meta'):
         if cfg.get(f): log[f] = call('POST', '/dbs-seo/v1/apply', {'url': cfg['url'], 'field': f, 'value': cfg[f]})
     time.sleep(5)
