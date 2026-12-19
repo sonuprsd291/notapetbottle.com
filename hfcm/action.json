@@ -14,11 +14,17 @@
    "id": 22,
    "src": "hfcm/snippet-22.html",
    "expect_sha1": "9b5ac772e10ecc4a71ce5b049a7252a734c0b09e"
+  },
+  {
+   "id": 50,
+   "src": "hfcm/snippet-50.html",
+   "expect_sha1": "544faa773d63e40c9bfa71ca6caabd5d2312b840"
   }
  ],
  "check": [
   "https://www.notapetbottle.com/private-label-pla-bottled-water-how-businesses-can-build-their-own-brand/",
   "https://www.notapetbottle.com/how-to-order-pla-bottled-water-in-bulk-for-your-business/",
-  "https://www.notapetbottle.com/pla-bottle-moq-explained-what-small-and-large-orders-look-like/"
+  "https://www.notapetbottle.com/pla-bottle-moq-explained-what-small-and-large-orders-look-like/",
+  "https://www.notapetbottle.com/how-to-calculate-your-businesss-bottled-water-requirements/"
  ]
 }
