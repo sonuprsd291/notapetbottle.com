@@ -1,25 +1,21 @@
 {
  "apply": [
   {
-   "id": 54,
-   "src": "hfcm/snippet-54.html",
-   "expect_sha1": "41a49db6a1a421bcb09b69fd24bd48b2820f11c4"
+   "id": 28,
+   "src": "hfcm/snippet-28.html",
+   "expect_sha1": "5a4aa7b567397827961847473e4abace86714d87"
   },
   {
-   "id": 60,
-   "src": "hfcm/snippet-60.html",
-   "expect_sha1": "2099a0abde300e80c66a6cdb11cf6157520766cf"
-  },
-  {
-   "id": 35,
-   "src": "hfcm/snippet-35.html",
-   "expect_sha1": "9290a670884020a2d67d7a11a53c3ae861dfd240"
+   "id": 56,
+   "src": "hfcm/snippet-56.html",
+   "expect_sha1": "574ab03729b0b40dcb12b6d64123df96ae4d2c77"
   }
  ],
  "check": [
-  "https://www.notapetbottle.com/pla-bottled-water-for-hotels-what-procurement-teams-should-consider/",
-  "https://www.notapetbottle.com/custom-branding-for-eco-friendly-water-bottles-a-guide-for-hotels/",
-  "https://www.notapetbottle.com/how-restaurants-and-cafes-can-evaluate-sustainable-bottled-water-options/",
-  "https://www.notapetbottle.com/sustainable-water-for-hotels-and-events/"
+  "https://www.notapetbottle.com/pla-bottled-water-for-weddings-a-practical-guide-for-planners/",
+  "https://www.notapetbottle.com/sustainable-water-for-wedding-season/",
+  "https://www.notapetbottle.com/sustainable-bottled-water-for-brand-activations-planning-water-supply-for-promotional-events/",
+  "https://www.notapetbottle.com/why-choose-pla-bottles-for-corporate-events-a-sustainability-perspective/",
+  "https://www.notapetbottle.com/custom-branding-for-eco-friendly-water-bottles-a-guide-for-hotels/"
  ]
 }

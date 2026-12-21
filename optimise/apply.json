@@ -1,34 +1,42 @@
 [
  {
-  "page_id": 3148,
+  "page_id": 3157,
   "kind": "posts",
-  "src": "optimise/post-3148.html",
-  "expect_modified": "2026-12-18T14:27:08",
-  "url": "https://www.notapetbottle.com/pla-bottled-water-for-hotels-what-procurement-teams-should-consider/",
-  "meta": "How hotels can evaluate bottled water suppliers, plan orders and replenishment, compare packaging and assess PLA bottled water for guest service."
+  "src": "optimise/post-3157.html",
+  "expect_modified": "2026-12-18T14:27:12",
+  "url": "https://www.notapetbottle.com/pla-bottled-water-for-weddings-a-practical-guide-for-planners/",
+  "meta": "Plan bottled water for weddings: guest estimates, quantities per function, delivery timing, backup stock, custom wedding bottle labels and PLA bottles."
+ },
+ {
+  "page_id": 2948,
+  "kind": "posts",
+  "src": "optimise/post-2948.html",
+  "expect_modified": "2026-12-18T14:27:14",
+  "url": "https://www.notapetbottle.com/sustainable-water-for-wedding-season/"
+ },
+ {
+  "page_id": 3168,
+  "kind": "posts",
+  "src": "optimise/post-3168.html",
+  "expect_modified": "2026-12-18T14:27:15",
+  "url": "https://www.notapetbottle.com/sustainable-bottled-water-for-brand-activations-planning-water-supply-for-promotional-events/"
+ },
+ {
+  "page_id": 3247,
+  "kind": "posts",
+  "src": "optimise/post-3247.html",
+  "expect_modified": "2026-12-18T14:27:17",
+  "url": "https://www.notapetbottle.com/why-choose-pla-bottles-for-corporate-events-a-sustainability-perspective/"
  },
  {
   "page_id": 3227,
   "kind": "posts",
-  "src": "optimise/post-3227.html",
-  "expect_modified": "2026-12-18T14:27:09",
   "url": "https://www.notapetbottle.com/custom-branding-for-eco-friendly-water-bottles-a-guide-for-hotels/",
-  "post_title": "Custom Branded Water Bottles for Hotels: A Guide to PLA Bottled Water",
-  "title": "Custom Branded Water Bottles for Hotels | PLA Bottled Water",
-  "meta": "Custom branded water bottles for hotels: put your logo on drinking water in NPB-PLA™ bottles with 0% PET, and what to check before you order."
- },
- {
-  "page_id": 3185,
-  "kind": "posts",
-  "src": "optimise/post-3185.html",
-  "expect_modified": "2026-12-18T14:27:11",
-  "url": "https://www.notapetbottle.com/how-restaurants-and-cafes-can-evaluate-sustainable-bottled-water-options/"
- },
- {
-  "page_id": 2927,
-  "kind": "posts",
-  "src": "optimise/post-2927.html",
-  "expect_modified": "2026-09-10T14:08:06",
-  "url": "https://www.notapetbottle.com/sustainable-water-for-hotels-and-events/"
+  "replace": [
+   [
+    "</script>",
+    "</script>\n<script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"@id\": \"https://www.notapetbottle.com/custom-branding-for-eco-friendly-water-bottles-a-guide-for-hotels/#breadcrumb\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Home\", \"item\": \"https://www.notapetbottle.com/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Guide\", \"item\": \"https://www.notapetbottle.com/guide/\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Custom Branded Water Bottles for Hotels\", \"item\": \"https://www.notapetbottle.com/custom-branding-for-eco-friendly-water-bottles-a-guide-for-hotels/\"}]}</script>"
+   ]
+  ]
  }
 ]
