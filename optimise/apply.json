@@ -1,20 +1,34 @@
 [
  {
-  "page_id": 3171,
+  "page_id": 3148,
   "kind": "posts",
-  "src": "optimise/post-3171.html",
-  "expect_modified": "2026-12-18T14:27:05",
-  "url": "https://www.notapetbottle.com/eco-friendly-bottled-water-a-procurement-checklist-for-business-buyers/",
-  "title": "Eco-Friendly Bottled Water Procurement Checklist for Businesses",
-  "meta": "A procurement checklist for buying eco-friendly bottled water: requirements, water specs, packaging claims, pricing and MOQ, delivery and a supplier scorecard."
+  "src": "optimise/post-3148.html",
+  "expect_modified": "2026-12-18T14:27:08",
+  "url": "https://www.notapetbottle.com/pla-bottled-water-for-hotels-what-procurement-teams-should-consider/",
+  "meta": "How hotels can evaluate bottled water suppliers, plan orders and replenishment, compare packaging and assess PLA bottled water for guest service."
  },
  {
-  "page_id": 3182,
+  "page_id": 3227,
   "kind": "posts",
-  "src": "optimise/post-3182.html",
-  "expect_modified": "2026-12-18T14:27:06",
-  "url": "https://www.notapetbottle.com/how-to-compare-packaged-drinking-water-suppliers-for-recurring-business-orders-2/",
-  "title": "How to Compare Packaged Drinking Water Suppliers | Checklist",
-  "meta": "Compare packaged drinking water suppliers for recurring business orders: supply reliability, delivery coverage, total cost, flexibility, service and a scorecard."
+  "src": "optimise/post-3227.html",
+  "expect_modified": "2026-12-18T14:27:09",
+  "url": "https://www.notapetbottle.com/custom-branding-for-eco-friendly-water-bottles-a-guide-for-hotels/",
+  "post_title": "Custom Branded Water Bottles for Hotels: A Guide to PLA Bottled Water",
+  "title": "Custom Branded Water Bottles for Hotels | PLA Bottled Water",
+  "meta": "Custom branded water bottles for hotels: put your logo on drinking water in NPB-PLA™ bottles with 0% PET, and what to check before you order."
+ },
+ {
+  "page_id": 3185,
+  "kind": "posts",
+  "src": "optimise/post-3185.html",
+  "expect_modified": "2026-12-18T14:27:11",
+  "url": "https://www.notapetbottle.com/how-restaurants-and-cafes-can-evaluate-sustainable-bottled-water-options/"
+ },
+ {
+  "page_id": 2927,
+  "kind": "posts",
+  "src": "optimise/post-2927.html",
+  "expect_modified": "2026-09-10T14:08:06",
+  "url": "https://www.notapetbottle.com/sustainable-water-for-hotels-and-events/"
  }
 ]

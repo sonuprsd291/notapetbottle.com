@@ -1,18 +1,25 @@
 {
  "apply": [
   {
-   "id": 57,
-   "src": "hfcm/snippet-57.html",
-   "expect_sha1": "6f5466cb965861e1e2219dff08dce592be2c0c81"
+   "id": 54,
+   "src": "hfcm/snippet-54.html",
+   "expect_sha1": "41a49db6a1a421bcb09b69fd24bd48b2820f11c4"
   },
   {
-   "id": 59,
-   "src": "hfcm/snippet-59.html",
-   "expect_sha1": "32ae997cd6cd9e8cf9026f4101647a07228254f0"
+   "id": 60,
+   "src": "hfcm/snippet-60.html",
+   "expect_sha1": "2099a0abde300e80c66a6cdb11cf6157520766cf"
+  },
+  {
+   "id": 35,
+   "src": "hfcm/snippet-35.html",
+   "expect_sha1": "9290a670884020a2d67d7a11a53c3ae861dfd240"
   }
  ],
  "check": [
-  "https://www.notapetbottle.com/eco-friendly-bottled-water-a-procurement-checklist-for-business-buyers/",
-  "https://www.notapetbottle.com/how-to-compare-packaged-drinking-water-suppliers-for-recurring-business-orders-2/"
+  "https://www.notapetbottle.com/pla-bottled-water-for-hotels-what-procurement-teams-should-consider/",
+  "https://www.notapetbottle.com/custom-branding-for-eco-friendly-water-bottles-a-guide-for-hotels/",
+  "https://www.notapetbottle.com/how-restaurants-and-cafes-can-evaluate-sustainable-bottled-water-options/",
+  "https://www.notapetbottle.com/sustainable-water-for-hotels-and-events/"
  ]
 }
