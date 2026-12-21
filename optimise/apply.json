@@ -1,31 +1,20 @@
 [
  {
-  "page_id": 3198,
+  "page_id": 3171,
   "kind": "posts",
-  "src": "optimise/post-3198.html",
-  "expect_modified": "2026-12-18T14:34:20",
-  "url": "https://www.notapetbottle.com/white-label-water-finished-product-sample-review-checklist/",
-  "title": "White-Label Water Sample Review Checklist",
-  "meta": "Checklist for reviewing a white-label water sample: what it represents, what to check, what it can't prove, and a worksheet to record your decision."
+  "src": "optimise/post-3171.html",
+  "expect_modified": "2026-12-18T14:27:05",
+  "url": "https://www.notapetbottle.com/eco-friendly-bottled-water-a-procurement-checklist-for-business-buyers/",
+  "title": "Eco-Friendly Bottled Water Procurement Checklist for Businesses",
+  "meta": "A procurement checklist for buying eco-friendly bottled water: requirements, water specs, packaging claims, pricing and MOQ, delivery and a supplier scorecard."
  },
  {
-  "page_id": 3193,
+  "page_id": 3182,
   "kind": "posts",
-  "src": "optimise/post-3193.html",
-  "expect_modified": "2026-12-18T14:34:18",
-  "url": "https://www.notapetbottle.com/white-label-water-artwork-proof-approval-checklist/",
-  "title": "White-Label Water Artwork & Proof Approval Checklist",
-  "meta": "Prepare white-label water artwork the right way: brand assets, supplier template, product wording, claims, proof review and sign-off, with a handover worksheet."
- },
- {
-  "page_id": 3133,
-  "kind": "posts",
-  "url": "https://www.notapetbottle.com/how-to-order-pla-bottled-water-in-bulk-for-your-business/",
-  "replace": [
-   [
-    "A hotel, office or distributor may instead need a recurring supply arrangement.",
-    "A hotel, office or event company may instead need a recurring supply arrangement."
-   ]
-  ]
+  "src": "optimise/post-3182.html",
+  "expect_modified": "2026-12-18T14:27:06",
+  "url": "https://www.notapetbottle.com/how-to-compare-packaged-drinking-water-suppliers-for-recurring-business-orders-2/",
+  "title": "How to Compare Packaged Drinking Water Suppliers | Checklist",
+  "meta": "Compare packaged drinking water suppliers for recurring business orders: supply reliability, delivery coverage, total cost, flexibility, service and a scorecard."
  }
 ]

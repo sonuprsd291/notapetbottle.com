@@ -1,30 +1,18 @@
 {
  "apply": [
   {
-   "id": 47,
-   "src": "hfcm/snippet-47.html",
-   "expect_sha1": "7d204dbac1399ad317d582368afbf8d7a9ed4d49"
+   "id": 57,
+   "src": "hfcm/snippet-57.html",
+   "expect_sha1": "6f5466cb965861e1e2219dff08dce592be2c0c81"
   },
   {
-   "id": 49,
-   "src": "hfcm/snippet-49.html",
-   "expect_sha1": "79de56c8bc639f0885109a52a3a574c0b8a2cc5f"
-  },
-  {
-   "id": 22,
-   "src": "hfcm/snippet-22.html",
-   "expect_sha1": "9b5ac772e10ecc4a71ce5b049a7252a734c0b09e"
-  },
-  {
-   "id": 50,
-   "src": "hfcm/snippet-50.html",
-   "expect_sha1": "544faa773d63e40c9bfa71ca6caabd5d2312b840"
+   "id": 59,
+   "src": "hfcm/snippet-59.html",
+   "expect_sha1": "32ae997cd6cd9e8cf9026f4101647a07228254f0"
   }
  ],
  "check": [
-  "https://www.notapetbottle.com/private-label-pla-bottled-water-how-businesses-can-build-their-own-brand/",
-  "https://www.notapetbottle.com/how-to-order-pla-bottled-water-in-bulk-for-your-business/",
-  "https://www.notapetbottle.com/pla-bottle-moq-explained-what-small-and-large-orders-look-like/",
-  "https://www.notapetbottle.com/how-to-calculate-your-businesss-bottled-water-requirements/"
+  "https://www.notapetbottle.com/eco-friendly-bottled-water-a-procurement-checklist-for-business-buyers/",
+  "https://www.notapetbottle.com/how-to-compare-packaged-drinking-water-suppliers-for-recurring-business-orders-2/"
  ]
 }
