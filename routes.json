@@ -1,0 +1,486 @@
+{
+ "/napb/v1": [
+  "GET"
+ ],
+ "/napb/v1/hfcm": [
+  "GET",
+  "POST"
+ ],
+ "/napb/v1/sheets-bridge": [
+  "GET",
+  "POST"
+ ],
+ "/dbs-seo/v1": [
+  "GET"
+ ],
+ "/dbs-seo/v1/status": [
+  "GET"
+ ],
+ "/dbs-seo/v1/update": [
+  "POST"
+ ],
+ "/dbs-seo/v1/structure": [
+  "GET"
+ ],
+ "/dbs-seo/v1/apply": [
+  "POST"
+ ],
+ "/dbs-seo/v1/missing-media": [
+  "GET"
+ ],
+ "/dbs-seo/v1/replace-media": [
+  "POST"
+ ],
+ "/rankmath/v1": [
+  "GET"
+ ],
+ "/rankmath/v1/saveModule": [
+  "POST",
+  "PUT",
+  "PATCH"
+ ],
+ "/rankmath/v1/toolsAction": [
+  "POST",
+  "PUT",
+  "PATCH"
+ ],
+ "/rankmath/v1/updateMode": [
+  "POST",
+  "PUT",
+  "PATCH"
+ ],
+ "/rankmath/v1/dashboardWidget": [
+  "GET"
+ ],
+ "/rankmath/v1/updateSeoScore": [
+  "POST",
+  "PUT",
+  "PATCH"
+ ],
+ "/rankmath/v1/updateSettings": [
+  "POST",
+  "PUT",
+  "PATCH"
+ ],
+ "/rankmath/v1/searchPage": [
+  "GET",
+  "POST",
+  "PUT",
+  "PATCH",
+  "DELETE"
+ ],
+ "/rankmath/v1/disconnectSite": [
+  "GET"
+ ],
+ "/rankmath/v1/getFeaturedImageId": [
+  "POST",
+  "PUT",
+  "PATCH"
+ ],
+ "/rankmath/v1/updateRedirection": [
+  "POST"
+ ],
+ "/rankmath/v1/updateMeta": [
+  "POST"
+ ],
+ "/rankmath/v1/updateSchemas": [
+  "POST"
+ ],
+ "/rankmath/v1/updateMetaBulk": [
+  "POST"
+ ],
+ "/rankmath/v1/setupWizard": [
+  "GET"
+ ],
+ "/rankmath/v1/setupWizard/getStepData": [
+  "POST"
+ ],
+ "/rankmath/v1/setupWizard/updateStepData": [
+  "POST"
+ ],
+ "/rankmath/v1/setupWizard/updateTrackingOptin": [
+  "POST"
+ ],
+ "/rankmath/v1/saveTemplate": [
+  "POST"
+ ],
+ "/rankmath/v1/getVideoData": [
+  "POST"
+ ],
+ "/rankmath/v1/an": [
+  "GET"
+ ],
+ "/rankmath/v1/an/getKeywordPages": [
+  "GET"
+ ],
+ "/rankmath/v1/an/postsOverview": [
+  "GET"
+ ],
+ "/rankmath/v1/an/getTrackedKeywords": [
+  "GET"
+ ],
+ "/rankmath/v1/an/getTrackedKeywordsRows": [
+  "GET"
+ ],
+ "/rankmath/v1/an/getTrackedKeywordSummary": [
+  "GET"
+ ],
+ "/rankmath/v1/an/trackedKeywordsOverview": [
+  "GET"
+ ],
+ "/rankmath/v1/an/addTrackKeyword": [
+  "POST"
+ ],
+ "/rankmath/v1/an/autoAddFocusKeywords": [
+  "POST"
+ ],
+ "/rankmath/v1/an/removeTrackKeyword": [
+  "POST"
+ ],
+ "/rankmath/v1/an/deleteTrackedKeywords": [
+  "POST"
+ ],
+ "/rankmath/v1/an/getDesktopPagespeed": [
+  "POST"
+ ],
+ "/rankmath/v1/an/getMobilePagespeed": [
+  "POST"
+ ],
+ "/rankmath/v1/an/getPageSEOScore": [
+  "POST"
+ ],
+ "/rankmath/v1/an/postsRows": [
+  "GET"
+ ],
+ "/rankmath/v1/an/inspectionStats": [
+  "GET"
+ ],
+ "/rankmath/v1/pingSettings": [
+  "GET"
+ ],
+ "/rankmath/v1/searchIntent": [
+  "POST"
+ ],
+ "/rankmath/v1/importCSV": [
+  "POST"
+ ],
+ "/rankmath/v1/cancelCsvImport": [
+  "POST"
+ ],
+ "/rankmath/v1/ai-visibility": [
+  "GET"
+ ],
+ "/rankmath/v1/ai-visibility/overview": [
+  "GET"
+ ],
+ "/rankmath/v1/ai-visibility/brands/(?P<id>[a-zA-Z0-9\\-]+)": [
+  "GET",
+  "POST",
+  "PUT",
+  "PATCH"
+ ],
+ "/rankmath/v1/ai-visibility/brands": [
+  "POST"
+ ],
+ "/rankmath/v1/ai-visibility/brands/(?P<id>[a-zA-Z0-9\\-]+)/insights": [
+  "GET"
+ ],
+ "/rankmath/v1/ai-visibility/brands/(?P<id>[a-zA-Z0-9\\-]+)/queries": [
+  "GET"
+ ],
+ "/rankmath/v1/ai-visibility/brands/(?P<id>[a-zA-Z0-9\\-]+)/queries/(?P<qid>[a-zA-Z0-9\\-]+)": [
+  "POST",
+  "PUT",
+  "PATCH"
+ ],
+ "/rankmath/v1/ai-visibility/brands/(?P<id>[a-zA-Z0-9\\-]+)/generate-queries": [
+  "POST"
+ ],
+ "/rankmath/v1/ai-visibility/trial/activate": [
+  "POST"
+ ],
+ "/rankmath/v1/ai-visibility/checkout-url": [
+  "POST"
+ ],
+ "/rankmath/v1/ai-visibility/me": [
+  "GET"
+ ],
+ "/rankmath/v1/ai-visibility/notices/(?P<notice>ready|week)": [
+  "POST"
+ ],
+ "/rankmath/v1/ca": [
+  "GET"
+ ],
+ "/rankmath/v1/ca/researchKeyword": [
+  "POST"
+ ],
+ "/rankmath/v1/ca/getCredits": [
+  "POST"
+ ],
+ "/rankmath/v1/ca/createPost": [
+  "POST"
+ ],
+ "/rankmath/v1/ca/saveOutput": [
+  "POST"
+ ],
+ "/rankmath/v1/ca/deleteOutput": [
+  "POST"
+ ],
+ "/rankmath/v1/ca/updateRecentPrompt": [
+  "POST"
+ ],
+ "/rankmath/v1/ca/updatePrompt": [
+  "POST"
+ ],
+ "/rankmath/v1/ca/savePrompts": [
+  "POST"
+ ],
+ "/rankmath/v1/ca/pingContentAI": [
+  "GET"
+ ],
+ "/rankmath/v1/ca/generateAlt": [
+  "POST"
+ ],
+ "/rankmath/v1/ca/updateCredits": [
+  "POST"
+ ],
+ "/rankmath/v1/an/dashboard": [
+  "GET"
+ ],
+ "/rankmath/v1/an/keywordsOverview": [
+  "GET"
+ ],
+ "/rankmath/v1/an/postsSummary": [
+  "GET"
+ ],
+ "/rankmath/v1/an/postsRowsByObjects": [
+  "GET"
+ ],
+ "/rankmath/v1/an/post/(?P<id>\\d+)": [
+  "GET"
+ ],
+ "/rankmath/v1/an/keywordsSummary": [
+  "GET"
+ ],
+ "/rankmath/v1/an/analyticsSummary": [
+  "GET"
+ ],
+ "/rankmath/v1/an/keywordsRows": [
+  "GET"
+ ],
+ "/rankmath/v1/an/userPreferences": [
+  "POST"
+ ],
+ "/rankmath/v1/an/inspectionResults": [
+  "GET"
+ ],
+ "/rankmath/v1/an/removeFrontendStats": [
+  "POST"
+ ],
+ "/rankmath/v1/in": [
+  "GET"
+ ],
+ "/rankmath/v1/in/submitUrls": [
+  "POST",
+  "PUT",
+  "PATCH"
+ ],
+ "/rankmath/v1/in/getLog": [
+  "POST"
+ ],
+ "/rankmath/v1/in/clearLog": [
+  "POST",
+  "PUT",
+  "PATCH"
+ ],
+ "/rankmath/v1/in/resetKey": [
+  "POST",
+  "PUT",
+  "PATCH"
+ ],
+ "/rankmath/v1/links/posts": [
+  "GET"
+ ],
+ "/rankmath/v1/links/posts-stats": [
+  "GET"
+ ],
+ "/rankmath/v1/links/links": [
+  "GET"
+ ],
+ "/rankmath/v1/links/links-stats": [
+  "GET"
+ ],
+ "/rankmath/v1/status": [
+  "GET"
+ ],
+ "/rankmath/v1/status/getViewData": [
+  "POST"
+ ],
+ "/rankmath/v1/status/updateViewData": [
+  "POST"
+ ],
+ "/rankmath/v1/status/importSettings": [
+  "POST"
+ ],
+ "/rankmath/v1/status/exportSettings": [
+  "POST"
+ ],
+ "/rankmath/v1/status/runBackup": [
+  "POST"
+ ],
+ "/rankmath/v1/link-genius": [
+  "GET"
+ ],
+ "/rankmath/v1/link-genius/links": [
+  "GET"
+ ],
+ "/rankmath/v1/link-genius/links/(?P<id>\\d+)/details": [
+  "GET"
+ ],
+ "/rankmath/v1/link-genius/delete": [
+  "POST"
+ ],
+ "/rankmath/v1/link-genius/undo-delete": [
+  "POST"
+ ],
+ "/rankmath/v1/link-genius/remove-nofollow": [
+  "POST"
+ ],
+ "/rankmath/v1/link-genius/update": [
+  "POST"
+ ],
+ "/rankmath/v1/link-genius/bulk-actions/restore": [
+  "POST"
+ ],
+ "/rankmath/v1/link-genius/link-suggestions": [
+  "POST"
+ ],
+ "/rankmath/v1/link-genius/link-opportunities": [
+  "POST"
+ ],
+ "/rankmath/v1/link-genius/related-posts": [
+  "POST"
+ ],
+ "/rankmath/v1/link-genius/audit/stats": [
+  "GET"
+ ],
+ "/rankmath/v1/link-genius/audit/start": [
+  "POST"
+ ],
+ "/rankmath/v1/link-genius/audit/recheck": [
+  "POST"
+ ],
+ "/rankmath/v1/link-genius/audit/mark-safe": [
+  "POST"
+ ],
+ "/rankmath/v1/link-genius/export": [
+  "POST"
+ ],
+ "/rankmath/v1/link-genius/posts": [
+  "GET"
+ ],
+ "/rankmath/v1/link-genius/posts-stats": [
+  "GET"
+ ],
+ "/rankmath/v1/link-genius/stats": [
+  "GET"
+ ],
+ "/rankmath/v1/link-genius/regenerate": [
+  "POST"
+ ],
+ "/rankmath/v1/link-genius/operations/progress": [
+  "GET"
+ ],
+ "/rankmath/v1/link-genius/operations/cancel": [
+  "POST"
+ ],
+ "/rankmath/v1/link-genius/operations/clear": [
+  "POST"
+ ],
+ "/rankmath/v1/link-genius/bulk-update/preview": [
+  "POST"
+ ],
+ "/rankmath/v1/link-genius/bulk-update/preview/results": [
+  "GET"
+ ],
+ "/rankmath/v1/link-genius/bulk-update/history": [
+  "GET"
+ ],
+ "/rankmath/v1/link-genius/bulk-update/history/(?P<batch_id>[a-zA-Z0-9_]+)": [
+  "DELETE"
+ ],
+ "/rankmath/v1/link-genius/bulk-update/apply": [
+  "POST"
+ ],
+ "/rankmath/v1/link-genius/bulk-update/rollback": [
+  "POST"
+ ],
+ "/rankmath/v1/link-genius/bulk-update/changes/(?P<batch_id>[a-zA-Z0-9_]+)": [
+  "GET"
+ ],
+ "/rankmath/v1/link-genius/keyword-maps/(?P<id>\\d+)/preview": [
+  "POST"
+ ],
+ "/rankmath/v1/link-genius/keyword-maps/preview/results": [
+  "GET"
+ ],
+ "/rankmath/v1/link-genius/keyword-maps/history": [
+  "GET"
+ ],
+ "/rankmath/v1/link-genius/keyword-maps": [
+  "GET",
+  "POST"
+ ],
+ "/rankmath/v1/link-genius/keyword-maps/(?P<id>\\d+)": [
+  "GET",
+  "POST",
+  "PUT",
+  "PATCH",
+  "DELETE"
+ ],
+ "/rankmath/v1/link-genius/keyword-maps/bulk-toggle": [
+  "POST"
+ ],
+ "/rankmath/v1/link-genius/keyword-maps/bulk-delete": [
+  "POST"
+ ],
+ "/rankmath/v1/link-genius/keyword-maps/(?P<id>\\d+)/execute": [
+  "POST"
+ ],
+ "/rankmath/v1/link-genius/keyword-maps/(?P<id>\\d+)/variations": [
+  "GET",
+  "POST"
+ ],
+ "/rankmath/v1/link-genius/keyword-maps/variations/(?P<id>\\d+)": [
+  "DELETE"
+ ],
+ "/rankmath/v1/link-genius/keyword-maps/(?P<id>\\d+)/generate-variations": [
+  "POST"
+ ],
+ "/rankmath/v1/link-genius/keyword-maps/generate-variations": [
+  "POST"
+ ],
+ "/rankmath/v1/link-genius/keyword-maps/(?P<id>\\d+)/accept-variations": [
+  "POST"
+ ],
+ "/rankmath-marketplace/v1": [
+  "GET"
+ ],
+ "/rankmath-marketplace/v1/plugins": [
+  "GET"
+ ],
+ "/rankmath-marketplace/v1/plugins/active/(?P<slug>[a-zA-Z0-9-_]+)": [
+  "GET"
+ ],
+ "/wp/v2/rank_math_redirection_category": [
+  "GET",
+  "POST"
+ ],
+ "/wp/v2/rank_math_redirection_category/(?P<id>[\\d]+)": [
+  "GET",
+  "POST",
+  "PUT",
+  "PATCH",
+  "DELETE"
+ ]
+}
