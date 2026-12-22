@@ -1,0 +1,38 @@
+name: notapetbottle.com daily batch apply
+# WRITES TO THE LIVE SITE. Push daily/apply.json ({"batch": "daily/batch-NN/batch.json"}) ONLY after the owner approves that batch on a card in the project thread.
+on:
+  push:
+    branches: [claude/project-thread-b2ftvs]
+    paths: [daily/apply.json]
+permissions:
+  contents: write
+concurrency:
+  group: napb-swap
+  cancel-in-progress: false
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      WPU: ${{ secrets.WP_USER || secrets.WP_USERNAME || secrets.WP_ADMIN_USER || secrets.WP_ADMIN_USERNAME }}
+      WPP: ${{ secrets.WP_APP_PASSWORD || secrets.WP_APPLICATION_PASSWORD || secrets.WP_PASSWORD || secrets.WP_ADMIN_PASSWORD || secrets.WP_ADMIN_SECRET }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          B=$(jq -r .batch daily/apply.json); test -f "$B"
+          jq '.posts // []' "$B" > optimise/apply.json
+          jq '.hfcm // {apply: [], check: []}' "$B" > hfcm/action.json
+          jq '.redirects // []' "$B" > daily/redirects.json
+      - run: python3 .github/scripts/wp_optimise.py
+      - run: python3 .github/scripts/wp_hfcm.py
+      - run: python3 .github/scripts/wp_redirect.py
+      - if: always()
+        env:
+          TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          git clone -q --depth 1 --branch backup-pages "https://x-access-token:${TOKEN}@github.com/${REPO}.git" bp
+          D=bp/daily/$(jq -r .batch daily/apply.json | xargs dirname | xargs basename); mkdir -p "$D" && cp -r out/. "$D/"
+          cd bp && git add -A -f
+          git -c user.name=opt -c user.email=opt@users.noreply.github.com commit -qm "Daily batch $(date -u +%FT%TZ)" || exit 0
+          git push -q origin backup-pages

@@ -1,0 +1,53 @@
+{
+ "posts": [
+  {
+   "page_id": 2860,
+   "kind": "posts",
+   "src": "daily/batch-01/post-2860.html",
+   "expect_modified": "2026-11-24T14:09:37",
+   "url": "https://www.notapetbottle.com/what-does-pla-stand-for-polylactic-acid-explained/",
+   "title": "PLA Full Form & Meaning: What Does PLA Stand For?",
+   "meta": "PLA stands for polylactic acid, a plastic polymer made from plant sugars such as corn or sugarcane. See the PLA full form and what it means in packaging."
+  },
+  {
+   "page_id": 3164,
+   "kind": "posts",
+   "src": "daily/batch-01/post-3164.html",
+   "expect_modified": "2026-12-18T14:27:27",
+   "url": "https://www.notapetbottle.com/eco-friendly-packaged-drinking-water-what-businesses-should-know-before-choosing-a-supplier/",
+   "meta": "How to choose eco-friendly packaged drinking water for your business: check the water type, bottle material, pack size, delivery and environmental claims."
+  }
+ ],
+ "hfcm": {
+  "apply": [
+   {
+    "id": 18,
+    "src": "daily/batch-01/snippet-18.html",
+    "expect_sha1": "7d21de7b46fbc15be042c2bc77bd1686a9f248a2"
+   },
+   {
+    "id": 55,
+    "src": "daily/batch-01/snippet-55.html",
+    "expect_sha1": "16065065f77097d4d54cef5bca067e0c37f5ab7b"
+   }
+  ],
+  "check": [
+   "https://www.notapetbottle.com/what-does-pla-stand-for-polylactic-acid-explained/",
+   "https://www.notapetbottle.com/eco-friendly-packaged-drinking-water-what-businesses-should-know-before-choosing-a-supplier/"
+  ]
+ },
+ "redirects": [
+  {
+   "id": 3094,
+   "kind": "pages",
+   "from": "https://www.notapetbottle.com/biodegradable-water-bottle-in-india/",
+   "to": "https://www.notapetbottle.com/biodegradable-bottle-in-india/"
+  },
+  {
+   "id": 3101,
+   "kind": "pages",
+   "from": "https://www.notapetbottle.com/sustainable-water-bottle-in-india/",
+   "to": "https://www.notapetbottle.com/sustainable-water-bottles/"
+  }
+ ]
+}
