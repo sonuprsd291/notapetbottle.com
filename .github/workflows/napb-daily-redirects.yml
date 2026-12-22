@@ -1,0 +1,52 @@
+name: notapetbottle.com daily batch redirects
+# WRITES TO THE LIVE SITE. Fallback for when the site firewall refuses Rank Math's redirect API: keeps the redirects of an approved
+# batch in one marked block at the top of .htaccess, restores the original if any key page breaks, then unpublishes the old pages.
+# Also sets the SEO title/meta of items the dbs-seo route can't match (the Guide hub). Push daily/redirects.trigger ONLY after approval.
+on:
+  push:
+    branches: [claude/project-thread-b2ftvs]
+    paths: [daily/redirects.trigger]
+permissions:
+  contents: write
+concurrency:
+  group: napb-swap
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      FTP_USER: ${{ secrets.NAPB_FTP_USERNAME || secrets.FTP_USER }}
+      LFTP_PASSWORD: ${{ secrets.NAPB_FTP_PASSWORD || secrets.FTP_PASSWORD }}
+      WPU: ${{ secrets.WP_USER || secrets.WP_USERNAME || secrets.WP_ADMIN_USER || secrets.WP_ADMIN_USERNAME }}
+      WPP: ${{ secrets.WP_APP_PASSWORD || secrets.WP_APPLICATION_PASSWORD || secrets.WP_PASSWORD || secrets.WP_ADMIN_PASSWORD || secrets.WP_ADMIN_SECRET }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: jq '.redirects' "$(cat daily/redirects.trigger)" > daily/redirects.json && jq -e 'length > 0' daily/redirects.json
+      - name: Guide hub title and meta
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        run: python3 .github/scripts/wp_guide_meta.py "$(cat daily/redirects.trigger)"
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+      - name: Edit .htaccess
+        run: |
+          mkdir -p out
+          printf 'set ftp:ssl-force true\nset ftp:ssl-protect-data true\nset ssl:verify-certificate no\nset net:max-retries 3\nset net:timeout 25\n' > base.lftp
+          ftp() { lftp -c "open --env-password -u \"$FTP_USER\" 91.108.107.204; source base.lftp; $1"; }
+          ftp "get .htaccess -o out/htaccess-before.txt"
+          python3 .github/scripts/htaccess_redirects.py out/htaccess-before.txt daily/redirects.json new.htaccess
+          diff out/htaccess-before.txt new.htaccess || true
+          ftp "put new.htaccess -o .htaccess"; sleep 5; ok=1
+          for u in / /pla-bottles-in-india/ /guide/ /contact/ /wp-json/; do c=$(curl -s -m 40 -o /dev/null -w '%{http_code}' -A 'Mozilla/5.0' "https://www.notapetbottle.com${u}?nc=$(date +%s)"); echo "$u $c"; [ "$c" = 200 ] || ok=0; done
+          if [ $ok = 0 ]; then ftp "put out/htaccess-before.txt -o .htaccess"; echo "A key page broke: original .htaccess restored"; exit 1; fi
+      - run: python3 .github/scripts/wp_redirect.py
+      - if: always()
+        env:
+          TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          git clone -q --depth 1 --branch backup-pages "https://x-access-token:${TOKEN}@github.com/${REPO}.git" bp
+          D=bp/daily/redirects-$(date -u +%Y%m%d-%H%M); mkdir -p "$D" out && cp -r out/. "$D/"
+          cd bp && git add -A -f
+          git -c user.name=opt -c user.email=opt@users.noreply.github.com commit -qm "Redirects $(date -u +%FT%TZ)" || exit 0
+          git push -q origin backup-pages
