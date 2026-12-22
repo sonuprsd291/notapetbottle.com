@@ -1,0 +1,26 @@
+name: notapetbottle.com daily batch prep (read-only)
+on:
+  push:
+    branches: [claude/project-thread-b2ftvs]
+    paths: [daily/prep-ids.json]
+permissions:
+  contents: write
+concurrency:
+  group: napb-daily-prep
+jobs:
+  prep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          WPU: ${{ secrets.WP_USER || secrets.WP_USERNAME || secrets.WP_ADMIN_USER || secrets.WP_ADMIN_USERNAME }}
+          WPP: ${{ secrets.WP_APP_PASSWORD || secrets.WP_APPLICATION_PASSWORD || secrets.WP_PASSWORD || secrets.WP_ADMIN_PASSWORD || secrets.WP_ADMIN_SECRET }}
+        run: python3 .github/scripts/wp_prep.py
+      - env:
+          TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          cd out && git init -q && git checkout -q -b wp-daily-prep && git add -A -f
+          git -c user.name=prep -c user.email=prep@users.noreply.github.com commit -qm "Prep $(date -u +%FT%TZ)"
+          git push -q -f "https://x-access-token:${TOKEN}@github.com/${REPO}.git" wp-daily-prep
