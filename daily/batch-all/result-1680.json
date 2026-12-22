@@ -1,0 +1,21 @@
+{
+ "title": {
+  "error": "POST /dbs-seo/v1/apply -> 404: {\"code\":\"dbs_seo_not_found\",\"message\":\"No post, page or product matches this address. Category and tag archives are not supported yet.\",\"data\":{\"status\":404}}"
+ },
+ "meta": {
+  "error": "POST /dbs-seo/v1/apply -> 404: {\"code\":\"dbs_seo_not_found\",\"message\":\"No post, page or product matches this address. Category and tag archives are not supported yet.\",\"data\":{\"status\":404}}"
+ },
+ "live": {
+  "title": [
+   "Comprehensive Guide to Bottled Water Solutions",
+   "WhatsApp"
+  ],
+  "meta": [
+   "Your ultimate guide to bottled water solutions for businesses. Discover options tailored for hotels, events, and more."
+  ],
+  "h1": [
+   "Guide - Knowledge Base"
+  ],
+  "spam": false
+ }
+}

@@ -1,0 +1,50 @@
+[
+ {
+  "from": "https://www.notapetbottle.com/biodegradable-water-bottle-in-india/",
+  "to": "https://www.notapetbottle.com/biodegradable-bottle-in-india/",
+  "save": {
+   "error": "403: <!DOCTYPE html><html lang=\"en\" id=\"mx-page\" dir=\"auto\"><head><meta charset=\"UTF-8\" /><meta content=\"width=device-width, initial-scale=1\" name=\"viewport\" /><title>Access Denied</title><meta name=\"robots\" content=\"noindex\"><style>:root{color-scheme:light;--bg:#f7f7f7;--card:#fff;--text:#333;--muted:#555;--border:#ddd;--btn-bg:#f0f0f0;--btn-text:#333;--success-text:#17663a;--success-bg:#eaf8ef;--succ"
+  },
+  "live": [
+   200,
+   ""
+  ],
+  "result": "NOT REDIRECTING: page left published"
+ },
+ {
+  "from": "https://www.notapetbottle.com/sustainable-water-bottle-in-india/",
+  "to": "https://www.notapetbottle.com/sustainable-water-bottles/",
+  "save": {
+   "error": "403: <!DOCTYPE html><html lang=\"en\" id=\"mx-page\" dir=\"auto\"><head><meta charset=\"UTF-8\" /><meta content=\"width=device-width, initial-scale=1\" name=\"viewport\" /><title>Access Denied</title><meta name=\"robots\" content=\"noindex\"><style>:root{color-scheme:light;--bg:#f7f7f7;--card:#fff;--text:#333;--muted:#555;--border:#ddd;--btn-bg:#f0f0f0;--btn-text:#333;--success-text:#17663a;--success-bg:#eaf8ef;--succ"
+  },
+  "live": [
+   200,
+   ""
+  ],
+  "result": "NOT REDIRECTING: page left published"
+ },
+ {
+  "from": "https://www.notapetbottle.com/is-bottled-water-bpa-free/",
+  "to": "https://www.notapetbottle.com/alternatives-to-plastic-water-bottles/",
+  "save": {
+   "error": "403: <!DOCTYPE html><html lang=\"en\" id=\"mx-page\" dir=\"auto\"><head><meta charset=\"UTF-8\" /><meta content=\"width=device-width, initial-scale=1\" name=\"viewport\" /><title>Access Denied</title><meta name=\"robots\" content=\"noindex\"><style>:root{color-scheme:light;--bg:#f7f7f7;--card:#fff;--text:#333;--muted:#555;--border:#ddd;--btn-bg:#f0f0f0;--btn-text:#333;--success-text:#17663a;--success-bg:#eaf8ef;--succ"
+  },
+  "live": [
+   200,
+   ""
+  ],
+  "result": "NOT REDIRECTING: page left published"
+ },
+ {
+  "from": "https://www.notapetbottle.com/how-to-choose-a-pla-bottle-supplier-7-questions-to-ask/",
+  "to": "https://www.notapetbottle.com/finding-pla-bottle-manufacturers-in-india-a-comprehensive-guide/",
+  "save": {
+   "error": "403: <!DOCTYPE html><html lang=\"en\" id=\"mx-page\" dir=\"auto\"><head><meta charset=\"UTF-8\" /><meta content=\"width=device-width, initial-scale=1\" name=\"viewport\" /><title>Access Denied</title><meta name=\"robots\" content=\"noindex\"><style>:root{color-scheme:light;--bg:#f7f7f7;--card:#fff;--text:#333;--muted:#555;--border:#ddd;--btn-bg:#f0f0f0;--btn-text:#333;--success-text:#17663a;--success-bg:#eaf8ef;--succ"
+  },
+  "live": [
+   200,
+   ""
+  ],
+  "result": "NOT REDIRECTING: page left published"
+ }
+]

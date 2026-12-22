@@ -1,0 +1,468 @@
+[
+ {
+  "id": 18,
+  "updated": 1,
+  "encoded": true,
+  "old_sha1": "7d21de7b46fbc15be042c2bc77bd1686a9f248a2",
+  "new_sha1": "38c1e026ec7f9d39e46de66b7706afc0874d9a44"
+ },
+ {
+  "id": 55,
+  "updated": 1,
+  "encoded": true,
+  "old_sha1": "16065065f77097d4d54cef5bca067e0c37f5ab7b",
+  "new_sha1": "82f73036508e12dc04d3398ea82550760102e37a"
+ },
+ {
+  "id": 2,
+  "updated": 1,
+  "encoded": true,
+  "old_sha1": "ce365671678bc3c370880f0bb06dcf99cfdefc3a",
+  "new_sha1": "9958671416b4aed37e0b8b6f8c0056140afa2f8f"
+ },
+ {
+  "id": 34,
+  "updated": 1,
+  "encoded": true,
+  "old_sha1": "c5d7365d17a23580b6086eb8f508804917807dd9",
+  "new_sha1": "3ea825fcd7747b078276ffa35b995814d4a22560"
+ },
+ {
+  "id": 19,
+  "updated": 1,
+  "encoded": true,
+  "old_sha1": "d67792c06e600876b8595d28fded2ebf2d52d9d7",
+  "new_sha1": "4d97bc9619a40e7a102bbf32aa20af2f4466b5cd"
+ },
+ {
+  "id": 20,
+  "updated": 1,
+  "encoded": true,
+  "old_sha1": "0c592c59ebc2447d799cd15d775e9310c66c5eb1",
+  "new_sha1": "e26fb5cd3ced2b5291931e6bb04b43ccdca08105"
+ },
+ {
+  "id": 12,
+  "updated": 1,
+  "encoded": true,
+  "old_sha1": "6a55e06a50fa77e2da6451b876f758041fad4dbb",
+  "new_sha1": "1d2f95e23927a3172d8ed7699a2e1a444d6048ce"
+ },
+ {
+  "id": 11,
+  "updated": 1,
+  "encoded": true,
+  "old_sha1": "ad0711b8f37dc6e651a9e4f06446ea2224d6e163",
+  "new_sha1": "07f27107047b8d4ebf42196bdfc817bbf594ceab"
+ },
+ {
+  "id": 21,
+  "updated": 1,
+  "encoded": true,
+  "old_sha1": "472c5ba58bcab0279531e4b5cf691b4e67952f13",
+  "new_sha1": "fd73f9d35607d1b29ed12013b10f44a5ef1bf697"
+ },
+ {
+  "id": 32,
+  "updated": 1,
+  "encoded": true,
+  "old_sha1": "e3fa6d920edd15a7b1deaf154152265c38040554",
+  "new_sha1": "2deeacf641e2bf26424be3d2442ba09cd6f8cdf7"
+ },
+ {
+  "id": 36,
+  "updated": 1,
+  "encoded": true,
+  "old_sha1": "353560b3becf7b30a082c2450465c1317a5367db",
+  "new_sha1": "6a8b5105d223d378b4dad3b39e4594bba062f272"
+ },
+ {
+  "id": 31,
+  "updated": 1,
+  "encoded": true,
+  "old_sha1": "dc949f3f3bf6e16696951ed0bc239b3ffc193feb",
+  "new_sha1": "4d5414792afae339a51e156cfb57914b0b5c92ca"
+ },
+ {
+  "id": 25,
+  "updated": 1,
+  "encoded": true,
+  "old_sha1": "6d94f2854e2c2d07698b5485fe644b29e09ebea9",
+  "new_sha1": "29f1b23c44ee98d89ea77720547679f5e2029e25"
+ },
+ {
+  "id": 61,
+  "updated": 1,
+  "encoded": true,
+  "old_sha1": "79e631f4117b97907628a488c635947613379fe9",
+  "new_sha1": "8262b1ea7ef045e94872fec7a9b380d7a9945e51"
+ },
+ {
+  "id": 24,
+  "updated": 1,
+  "encoded": true,
+  "old_sha1": "6cb323861905eb15b5b366f686483ff630896477",
+  "new_sha1": "79615ada5c708eb432b914595739f85624d29c50"
+ },
+ {
+  "id": 41,
+  "updated": 1,
+  "encoded": true,
+  "old_sha1": "7776e84f1d3e6ff7743ada7d1ecbbad66d369b8e",
+  "new_sha1": "f2f9c2f45251b8eee05c546dc2d92e5745c8c3fa"
+ },
+ {
+  "id": 40,
+  "updated": 1,
+  "encoded": true,
+  "old_sha1": "29368d4f26b2057fc0bf1805e0e7dfae0ac69137",
+  "new_sha1": "8d6e09adcacc21b20e7fad3a2dce126112b87266"
+ },
+ {
+  "url": "https://www.notapetbottle.com/what-does-pla-stand-for-polylactic-acid-explained/",
+  "status": "ok",
+  "ldjson": [
+   [
+    "Organization",
+    "WebSite",
+    "ImageObject",
+    "WebPage",
+    "Person",
+    "BlogPosting"
+   ],
+   [
+    "BreadcrumbList"
+   ],
+   [
+    "FAQPage"
+   ]
+  ],
+  "aggregateRating": false
+ },
+ {
+  "url": "https://www.notapetbottle.com/eco-friendly-packaged-drinking-water-what-businesses-should-know-before-choosing-a-supplier/",
+  "status": "ok",
+  "ldjson": [
+   [
+    "Organization",
+    "WebSite",
+    "ImageObject",
+    "WebPage",
+    "Person",
+    "BlogPosting"
+   ],
+   [
+    "BreadcrumbList"
+   ],
+   [
+    "FAQPage"
+   ]
+  ],
+  "aggregateRating": false
+ },
+ {
+  "url": "https://www.notapetbottle.com/what-is-pla/",
+  "status": "ok",
+  "ldjson": [
+   [
+    "Organization",
+    "WebSite",
+    "ImageObject",
+    "WebPage",
+    "Person",
+    "Article"
+   ],
+   [
+    "BreadcrumbList"
+   ],
+   [
+    "FAQPage"
+   ]
+  ],
+  "aggregateRating": false
+ },
+ {
+  "url": "https://www.notapetbottle.com/pla-vs-recyclable-plastic/",
+  "status": "ok",
+  "ldjson": [
+   [
+    "Organization",
+    "WebSite",
+    "ImageObject",
+    "WebPage",
+    "Person",
+    "BlogPosting"
+   ],
+   [
+    "BreadcrumbList"
+   ],
+   [
+    "FAQPage"
+   ]
+  ],
+  "aggregateRating": false
+ },
+ {
+  "url": "https://www.notapetbottle.com/what-is-pla-used-for/",
+  "status": "ok",
+  "ldjson": [
+   [
+    "Organization",
+    "WebSite",
+    "ImageObject",
+    "WebPage",
+    "Person",
+    "BlogPosting"
+   ],
+   [
+    "BreadcrumbList"
+   ],
+   [
+    "FAQPage"
+   ]
+  ],
+  "aggregateRating": false
+ },
+ {
+  "url": "https://www.notapetbottle.com/is-pla-the-same-as-polyethylene/",
+  "status": "ok",
+  "ldjson": [
+   [
+    "Organization",
+    "WebSite",
+    "ImageObject",
+    "WebPage",
+    "Person",
+    "BlogPosting"
+   ],
+   [
+    "BreadcrumbList"
+   ],
+   [
+    "FAQPage"
+   ]
+  ],
+  "aggregateRating": false
+ },
+ {
+  "url": "https://www.notapetbottle.com/alternatives-to-plastic-water-bottles/",
+  "status": "ok",
+  "ldjson": [
+   [
+    "Organization",
+    "WebSite",
+    "ImageObject",
+    "WebPage",
+    "Person",
+    "BlogPosting"
+   ],
+   [
+    "BreadcrumbList"
+   ],
+   [
+    "FAQPage"
+   ]
+  ],
+  "aggregateRating": false
+ },
+ {
+  "url": "https://www.notapetbottle.com/plastic-free-water-bottles/",
+  "status": "ok",
+  "ldjson": [
+   [
+    "Organization",
+    "WebSite",
+    "ImageObject",
+    "WebPage",
+    "Person",
+    "BlogPosting"
+   ],
+   [
+    "BreadcrumbList"
+   ],
+   [
+    "FAQPage"
+   ]
+  ],
+  "aggregateRating": false
+ },
+ {
+  "url": "https://www.notapetbottle.com/compostable-vs-biodegradable-vs-recyclable/",
+  "status": "ok",
+  "ldjson": [
+   [
+    "Organization",
+    "WebSite",
+    "ImageObject",
+    "WebPage",
+    "Person",
+    "BlogPosting"
+   ],
+   [
+    "BreadcrumbList"
+   ],
+   [
+    "FAQPage"
+   ]
+  ],
+  "aggregateRating": false
+ },
+ {
+  "url": "https://www.notapetbottle.com/what-happens-to-a-pla-bottle-after-you-throw-it-away/",
+  "status": "ok",
+  "ldjson": [
+   [
+    "Organization",
+    "WebSite",
+    "ImageObject",
+    "WebPage",
+    "Person",
+    "BlogPosting"
+   ],
+   [
+    "BreadcrumbList"
+   ],
+   [
+    "FAQPage"
+   ]
+  ],
+  "aggregateRating": false
+ },
+ {
+  "url": "https://www.notapetbottle.com/pla-vs-glass-vs-aluminium-vs-carton/",
+  "status": "ok",
+  "ldjson": [
+   [
+    "Organization",
+    "WebSite",
+    "ImageObject",
+    "WebPage",
+    "Person",
+    "BlogPosting"
+   ],
+   [
+    "BreadcrumbList"
+   ],
+   [
+    "FAQPage"
+   ]
+  ],
+  "aggregateRating": false
+ },
+ {
+  "url": "https://www.notapetbottle.com/indias-bottled-water-problem/",
+  "status": "ok",
+  "ldjson": [
+   [
+    "Organization",
+    "WebSite",
+    "ImageObject",
+    "WebPage",
+    "Person",
+    "BlogPosting"
+   ],
+   [
+    "BreadcrumbList"
+   ],
+   [
+    "FAQPage"
+   ]
+  ],
+  "aggregateRating": false
+ },
+ {
+  "url": "https://www.notapetbottle.com/greenwashing-in-bottled-water/",
+  "status": "ok",
+  "ldjson": [
+   [
+    "Organization",
+    "WebSite",
+    "ImageObject",
+    "WebPage",
+    "Person",
+    "BlogPosting"
+   ],
+   [
+    "BreadcrumbList"
+   ],
+   [
+    "FAQPage"
+   ]
+  ],
+  "aggregateRating": false
+ },
+ {
+  "url": "https://www.notapetbottle.com/how-businesses-can-verify-environmental-claims-about-bottled-water-packaging/",
+  "status": "ok",
+  "ldjson": [
+   [
+    "Organization",
+    "WebSite",
+    "ImageObject",
+    "WebPage",
+    "Person",
+    "BlogPosting"
+   ],
+   [
+    "BreadcrumbList"
+   ]
+  ],
+  "aggregateRating": false
+ },
+ {
+  "url": "https://www.notapetbottle.com/we-tracked-every-tree-we-planted/",
+  "status": "ok",
+  "ldjson": [
+   [
+    "Organization",
+    "WebSite",
+    "ImageObject",
+    "WebPage",
+    "Person",
+    "BlogPosting"
+   ],
+   [
+    "BreadcrumbList"
+   ],
+   [
+    "FAQPage"
+   ]
+  ],
+  "aggregateRating": false
+ },
+ {
+  "url": "https://www.notapetbottle.com/material/",
+  "status": "ok",
+  "ldjson": [
+   [
+    "Organization",
+    "WebSite",
+    "ImageObject",
+    "WebPage",
+    "Person",
+    "Article"
+   ],
+   [
+    "AboutPage",
+    "Thing",
+    "BreadcrumbList"
+   ]
+  ],
+  "aggregateRating": false
+ },
+ {
+  "url": "https://www.notapetbottle.com/guide/",
+  "status": "ok",
+  "ldjson": [
+   [
+    "Organization",
+    "WebSite",
+    "CollectionPage"
+   ],
+   [
+    "BreadcrumbList"
+   ]
+  ],
+  "aggregateRating": false
+ }
+]
