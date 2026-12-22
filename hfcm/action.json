@@ -1,21 +1,25 @@
 {
  "apply": [
   {
-   "id": 28,
-   "src": "hfcm/snippet-28.html",
-   "expect_sha1": "5a4aa7b567397827961847473e4abace86714d87"
+   "id": 53,
+   "src": "hfcm/snippet-53.html",
+   "expect_sha1": "93a55bc9de44ecac517aee5c27366629a5e0e59e"
   },
   {
-   "id": 56,
-   "src": "hfcm/snippet-56.html",
-   "expect_sha1": "574ab03729b0b40dcb12b6d64123df96ae4d2c77"
+   "id": 26,
+   "src": "hfcm/snippet-26.html",
+   "expect_sha1": "ec419fcb3c1ea2e958ca793efa2278ba0a2e66e6"
+  },
+  {
+   "id": 33,
+   "src": "hfcm/snippet-33.html",
+   "expect_sha1": "d8f4fd65f13a4c35eecd9d968271bd4071b48657"
   }
  ],
  "check": [
-  "https://www.notapetbottle.com/pla-bottled-water-for-weddings-a-practical-guide-for-planners/",
-  "https://www.notapetbottle.com/sustainable-water-for-wedding-season/",
-  "https://www.notapetbottle.com/sustainable-bottled-water-for-brand-activations-planning-water-supply-for-promotional-events/",
-  "https://www.notapetbottle.com/why-choose-pla-bottles-for-corporate-events-a-sustainability-perspective/",
-  "https://www.notapetbottle.com/custom-branding-for-eco-friendly-water-bottles-a-guide-for-hotels/"
+  "https://www.notapetbottle.com/how-to-plan-bottled-water-supply-for-corporate-offices-and-events/",
+  "https://www.notapetbottle.com/corporate-sustainability-reporting-how-packaging-choices-show-up-in-esg/",
+  "https://www.notapetbottle.com/npb-pla-vs-standard-pla/",
+  "https://www.notapetbottle.com/finding-pla-bottle-manufacturers-in-india-a-comprehensive-guide/"
  ]
 }
