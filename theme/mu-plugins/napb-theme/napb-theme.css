@@ -494,18 +494,33 @@ body.napb-popup-open{overflow:hidden}
 @media (min-width:768px) and (max-width:1024px){
 .elementor-113 .elementor-element.elementor-element-b6f4c73{--container-widget-width:140px;width:140px;max-width:100%}
 }
-/* napb 1.0.5: dropdown sub-menus (desktop hover/focus, indented in the mobile burger) */
-.elementor-nav-menu--main .elementor-nav-menu>li{position:relative}
-.elementor-nav-menu--main .menu-item-has-children>a.elementor-item:after{content:"\25BE"!important;display:inline-block!important;position:static!important;width:auto!important;height:auto!important;border:0!important;background:none!important;transform:none!important;opacity:1!important;margin-left:.4em;font-size:.85em;line-height:1}
-.elementor-nav-menu--main .sub-menu{position:absolute;top:100%;left:50%;transform:translate(-50%,6px);min-width:240px;margin:0;padding:10px 0;list-style:none;background:#f4f2ee;border:1px solid #111;border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,.08);opacity:0;visibility:hidden;transition:opacity .2s,transform .2s,visibility .2s;z-index:9999;display:block!important}
-.elementor-nav-menu--main .menu-item-has-children:hover>.sub-menu,.elementor-nav-menu--main .menu-item-has-children:focus-within>.sub-menu{opacity:1;visibility:visible;transform:translate(-50%,0)}
-.elementor-nav-menu--main .sub-menu li{display:block}
-.elementor-nav-menu--main .sub-menu a{display:block;padding:9px 22px!important;white-space:nowrap;color:#111;text-decoration:none;font-size:14px}
-.elementor-nav-menu--main .sub-menu a:after{display:none!important}
-.elementor-nav-menu--main .sub-menu a:hover,.elementor-nav-menu--main .sub-menu a:focus{background:#e9e6df}
-.elementor-nav-menu--dropdown .sub-menu{list-style:none;margin:0;padding:0 0 0 18px;display:block!important}
-.elementor-nav-menu--dropdown .sub-menu a{font-size:.92em;opacity:.85}
-.elementor-nav-menu--main .sub-menu:before{content:"";position:absolute;left:0;right:0;top:-14px;height:14px}
-.elementor-nav-menu--main>.elementor-nav-menu{flex-wrap:nowrap}
-.elementor-nav-menu--main .elementor-nav-menu>li>a.elementor-item{white-space:nowrap}
-@media (min-width:1025px) and (max-width:1280px){.elementor-nav-menu--main .elementor-nav-menu>li>a.elementor-item{padding-left:10px!important;padding-right:10px!important}}
+/* 1.0.5.4: dropdown menus (panel fits its widest item, readable states, short fade + slide, rotating caret) */
+.elementor-nav-menu--main .elementor-nav-menu ul.sub-menu{display:block!important;width:max-content;min-width:max(100%,210px);margin-top:6px;padding:8px;z-index:10;background:#fff;border:1px solid rgba(10,10,10,.1);border-radius:14px;box-shadow:0 14px 34px -10px rgba(10,10,10,.18);opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .16s ease-out,transform .2s cubic-bezier(.2,.7,.2,1),visibility 0s linear .2s}
+.elementor-nav-menu--main .elementor-nav-menu li.napb-open>ul.sub-menu{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+.elementor-nav-menu--main .elementor-nav-menu ul.sub-menu:before{content:"";position:absolute;left:0;right:0;top:-8px;height:8px}
+.elementor-nav-menu--main .elementor-nav-menu ul.sub-menu a.elementor-item{padding:11px 14px!important;border:0;border-radius:8px;color:#0a0a0a!important;background:transparent;transition:background-color .15s ease}
+.elementor-nav-menu--main .elementor-nav-menu ul.sub-menu a.elementor-item:after{display:none}
+.elementor-nav-menu--main .elementor-nav-menu ul.sub-menu li+li{margin-top:2px}
+.elementor-nav-menu--main .elementor-nav-menu ul.sub-menu a.elementor-item:hover,.elementor-nav-menu--main .elementor-nav-menu ul.sub-menu a.elementor-item:focus-visible,.elementor-nav-menu--main .elementor-nav-menu ul.sub-menu a.elementor-item.elementor-item-active{background:#ece7de}
+.elementor-nav-menu a.elementor-item:focus-visible{outline:2px solid #0a0a0a;outline-offset:-2px}
+.elementor-nav-menu .sub-arrow .e-font-icon-svg{fill:currentColor;transition:transform .2s ease}
+.elementor-nav-menu li.napb-open>a .sub-arrow .e-font-icon-svg{transform:rotate(180deg)}
+body:has(.elementor-nav-menu--main .sub-menu:hover) .cursor-follower{width:20px!important;height:20px!important}
+nav.elementor-nav-menu--dropdown a.elementor-item,nav.elementor-nav-menu--dropdown a.elementor-item:hover,nav.elementor-nav-menu--dropdown a.elementor-item:focus,nav.elementor-nav-menu--dropdown a.elementor-item.highlighted,nav.elementor-nav-menu--dropdown a.elementor-item.elementor-item-active{color:#0a0a0a;background:transparent;transition:background-color .15s ease}
+nav.elementor-nav-menu--dropdown a.elementor-item.elementor-item-active,nav.elementor-nav-menu--dropdown a.elementor-item:active{background:#ece7de}
+@media (hover:hover){nav.elementor-nav-menu--dropdown a.elementor-item:hover{background:#ece7de}}
+nav.elementor-nav-menu--dropdown .has-submenu .sub-arrow{margin-block:-13px;margin-inline-start:auto;min-width:44px;min-height:44px;padding:0;justify-content:center}
+nav.elementor-nav-menu--dropdown ul.sub-menu{display:block;max-height:0;overflow:hidden;visibility:hidden;opacity:0;background:#faf8f4;transition:max-height .25s ease,opacity .2s ease,visibility 0s linear .25s}
+nav.elementor-nav-menu--dropdown li.napb-open>ul.sub-menu{visibility:visible;opacity:1;transition-delay:0s}
+nav.elementor-nav-menu--dropdown ul.sub-menu a.elementor-item{padding-inline-start:28px}
+.elementor-53 .elementor-element-40a1869 nav.elementor-nav-menu--dropdown.elementor-nav-menu__container{margin-top:22px}
+@media (min-width:1025px) and (max-width:1279px){
+.elementor-53 .elementor-nav-menu--main>.elementor-nav-menu{flex-wrap:nowrap}
+.elementor-53 .elementor-nav-menu--main>.elementor-nav-menu>li>a.elementor-item{padding-left:8px!important;padding-right:8px!important}
+}
+@media (prefers-reduced-motion:reduce){
+.elementor-nav-menu ul.sub-menu,.elementor-nav-menu .sub-arrow .e-font-icon-svg{transition:none!important}
+.elementor-nav-menu--main .elementor-nav-menu ul.sub-menu{transform:none}
+}
+/* 1.0.5.5: blog card thumbnails (restores the 1.0.5.1 fix that was lost). Pin the image inside Elementor's ratio box so there is no gap before the title (Guide + related posts). Keep this rule in every future theme patch. */
+.elementor-1816 .elementor-posts-container .elementor-post__thumbnail img,.elementor-1800 .elementor-posts-container .elementor-post__thumbnail img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;object-position:center}

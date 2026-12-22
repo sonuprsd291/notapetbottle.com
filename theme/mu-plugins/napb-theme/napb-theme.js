@@ -87,3 +87,61 @@
     el.addEventListener('mouseleave', function () { follower.style.width = '20px'; follower.style.height = '20px'; });
   });
 })();
+
+/* sub-menus (replaces SmartMenus): hover/focus/tap on desktop, tap to expand in the mobile dropdown. Look and motion are in the CSS (.napb-open). */
+(function () {
+  function show(li, on) {
+    li.classList.toggle('napb-open', on);
+    var a = li.querySelector(':scope > a'); if (a) { a.classList.toggle('highlighted', on); a.setAttribute('aria-expanded', on ? 'true' : 'false'); }
+  }
+  var isOpen = function (li) { return li.classList.contains('napb-open'); };
+  function init(li) { var a = li.querySelector(':scope > a'); if (a) a.setAttribute('aria-expanded', 'false'); }
+
+  // desktop
+  var items = [].slice.call(document.querySelectorAll('.elementor-nav-menu--main .menu-item-has-children'));
+  function closeAll(except) { items.forEach(function (o) { if (o !== except) { clearTimeout(o.napbT); if (isOpen(o)) show(o, false); } }); }
+  items.forEach(function (li) {
+    var a = li.querySelector(':scope > a'), tap = null;
+    init(li);
+    function open() { closeAll(li); show(li, true); }
+    li.addEventListener('pointerenter', function (e) {
+      if (e.pointerType === 'touch') return;
+      clearTimeout(li.napbT);
+      // short pause so a cursor just passing over does not flash the panel; instant when moving between menus
+      li.napbT = setTimeout(open, items.some(isOpen) ? 0 : 70);
+    });
+    li.addEventListener('pointerleave', function (e) {
+      if (e.pointerType === 'touch') return;
+      clearTimeout(li.napbT);
+      li.napbT = setTimeout(function () { show(li, false); }, 300);
+    });
+    li.addEventListener('focusin', function (e) { if (!tap && e.target.matches(':focus-visible')) { clearTimeout(li.napbT); open(); } });
+    li.addEventListener('focusout', function (e) { if (e.relatedTarget && !li.contains(e.relatedTarget)) show(li, false); });
+    li.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape' || !isOpen(li)) return;
+      if (a && li.contains(document.activeElement)) a.focus();
+      show(li, false);
+    });
+    // touch screens at desktop width: first tap opens, second tap follows the link
+    if (a) {
+      a.addEventListener('pointerdown', function (e) { tap = e.pointerType === 'touch' ? { open: isOpen(li) } : null; });
+      a.addEventListener('click', function (e) { if (tap && !tap.open) { e.preventDefault(); open(); } tap = null; });
+    }
+  });
+  document.addEventListener('pointerdown', function (e) { items.forEach(function (li) { if (isOpen(li) && !li.contains(e.target)) show(li, false); }); });
+
+  // mobile/tablet burger: first tap expands, the arrow collapses again, a second tap on the name follows the link
+  document.querySelectorAll('nav.elementor-nav-menu--dropdown .menu-item-has-children').forEach(function (li) {
+    var a = li.querySelector(':scope > a'), ul = li.querySelector(':scope > ul');
+    if (!a || !ul) return;
+    init(li);
+    function set(on) { ul.style.maxHeight = on ? ul.scrollHeight + 'px' : ''; show(li, on); }
+    li.napbSet = set;
+    a.addEventListener('click', function (e) {
+      if (isOpen(li)) { if (e.target.closest('.sub-arrow')) { e.preventDefault(); set(false); } return; }
+      e.preventDefault();
+      [].forEach.call(li.parentElement.children, function (o) { if (o !== li && o.napbSet && isOpen(o)) o.napbSet(false); });
+      set(true);
+    });
+  });
+})();
