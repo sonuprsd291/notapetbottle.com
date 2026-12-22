@@ -16,8 +16,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 12
     env:
-      FTP_USER: ${{ secrets.NAPB_FTP_USERNAME || secrets.FTP_USER }}
-      LFTP_PASSWORD: ${{ secrets.NAPB_FTP_PASSWORD || secrets.FTP_PASSWORD }}
+      FTP_USER: ${{ secrets.FTP_USER }}
+      LFTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
       WPU: ${{ secrets.WP_USER || secrets.WP_USERNAME || secrets.WP_ADMIN_USER || secrets.WP_ADMIN_USERNAME }}
       WPP: ${{ secrets.WP_APP_PASSWORD || secrets.WP_APPLICATION_PASSWORD || secrets.WP_PASSWORD || secrets.WP_ADMIN_PASSWORD || secrets.WP_ADMIN_SECRET }}
     steps:
@@ -30,7 +30,7 @@ jobs:
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
       - name: Edit .htaccess
         run: |
-          mkdir -p out
+          mkdir -p out; [ -n "$FTP_USER" ] && [ -n "$LFTP_PASSWORD" ] || { echo "FTP_USER or FTP_PASSWORD secret is not set"; exit 1; }
           printf 'set ftp:ssl-force true\nset ftp:ssl-protect-data true\nset ssl:verify-certificate no\nset net:max-retries 3\nset net:timeout 25\n' > base.lftp
           ftp() { lftp -c "open --env-password -u \"$FTP_USER\" 91.108.107.204; source base.lftp; $1"; }
           ftp "get .htaccess -o out/htaccess-before.txt"
