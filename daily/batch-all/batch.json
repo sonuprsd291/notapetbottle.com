@@ -1,0 +1,331 @@
+{
+ "posts": [
+  {
+   "page_id": 2860,
+   "kind": "posts",
+   "src": "daily/batch-01/post-2860.html",
+   "expect_modified": "2026-11-24T14:09:37",
+   "url": "https://www.notapetbottle.com/what-does-pla-stand-for-polylactic-acid-explained/",
+   "title": "PLA Full Form & Meaning: What Does PLA Stand For?",
+   "meta": "PLA stands for polylactic acid, a plastic polymer made from plant sugars such as corn or sugarcane. See the PLA full form and what it means in packaging."
+  },
+  {
+   "page_id": 3164,
+   "kind": "posts",
+   "src": "daily/batch-01/post-3164.html",
+   "expect_modified": "2026-12-18T14:27:27",
+   "url": "https://www.notapetbottle.com/eco-friendly-packaged-drinking-water-what-businesses-should-know-before-choosing-a-supplier/",
+   "meta": "How to choose eco-friendly packaged drinking water for your business: check the water type, bottle material, pack size, delivery and environmental claims."
+  },
+  {
+   "page_id": 1642,
+   "kind": "pages",
+   "src": "daily/batch-all/page-1642.html",
+   "expect_modified": "2026-12-21T13:23:28",
+   "url": "https://www.notapetbottle.com/what-is-pla/",
+   "title": "What Is PLA Plastic? Polylactic Acid Explained",
+   "meta": "PLA (polylactic acid) is a plastic made from plant sugars such as corn or sugarcane. See how it is made, its properties, uses and limits, and PLA vs PET."
+  },
+  {
+   "page_id": 2929,
+   "kind": "posts",
+   "src": "daily/batch-all/post-2929.html",
+   "expect_modified": "2026-09-10T14:08:00",
+   "url": "https://www.notapetbottle.com/pla-vs-recyclable-plastic/",
+   "post_title": "PLA vs PET and Recyclable Plastic: Which Is Better?",
+   "title": "PLA vs PET: Is PLA Better Than Recyclable Plastic?",
+   "meta": "PLA vs PET compared: raw material, recycling, composting, heat and CO₂, and how to decide which plastic suits your bottled water or packaging."
+  },
+  {
+   "page_id": 2873,
+   "kind": "posts",
+   "src": "daily/batch-all/post-2873.html",
+   "expect_modified": "2026-09-10T10:16:00",
+   "url": "https://www.notapetbottle.com/what-is-pla-used-for/",
+   "title": "PLA Uses: What Is PLA Used For? Common Applications",
+   "meta": "PLA uses explained: packaging, water bottles, food-service items, films, containers and 3D printing, with what to check for each application."
+  },
+  {
+   "page_id": 2884,
+   "kind": "posts",
+   "src": "daily/batch-all/post-2884.html",
+   "expect_modified": "2026-09-10T10:15:52",
+   "url": "https://www.notapetbottle.com/is-pla-the-same-as-polyethylene/",
+   "title": "PLA vs Polyethylene (PE): Are They the Same?",
+   "meta": "PLA is not polyethylene. PLA is polylactic acid, usually made from plant sugars; polyethylene (PE) is usually fossil-based. See how the two plastics differ."
+  },
+  {
+   "page_id": 1665,
+   "kind": "posts",
+   "src": "daily/batch-all/post-1665.html",
+   "expect_modified": "2026-08-31T09:08:18",
+   "url": "https://www.notapetbottle.com/alternatives-to-plastic-water-bottles/"
+  },
+  {
+   "page_id": 1667,
+   "kind": "posts",
+   "src": "daily/batch-all/post-1667.html",
+   "expect_modified": "2026-08-31T09:07:32",
+   "url": "https://www.notapetbottle.com/plastic-free-water-bottles/",
+   "post_title": "Plastic-Free and PET-Free Drinking Water Options for Luxury Hotels",
+   "title": "Plastic-Free Drinking Water Options for Luxury Hotels",
+   "meta": "Compare plastic-free and PET-free drinking water options for luxury hotels: refillable glass, returnable glass, metal, cartons and PLA bottles."
+  },
+  {
+   "page_id": 2889,
+   "kind": "posts",
+   "src": "daily/batch-all/post-2889.html",
+   "expect_modified": "2026-09-10T10:15:46",
+   "url": "https://www.notapetbottle.com/compostable-vs-biodegradable-vs-recyclable/",
+   "title": "Compostable vs Biodegradable vs Recyclable: The Difference"
+  },
+  {
+   "page_id": 2935,
+   "kind": "posts",
+   "src": "daily/batch-all/post-2935.html",
+   "expect_modified": "2026-12-18T14:27:22",
+   "url": "https://www.notapetbottle.com/what-happens-to-a-pla-bottle-after-you-throw-it-away/",
+   "meta": "What happens to a PLA bottle after use? How industrial composting, general waste, home compost and recycling differ, and how to dispose of it properly."
+  },
+  {
+   "page_id": 3220,
+   "kind": "posts",
+   "src": "daily/batch-all/post-3220.html",
+   "expect_modified": "2026-12-21T19:37:52",
+   "url": "https://www.notapetbottle.com/sustainable-water-packaging-in-india-not-a-pet-bottle/",
+   "post_title": "Sustainable Water Packaging in India: Options for Businesses",
+   "title": "Sustainable Water Packaging in India: Options Compared",
+   "meta": "Sustainable water packaging in India compared: reusable glass, PET, aluminium, cartons and PLA bottles, with what suits hotels, events and offices."
+  },
+  {
+   "page_id": 2925,
+   "kind": "posts",
+   "src": "daily/batch-all/post-2925.html",
+   "expect_modified": "2026-09-10T14:08:15",
+   "url": "https://www.notapetbottle.com/pla-vs-glass-vs-aluminium-vs-carton/"
+  },
+  {
+   "page_id": 2938,
+   "kind": "posts",
+   "src": "daily/batch-all/post-2938.html",
+   "expect_modified": "2026-12-18T14:27:26",
+   "url": "https://www.notapetbottle.com/indias-bottled-water-problem/",
+   "post_title": "India’s Bottled Water Problem: Plastic Waste and What Businesses Can Do",
+   "title": "India's Bottled Water Problem: Plastic Waste Explained",
+   "meta": "India's bottled water problem explained: why single-use PET becomes waste, why recycling alone is not enough, and what hotels, events and offices can change."
+  },
+  {
+   "page_id": 2908,
+   "kind": "posts",
+   "src": "daily/batch-all/post-2908.html",
+   "expect_modified": "2026-09-10T10:15:13",
+   "url": "https://www.notapetbottle.com/greenwashing-in-bottled-water/",
+   "title": "Greenwashing Examples in Bottled Water: How to Spot It",
+   "meta": "Greenwashing examples in bottled water, from vague “eco-friendly” labels to unclear compostable and carbon claims, and the questions that expose them."
+  },
+  {
+   "page_id": 3189,
+   "kind": "posts",
+   "src": "daily/batch-all/post-3189.html",
+   "expect_modified": "2026-12-18T14:27:29",
+   "url": "https://www.notapetbottle.com/how-businesses-can-verify-environmental-claims-about-bottled-water-packaging/",
+   "meta": "How to verify sustainable bottled water packaging claims: check the exact claim, the material, the evidence and the disposal route, with a buyer checklist."
+  },
+  {
+   "page_id": 2906,
+   "kind": "posts",
+   "src": "daily/batch-all/post-2906.html",
+   "expect_modified": "2026-09-10T10:15:22",
+   "url": "https://www.notapetbottle.com/we-tracked-every-tree-we-planted/"
+  },
+  {
+   "page_id": 42,
+   "kind": "pages",
+   "src": "daily/batch-all/page-42.html",
+   "expect_modified": "2026-12-16T17:08:06",
+   "url": "https://www.notapetbottle.com/material/"
+  },
+  {
+   "page_id": 1680,
+   "kind": "pages",
+   "url": "https://www.notapetbottle.com/guide/",
+   "title": "Eco-Friendly Packaging Guide: PLA and Bottled Water",
+   "meta": "Our eco-friendly packaging guide for businesses: what PLA is, PLA vs PET, compostable claims, and how to order bottled water for hotels, events and offices."
+  },
+  {
+   "page_id": 10,
+   "kind": "pages",
+   "url": "https://www.notapetbottle.com/",
+   "replace": [
+    [
+     "href=\"https://www.notapetbottle.com/what-is-pla/pla-water-bottle/\"",
+     "href=\"https://www.notapetbottle.com/pla-bottles-in-india/\""
+    ]
+   ]
+  },
+  {
+   "page_id": 1669,
+   "kind": "posts",
+   "url": "https://www.notapetbottle.com/sustainable-water-bottles/",
+   "replace": [
+    [
+     "href=\"https://www.notapetbottle.com/biodegradable-water-bottle/\"",
+     "href=\"https://www.notapetbottle.com/biodegradable-bottle-in-india/\""
+    ],
+    [
+     "href=\"https://www.notapetbottle.com/what-is-pla/compostable-water-bottle/\"",
+     "href=\"https://www.notapetbottle.com/compostable-bottle-in-india/\""
+    ]
+   ]
+  },
+  {
+   "page_id": 1650,
+   "kind": "pages",
+   "url": "https://www.notapetbottle.com/plant-based-bottle-in-india/",
+   "replace": [
+    [
+     "href=\"https://www.notapetbottle.com/what-is-pla/compostable-water-bottle/\"",
+     "href=\"https://www.notapetbottle.com/compostable-bottle-in-india/\""
+    ],
+    [
+     "href=\"https://www.notapetbottle.com/plastic-free-water-bottles/\">Plastic-Free Water Bottles<",
+     "href=\"https://www.notapetbottle.com/plastic-free-water-bottles/\">Plastic-Free and PET-Free Options<"
+    ]
+   ]
+  }
+ ],
+ "hfcm": {
+  "apply": [
+   {
+    "id": 18,
+    "src": "daily/batch-01/snippet-18.html",
+    "expect_sha1": "7d21de7b46fbc15be042c2bc77bd1686a9f248a2"
+   },
+   {
+    "id": 55,
+    "src": "daily/batch-01/snippet-55.html",
+    "expect_sha1": "16065065f77097d4d54cef5bca067e0c37f5ab7b"
+   },
+   {
+    "id": 2,
+    "src": "daily/batch-all/snippet-2.html",
+    "expect_sha1": "ce365671678bc3c370880f0bb06dcf99cfdefc3a"
+   },
+   {
+    "id": 34,
+    "src": "daily/batch-all/snippet-34.html",
+    "expect_sha1": "c5d7365d17a23580b6086eb8f508804917807dd9"
+   },
+   {
+    "id": 19,
+    "src": "daily/batch-all/snippet-19.html",
+    "expect_sha1": "d67792c06e600876b8595d28fded2ebf2d52d9d7"
+   },
+   {
+    "id": 20,
+    "src": "daily/batch-all/snippet-20.html",
+    "expect_sha1": "0c592c59ebc2447d799cd15d775e9310c66c5eb1"
+   },
+   {
+    "id": 12,
+    "src": "daily/batch-all/snippet-12.html",
+    "expect_sha1": "6a55e06a50fa77e2da6451b876f758041fad4dbb"
+   },
+   {
+    "id": 11,
+    "src": "daily/batch-all/snippet-11.html",
+    "expect_sha1": "ad0711b8f37dc6e651a9e4f06446ea2224d6e163"
+   },
+   {
+    "id": 21,
+    "src": "daily/batch-all/snippet-21.html",
+    "expect_sha1": "472c5ba58bcab0279531e4b5cf691b4e67952f13"
+   },
+   {
+    "id": 32,
+    "src": "daily/batch-all/snippet-32.html",
+    "expect_sha1": "e3fa6d920edd15a7b1deaf154152265c38040554"
+   },
+   {
+    "id": 36,
+    "src": "daily/batch-all/snippet-36.html",
+    "expect_sha1": "353560b3becf7b30a082c2450465c1317a5367db"
+   },
+   {
+    "id": 31,
+    "src": "daily/batch-all/snippet-31.html",
+    "expect_sha1": "dc949f3f3bf6e16696951ed0bc239b3ffc193feb"
+   },
+   {
+    "id": 25,
+    "src": "daily/batch-all/snippet-25.html",
+    "expect_sha1": "6d94f2854e2c2d07698b5485fe644b29e09ebea9"
+   },
+   {
+    "id": 61,
+    "src": "daily/batch-all/snippet-61.html",
+    "expect_sha1": "79e631f4117b97907628a488c635947613379fe9"
+   },
+   {
+    "id": 24,
+    "src": "daily/batch-all/snippet-24.html",
+    "expect_sha1": "6cb323861905eb15b5b366f686483ff630896477"
+   },
+   {
+    "id": 41,
+    "src": "daily/batch-all/snippet-41.html",
+    "expect_sha1": "7776e84f1d3e6ff7743ada7d1ecbbad66d369b8e"
+   },
+   {
+    "id": 40,
+    "src": "daily/batch-all/snippet-40.html",
+    "expect_sha1": "29368d4f26b2057fc0bf1805e0e7dfae0ac69137"
+   }
+  ],
+  "check": [
+   "https://www.notapetbottle.com/what-does-pla-stand-for-polylactic-acid-explained/",
+   "https://www.notapetbottle.com/eco-friendly-packaged-drinking-water-what-businesses-should-know-before-choosing-a-supplier/",
+   "https://www.notapetbottle.com/what-is-pla/",
+   "https://www.notapetbottle.com/pla-vs-recyclable-plastic/",
+   "https://www.notapetbottle.com/what-is-pla-used-for/",
+   "https://www.notapetbottle.com/is-pla-the-same-as-polyethylene/",
+   "https://www.notapetbottle.com/alternatives-to-plastic-water-bottles/",
+   "https://www.notapetbottle.com/plastic-free-water-bottles/",
+   "https://www.notapetbottle.com/compostable-vs-biodegradable-vs-recyclable/",
+   "https://www.notapetbottle.com/what-happens-to-a-pla-bottle-after-you-throw-it-away/",
+   "https://www.notapetbottle.com/pla-vs-glass-vs-aluminium-vs-carton/",
+   "https://www.notapetbottle.com/indias-bottled-water-problem/",
+   "https://www.notapetbottle.com/greenwashing-in-bottled-water/",
+   "https://www.notapetbottle.com/how-businesses-can-verify-environmental-claims-about-bottled-water-packaging/",
+   "https://www.notapetbottle.com/we-tracked-every-tree-we-planted/",
+   "https://www.notapetbottle.com/material/",
+   "https://www.notapetbottle.com/guide/"
+  ]
+ },
+ "redirects": [
+  {
+   "id": 3094,
+   "kind": "pages",
+   "from": "https://www.notapetbottle.com/biodegradable-water-bottle-in-india/",
+   "to": "https://www.notapetbottle.com/biodegradable-bottle-in-india/"
+  },
+  {
+   "id": 3101,
+   "kind": "pages",
+   "from": "https://www.notapetbottle.com/sustainable-water-bottle-in-india/",
+   "to": "https://www.notapetbottle.com/sustainable-water-bottles/"
+  },
+  {
+   "id": 1673,
+   "kind": "posts",
+   "from": "https://www.notapetbottle.com/is-bottled-water-bpa-free/",
+   "to": "https://www.notapetbottle.com/alternatives-to-plastic-water-bottles/"
+  },
+  {
+   "id": 2894,
+   "kind": "posts",
+   "from": "https://www.notapetbottle.com/how-to-choose-a-pla-bottle-supplier-7-questions-to-ask/",
+   "to": "https://www.notapetbottle.com/finding-pla-bottle-manufacturers-in-india-a-comprehensive-guide/"
+  }
+ ]
+}

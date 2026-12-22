@@ -14,8 +14,8 @@ def sub(raw, old, new):
     return raw.replace(old, new)
 def text(t): return html.unescape(re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', '', t))).strip()
 def faq_schema(raw, start):
-    """FAQPage built from the visible h3 + paragraph pairs between the FAQ heading and the next h2."""
-    sec = raw[raw.index(start) + len(start):]; sec = sec[:sec.index('<h2')]
+    """FAQPage built from the visible h3 + paragraph pairs between the FAQ heading and the next h2 (or the end)."""
+    sec = raw[raw.index(start) + len(start):].split('<h2')[0]
     qa = re.findall(r'<h3[^>]*>(.*?)</h3>\s*<!-- /wp:heading -->\s*<!-- wp:paragraph -->\s*<p>(.*?)</p>', sec, re.S)
     assert len(qa) == sec.count('<h3') > 0
     d = {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': text(q), 'acceptedAnswer': {'@type': 'Answer', 'text': text(a)}} for q, a in qa]}
