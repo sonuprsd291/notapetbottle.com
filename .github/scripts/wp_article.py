@@ -49,7 +49,24 @@ def images():
                 time.sleep(10)
     return cfg['urls']
 
+def picture(path, alt):
+    """Media id for a picture in the repo; uploads it once and finds it by its file name after that."""
+    name = os.path.basename(path)
+    slug = name.rsplit('.', 1)[0]
+    for m in call('GET', f'/wp/v2/media?search={slug}&per_page=50&_fields=id,source_url'):
+        if m['source_url'].split('/')[-1] == name:
+            return m['id']
+    req = urllib.request.Request(ROOT + '/wp/v2/media', data=open(path, 'rb').read(), method='POST', headers={
+        'Authorization': AUTH, 'User-Agent': 'Mozilla/5.0 site-seo', 'Content-Type': 'image/webp',
+        'Content-Disposition': f'attachment; filename="{name}"'})
+    with urllib.request.urlopen(req, timeout=90) as r:
+        mid = json.load(r)['id']
+    call('POST', f'/wp/v2/media/{mid}', {'alt_text': alt, 'title': alt})
+    return mid
+
 def save(x):
+    if x.get('image_file'):
+        x['featured_media'] = picture(x['image_file'], x['image_alt'])
     if x.get('id'):
         pid = x['id']
     else:
@@ -67,7 +84,7 @@ def save(x):
         'rank_math_title': x['seo_title'], 'rank_math_description': x['meta'], 'rank_math_focus_keyword': x['keyword']}})
     if x['status'] == 'publish' and r['status'] != 'publish':
         r = call('POST', f'/wp/v2/posts/{pid}', {'status': 'publish'})
-    log = {'id': pid, 'status': r['status'], 'slug': r['slug'], 'link': r['link'], 'modified': r['modified']}
+    log = {'id': pid, 'status': r['status'], 'slug': r['slug'], 'link': r['link'], 'featured_media': r['featured_media'], 'modified': r['modified']}
     if r['status'] == 'publish':
         time.sleep(5)
         q = urllib.request.Request(r['link'] + f'?nc={int(time.time())}', headers={'User-Agent': 'Mozilla/5.0'})

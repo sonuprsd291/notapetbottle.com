@@ -1,12 +1,50 @@
 {
- "mode": "images",
- "urls": [
-  "https://www.notapetbottle.com/wp-content/uploads/2026/10/Eco-Friendly-Bottled-Water-Checklist.png",
-  "https://www.notapetbottle.com/wp-content/uploads/2026/10/Comparing-Water-Suppliers-at-the-Warehouse.png",
-  "https://www.notapetbottle.com/wp-content/uploads/2026/10/Compare-Water-Suppliers.png",
-  "https://www.notapetbottle.com/wp-content/uploads/2026/10/Eco-Friendly-Bottled-Water-Procurement.png",
-  "https://www.notapetbottle.com/wp-content/uploads/2026/11/White-Label-Bottled-Water-Checklist.png",
-  "https://www.notapetbottle.com/wp-content/uploads/2026/12/Not-A-Pet-Bottle-Drinking-and-Mineral-Water-PLA-Bottles.webp",
-  "https://www.notapetbottle.com/wp-content/uploads/2026/12/Not-A-Pet-Bottle-Packaged-Drinking-Water-1L-Shelf.webp"
+ "mode": "save",
+ "items": [
+  {
+   "src": "articles/out/microplastics-in-water-bottled-water-label-order.html",
+   "slug": "microplastics-in-water-bottled-water-label-order",
+   "title": "Microplastics in Water: What India’s Bottled Water Label Order Means for Businesses",
+   "seo_title": "Microplastics in Water: India’s Bottled Water Label Order",
+   "meta": "A court has ordered microplastic warnings on bottled water sold in plastic or PET. What the order says, what is not settled, and what buyers should do.",
+   "keyword": "microplastics in water",
+   "excerpt": "A court has ordered microplastic warnings on bottled water sold in plastic or PET. What the order says, what is not settled, and what buyers should do.",
+   "categories": [
+    1
+   ],
+   "image_file": "articles/img/microplastics-in-water-label-order-india.webp",
+   "image_alt": "Microplastics in water: illustration of a water drop with the warning text ordered for bottled water in India",
+   "status": "draft"
+  },
+  {
+   "src": "articles/out/fssai-licence-packaged-drinking-water-rules.html",
+   "slug": "fssai-licence-packaged-drinking-water-rules",
+   "title": "Packaged Drinking Water Rules in India: FSSAI Licence, Testing, Labels and BIS",
+   "seo_title": "FSSAI License for Packaged Drinking Water: Rules & BIS",
+   "meta": "FSSAI licence, testing, label and BIS rules for packaged drinking water in India, plus a checklist for hotels, offices and new water brands.",
+   "keyword": "fssai license for packaged drinking water",
+   "excerpt": "FSSAI licence, testing, label and BIS rules for packaged drinking water in India, plus a checklist for hotels, offices and new water brands.",
+   "categories": [
+    1
+   ],
+   "image_file": "articles/img/packaged-drinking-water-rules-india.webp",
+   "image_alt": "Packaged drinking water rules in India: rows of Not A PET Bottle packaged drinking water",
+   "status": "draft"
+  },
+  {
+   "src": "articles/out/mineral-water-vs-packaged-drinking-water.html",
+   "slug": "mineral-water-vs-packaged-drinking-water",
+   "title": "Mineral Water vs Packaged Drinking Water: What Is the Difference?",
+   "seo_title": "Mineral Water vs Packaged Drinking Water: The Difference",
+   "meta": "Mineral water comes from a protected underground source with its own minerals. Packaged drinking water is treated to be safe. Compare TDS, pH and uses.",
+   "keyword": "difference between mineral water and packaged drinking water",
+   "excerpt": "Mineral water comes from a protected underground source with its own minerals. Packaged drinking water is treated to be safe. Compare TDS, pH and uses.",
+   "categories": [
+    1
+   ],
+   "image_file": "articles/img/mineral-water-vs-packaged-drinking-water.webp",
+   "image_alt": "Mineral water vs packaged drinking water: a Not A PET Bottle of each side by side",
+   "status": "draft"
+  }
  ]
 }

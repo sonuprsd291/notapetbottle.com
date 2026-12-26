@@ -58,7 +58,8 @@ def build(n):
     out.parent.mkdir(exist_ok=True)
     out.write_text('\n\n'.join([block(b) for b in blocks] + [ld(faq), ld(crumb)]) + '\n', encoding='utf-8')
     return {'src': f"articles/out/{f['slug']}.html", **{k: f[k] for k in ('slug', 'title', 'seo_title', 'meta', 'keyword', 'excerpt')},
-            'categories': [1], 'featured_media': int(f['image'])}
+            'categories': [1],
+            'image_file': f"articles/img/{f['image']}", 'image_alt': f['image_alt']}
 
 if __name__ == '__main__':
     # build.py <draft|publish> <n>...   writes articles/run.json; "publish" goes live once pushed
