@@ -1,5 +1,6 @@
 """New articles on notapetbottle.com. Reads articles/run.json.
 {"mode":"info"}  read-only: categories, recent posts, media list.
+{"mode":"images","urls":[...]}  read-only: copies pictures from the media library to out/ for a visual check.
 {"mode":"save","items":[{"id"?, "src","slug","title","seo_title","meta","excerpt","categories","featured_media","status"}]}
 Matches an existing post by id or slug, so a rerun never makes a second copy. status "publish" goes live."""
 import base64, json, os, re, sys, time, urllib.parse, urllib.request, urllib.error
@@ -34,6 +35,13 @@ def info():
         page += 1
     return {'categories': cats, 'posts': posts, 'media': media}
 
+def images():
+    for u in cfg['urls']:
+        q = urllib.request.Request(u, headers={'User-Agent': 'Mozilla/5.0'})
+        with urllib.request.urlopen(q, timeout=60) as r:
+            open('out/' + u.split('/')[-1], 'wb').write(r.read())
+    return cfg['urls']
+
 def save(x):
     if x.get('id'):
         pid = x['id']
@@ -64,6 +72,6 @@ def save(x):
 
 os.makedirs('out', exist_ok=True)
 cfg = json.load(open('articles/run.json'))
-out = info() if cfg['mode'] == 'info' else [save(x) for x in cfg['items']]
+out = {'info': info, 'images': images, 'save': lambda: [save(x) for x in cfg['items']]}[cfg['mode']]()
 json.dump(out, open(f"out/{cfg['mode']}.json", 'w'), indent=1)
-if cfg['mode'] != 'info': print(json.dumps(out, indent=1))
+if cfg['mode'] == 'save': print(json.dumps(out, indent=1))
