@@ -38,8 +38,15 @@ def info():
 def images():
     for u in cfg['urls']:
         q = urllib.request.Request(u, headers={'User-Agent': 'Mozilla/5.0'})
-        with urllib.request.urlopen(q, timeout=60) as r:
-            open('out/' + u.split('/')[-1], 'wb').write(r.read())
+        for i in range(4):
+            try:
+                with urllib.request.urlopen(q, timeout=30) as r:
+                    open('out/' + u.split('/')[-1], 'wb').write(r.read())
+                break
+            except OSError as e:
+                print(u, e)
+                if i == 3: raise
+                time.sleep(10)
     return cfg['urls']
 
 def save(x):
