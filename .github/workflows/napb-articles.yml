@@ -1,0 +1,32 @@
+name: notapetbottle.com new articles
+# {"mode":"info"} is read-only. An item with status "publish" GOES LIVE: push it only after the owner approved that article.
+on:
+  push:
+    branches: [claude/project-thread-go2e0s]
+    paths: [articles/run.json]
+permissions:
+  contents: write
+concurrency:
+  group: napb-swap
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      WPU: ${{ secrets.WP_USER || secrets.WP_USERNAME || secrets.WP_ADMIN_USER || secrets.WP_ADMIN_USERNAME }}
+      WPP: ${{ secrets.WP_APP_PASSWORD || secrets.WP_APPLICATION_PASSWORD || secrets.WP_PASSWORD || secrets.WP_ADMIN_PASSWORD || secrets.WP_ADMIN_SECRET }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 .github/scripts/wp_article.py
+      - if: always()
+        env:
+          TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          git init -q res && cd res && git checkout -q -b wp-articles
+          mkdir -p out && cp -r ../out/. out/ 2>/dev/null || true
+          date -u > out/ran.txt
+          git add -A -f
+          git -c user.name=articles -c user.email=articles@users.noreply.github.com commit -qm "Articles run $(date -u +%FT%TZ)"
+          git push -q -f "https://x-access-token:${TOKEN}@github.com/${REPO}.git" wp-articles
