@@ -1,0 +1,26 @@
+name: notapetbottle.com install fresh-sitemap mu-plugin
+# WRITES TO THE LIVE SITE (owner approved "Yes, fix it for good", 31 Dec 2026): uploads one file,
+# wp-content/mu-plugins/napb-sitemap-fresh.php. Encrypted FTP only. Removes that file again if a page stops returning 200.
+on:
+  push:
+    branches: [claude/project-thread-go2e0s]
+    paths: [site-fixes/run.txt]
+permissions:
+  contents: read
+concurrency:
+  group: napb-ftp-write
+  cancel-in-progress: false
+jobs:
+  install:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      U1: ${{ secrets.FTP_USER }}
+      P1: ${{ secrets.FTP_PASSWORD }}
+      U2: ${{ secrets.NAPB_FTP_USERNAME }}
+      P2: ${{ secrets.NAPB_FTP_PASSWORD }}
+      U3: ${{ secrets.FTP_USERNAME }}
+      SRV: ${{ secrets.FTP_SERVER || secrets.NAPB_FTP_SERVER }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 .github/scripts/ftp_sitemap_fix.py
