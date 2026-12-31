@@ -1,6 +1,7 @@
 """New articles on notapetbottle.com. Reads articles/run.json.
 {"mode":"info"}  read-only: categories, recent posts, media list.
 {"mode":"images","urls":[...]}  read-only: copies pictures from the media library to out/ for a visual check.
+{"mode":"check","urls":[...]}  read-only: fetches public pages and their cache headers.
 {"mode":"save","items":[{"id"?, "src","slug","title","seo_title","meta","excerpt","categories","featured_media","status"}]}
 Matches an existing post by id or slug, so a rerun never makes a second copy. status "publish" goes live."""
 import base64, json, os, re, sys, time, urllib.parse, urllib.request, urllib.error
@@ -49,6 +50,26 @@ def images():
                 time.sleep(10)
     return cfg['urls']
 
+def check():
+    """Read-only: status, cache headers and body of public pages, saved to out/."""
+    res = []
+    for n, u in enumerate(cfg['urls']):
+        q = urllib.request.Request(u, headers={'User-Agent': 'Mozilla/5.0'})
+        for i in range(4):
+            try:
+                with urllib.request.urlopen(q, timeout=30) as r:
+                    b = r.read()
+                    open(f'out/check-{n}.txt', 'wb').write(b)
+                    res.append({'url': u, 'status': r.status, 'headers': {k: v for k, v in r.headers.items() if k.lower() not in ('set-cookie',)}, 'bytes': len(b)})
+                break
+            except urllib.error.HTTPError as e:
+                res.append({'url': u, 'status': e.code})
+                break
+            except OSError:
+                if i == 3: raise
+                time.sleep(10)
+    return res
+
 def picture(path, alt):
     """Media id for a picture in the repo; uploads it once and finds it by its file name after that."""
     name = os.path.basename(path)
@@ -96,6 +117,6 @@ def save(x):
 
 os.makedirs('out', exist_ok=True)
 cfg = json.load(open('articles/run.json'))
-out = {'info': info, 'images': images, 'save': lambda: [save(x) for x in cfg['items']]}[cfg['mode']]()
+out = {'info': info, 'images': images, 'check': check, 'save': lambda: [save(x) for x in cfg['items']]}[cfg['mode']]()
 json.dump(out, open(f"out/{cfg['mode']}.json", 'w'), indent=1)
 if cfg['mode'] == 'save': print(json.dumps(out, indent=1))

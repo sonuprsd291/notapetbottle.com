@@ -1,21 +1,10 @@
 {
- "mode": "save",
- "items": [
-  {
-   "id": 3613,
-   "src": "articles/out/microplastics-in-water-bottled-water-label-order.html",
-   "slug": "microplastics-in-water-bottled-water-label-order",
-   "title": "Microplastics in Water: What India’s Bottled Water Label Order Means for Businesses",
-   "seo_title": "Microplastics in Water: India’s Bottled Water Label Order",
-   "meta": "A court has ordered microplastic warnings on bottled water sold in plastic or PET. What the order says, what is not settled, and what buyers should do.",
-   "keyword": "microplastics in water",
-   "excerpt": "A court has ordered microplastic warnings on bottled water sold in plastic or PET. What the order says, what is not settled, and what buyers should do.",
-   "categories": [
-    1
-   ],
-   "image_file": "articles/img/microplastics-in-water-label-order-india.webp",
-   "image_alt": "Microplastics in water: illustration of a water drop with the warning text ordered for bottled water in India",
-   "status": "publish"
-  }
+ "mode": "check",
+ "urls": [
+  "https://www.notapetbottle.com/post-sitemap.xml",
+  "https://www.notapetbottle.com/post-sitemap.xml?nc=3112",
+  "https://www.notapetbottle.com/sitemap_index.xml",
+  "https://www.notapetbottle.com/guide/",
+  "https://www.notapetbottle.com/wp-json/"
  ]
 }
