@@ -1,0 +1,22 @@
+[
+ {
+  "page_id": 3510,
+  "src": "growth/2027-01-06/page-3510.html",
+  "expect_modified": "2026-12-17T19:11:32",
+  "post_title": "White Label Water Bottles with Your Logo",
+  "url": "https://www.notapetbottle.com/white-label-water/",
+  "title": "White Label Water Bottles with Your Logo | Filled PLA Water",
+  "meta": "White label water bottles with your logo. Drinking or mineral water, filled and sealed in PLA bottles for hotels, offices and events. Get a quote."
+ },
+ {
+  "page_id": 3130,
+  "kind": "posts",
+  "url": "https://www.notapetbottle.com/white-label-vs-private-label-bottled-water-key-differences-for-businesses/",
+  "replace": [
+   [
+    "<p>Choosing between white-label and private-label bottled water can help",
+    "<p>Choosing between <a href=\"https://www.notapetbottle.com/white-label-water/\">white label water bottles</a> and private-label bottled water can help"
+   ]
+  ]
+ }
+]

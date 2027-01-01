@@ -1,0 +1,33 @@
+name: notapetbottle.com growth plan apply
+# WRITES TO THE LIVE SITE. Push growth/run.json ({"apply": "growth/<date>/apply.json"}) only on the page's date in the approved plan (owner's card, 1 Jan 2027).
+on:
+  push:
+    branches: [claude/project-thread-sd6xxa]
+    paths: [growth/run.json]
+permissions:
+  contents: write
+concurrency:
+  group: napb-swap
+  cancel-in-progress: false
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      WPU: ${{ secrets.WP_USER || secrets.WP_USERNAME || secrets.WP_ADMIN_USER || secrets.WP_ADMIN_USERNAME }}
+      WPP: ${{ secrets.WP_APP_PASSWORD || secrets.WP_APPLICATION_PASSWORD || secrets.WP_PASSWORD || secrets.WP_ADMIN_PASSWORD || secrets.WP_ADMIN_SECRET }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          A=$(jq -r .apply growth/run.json); test -f "$A"; mkdir -p optimise; cp "$A" optimise/apply.json
+      - run: python3 .github/scripts/wp_optimise.py
+      - if: always()
+        env:
+          TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          git clone -q --depth 1 --branch backup-pages "https://x-access-token:${TOKEN}@github.com/${REPO}.git" bp
+          D=bp/growth/$(jq -r .apply growth/run.json | xargs dirname | xargs basename); mkdir -p "$D" && cp -r out/. "$D/"
+          cd bp && git add -A -f
+          git -c user.name=opt -c user.email=opt@users.noreply.github.com commit -qm "Growth plan $(date -u +%FT%TZ)" || exit 0
+          git push -q origin backup-pages
