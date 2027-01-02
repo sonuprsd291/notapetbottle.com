@@ -1,0 +1,31 @@
+[
+ {
+  "page_id": 3511,
+  "src": "growth/2027-01-12/page-3511.html",
+  "expect_modified": "2026-12-18T15:12:33",
+  "post_title": "Bottled Water for Hotels and Restaurants, with Your Logo",
+  "url": "https://www.notapetbottle.com/hotels-restaurants/"
+ },
+ {
+  "page_id": 51,
+  "kind": "pages",
+  "url": "https://www.notapetbottle.com/our-products/",
+  "replace": [
+   [
+    "<a href=\"https://www.notapetbottle.com/hotels-restaurants/\">Water for hotels →</a>",
+    "<a href=\"https://www.notapetbottle.com/hotels-restaurants/\">Bottled water for hotels →</a>"
+   ]
+  ]
+ },
+ {
+  "page_id": 3127,
+  "kind": "posts",
+  "url": "https://www.notapetbottle.com/private-label-pla-bottled-water-how-businesses-can-build-their-own-brand/",
+  "replace": [
+   [
+    "<p>Hotels may explore branded bottled water as part of the guest experience.",
+    "<p>Hotels may explore branded bottled water as part of the guest experience. We supply <a href=\"https://www.notapetbottle.com/hotels-restaurants/\">hotel water bottles with your logo</a>."
+   ]
+  ]
+ }
+]
