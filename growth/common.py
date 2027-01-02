@@ -11,9 +11,11 @@ def table(head, rows):
       + ''.join('<tr>' + ''.join(f'<td>{"<strong>" + c + "</strong>" if i == 0 else c}</td>' for i, c in enumerate(x)) + '</tr>' for x in rows) + '</tbody></table></figure>\n<!-- /wp:table -->\n\n')
 def sub(r, a, b):
     assert r.count(a) == 1, (r.count(a), a[:80]); return r.replace(a, b)
+LINKS = '.napb :is(p,td) a,.napb ul.wp-block-list:not(.napb-links) li a{font-family:inherit;font-size:inherit;font-weight:500;color:#1f6b2e;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}\n'
 def one_h1(r):
     """The theme's page title becomes the one visible H1; the second H1 in the content goes."""
     r = sub(r, '.site-main:has(.napb-page) .page-header{display:none}', '.site-main:has(.napb-page) .page-header{max-width:1440px;width:100%;margin-inline:auto;padding:50px clamp(20px,4vw,60px) 0}\n.site-main:has(.napb-page) .page-header .entry-title{font-family:"Inter Tight",sans-serif;font-weight:800;color:#0a0a0a;font-size:52px;line-height:1.1;margin:0;max-width:none;text-align:left}')
+    r = sub(r, '.napb .wp-block-buttons{', LINKS + '.napb .wp-block-buttons{')
     r = sub(r, '.napb .napb-hero{padding:50px 0 10px;', '.napb .napb-hero{padding:24px 0 10px;')
     r = sub(r, '.napb h1{font-size:36px}', '.napb h1,.site-main:has(.napb-page) .page-header .entry-title{font-size:36px}.site-main:has(.napb-page) .page-header{padding-top:30px}')
     r = sub(r, '.napb .napb-hero{padding:30px 0}', '.napb .napb-hero{padding:16px 0 30px}')

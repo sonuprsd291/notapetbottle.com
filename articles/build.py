@@ -21,13 +21,13 @@ STYLE = '<!-- wp:html -->\n<style>' + ''.join([
     _C + ':is(ul,ol).wp-block-list{margin:0 0 18px;padding-left:22px}',
     _C + '.wp-block-list li{margin-bottom:10px;padding-left:4px}',
     _C + '.wp-block-table{margin:0 0 22px;overflow-x:auto}',
-    _C + '.wp-block-table table{width:100%;border-collapse:collapse;font-size:16px;line-height:1.55}',
+    _C + '.wp-block-table table{width:100%;min-width:0!important;table-layout:auto;border-collapse:collapse;font-size:16px;line-height:1.55}',
     _C + '.wp-block-table :is(th,td){border:0;border-bottom:1px solid #d9d6cf;padding:12px 16px 12px 0;text-align:left;vertical-align:top;background:none}',
     _C + '.wp-block-table th{font-weight:600}',
     _C + '.wp-block-table td:first-child{font-weight:600;min-width:130px}',
     _C + 'p.napb-src{margin-top:44px;padding-top:18px;border-top:1px solid #d9d6cf;font-size:14px;line-height:1.7;color:#666}',
     _C + 'p.napb-src a{color:#555;font-weight:400}',
-    '@media(max-width:767px){' + _T + '9640f52 h1.elementor-heading-title{font-size:28px}' + _T + '9b11b49 img{aspect-ratio:16/9}' + _C + '{font-size:16px}' + _C + 'h2{font-size:23px!important;margin-top:36px}' + _C + '.wp-block-table table{font-size:15px}' + _C + '.wp-block-table td:first-child{min-width:96px}}',
+    '@media(max-width:767px){' + _C + '.wp-block-table table:has(th:nth-child(4)){min-width:640px!important}' + _T + '9640f52 h1.elementor-heading-title{font-size:28px}' + _T + '9b11b49 img{aspect-ratio:16/9}' + _C + '{font-size:16px}' + _C + 'h2{font-size:23px!important;margin-top:36px}' + _C + '.wp-block-table table{font-size:15px}' + _C + '.wp-block-table td:first-child{min-width:96px}}',
 ]) + '</style>\n<!-- /wp:html -->'
 
 def inline(t):

@@ -9,6 +9,15 @@ def call(method, path, body=None):
         with urllib.request.urlopen(req, timeout=90) as r: return json.load(r)
     except urllib.error.HTTPError as e:
         return {'error': f'{method} {path} -> {e.code}: {e.read()[:500].decode("utf-8","replace")}'}
+def picture(path, alt):
+    """Media id for a picture in the repo; uploads it once and finds it by its file name after that."""
+    name = os.path.basename(path)
+    for m in call('GET', f"/wp/v2/media?search={name.rsplit('.', 1)[0]}&per_page=50&_fields=id,source_url"):
+        if m['source_url'].split('/')[-1] == name: return m['id']
+    req = urllib.request.Request(ROOT + '/wp/v2/media', data=open(path, 'rb').read(), method='POST', headers={'Authorization': AUTH, 'User-Agent': 'Mozilla/5.0 site-seo',
+        'Content-Type': 'image/webp', 'Content-Disposition': f'attachment; filename="{name}"'})
+    with urllib.request.urlopen(req, timeout=90) as r: mid = json.load(r)['id']
+    call('POST', f'/wp/v2/media/{mid}', {'alt_text': alt, 'title': alt}); return mid
 def run(cfg):
     pid = cfg['page_id']; kind = cfg.get('kind', 'pages'); log = {}
     os.makedirs('out', exist_ok=True)
@@ -18,6 +27,7 @@ def run(cfg):
         if before.get('modified') != cfg['expect_modified']: print(f"SKIP {pid}: page changed since review: {before.get('modified')}"); return
         body = {'content': open(cfg['src'], encoding='utf-8').read()}
         if cfg.get('post_title'): body['title'] = cfg['post_title']
+        if cfg.get('image_file'): body['featured_media'] = picture(cfg['image_file'], cfg['image_alt'])
         r = call('POST', f'/wp/v2/{kind}/{pid}', body)
         log['content'] = r.get('error') or {'modified': r.get('modified'), 'raw_len': len(r['content']['raw'])} 
     if cfg.get('replace'):
