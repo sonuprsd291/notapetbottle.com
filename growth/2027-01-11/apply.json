@@ -1,0 +1,46 @@
+[
+ {
+  "page_id": 1650,
+  "kind": "pages",
+  "url": "https://www.notapetbottle.com/plant-based-bottle-in-india/",
+  "replace": [
+   [
+    "with our label or yours, delivered across India.",
+    "with our label or <a href=\"https://www.notapetbottle.com/white-label-water/\" style=\"font:inherit;font-weight:500;color:#1f6b2e\">your own logo</a>, delivered across India."
+   ]
+  ]
+ },
+ {
+  "page_id": 1657,
+  "kind": "posts",
+  "url": "https://www.notapetbottle.com/biodegradable-bottle-in-india/",
+  "replace": [
+   [
+    "It is not home compostable.",
+    "It is not home compostable. See our <a href=\"https://www.notapetbottle.com/pla-bottles-in-india/\" style=\"font:inherit;font-weight:500;color:#1f6b2e\">PLA water bottles</a> for sizes and ordering."
+   ]
+  ]
+ },
+ {
+  "page_id": 1669,
+  "kind": "posts",
+  "url": "https://www.notapetbottle.com/sustainable-water-bottles/",
+  "replace": [
+   [
+    "or other plant-based materials?",
+    "or other plant-based materials? If you need filled bottles for guests or staff, see our <a href=\"https://www.notapetbottle.com/pla-bottles-in-india/\" style=\"font:inherit;font-weight:500;color:#1f6b2e\">PLA water bottles</a>."
+   ]
+  ]
+ },
+ {
+  "page_id": 2860,
+  "kind": "posts",
+  "url": "https://www.notapetbottle.com/what-does-pla-stand-for-polylactic-acid-explained/",
+  "replace": [
+   [
+    "and used for bottles, food packaging, films and other products.",
+    "and used for <a href=\"https://www.notapetbottle.com/pla-bottles-in-india/\" style=\"font:inherit;font-weight:500;color:#1f6b2e\">water bottles</a>, food packaging, films and other products."
+   ]
+  ]
+ }
+]
