@@ -1,12 +1,21 @@
 {
- "mode": "images",
- "urls": [
-  "https://www.notapetbottle.com/wp-content/uploads/2026/08/Not-A-Pet-Bottle-Natural-Mineral-Water-1000ml-On-Shelf-e1787382326538.webp",
-  "https://www.notapetbottle.com/wp-content/uploads/2026/12/Not-A-Pet-Bottle-Packaged-Drinking-Water-1L-Shelf.webp",
-  "https://www.notapetbottle.com/wp-content/uploads/2026/12/Not-A-Pet-Bottle-Drinking-and-Mineral-Water-PLA-Bottles.webp",
-  "https://www.notapetbottle.com/wp-content/uploads/2026/11/Premium-Hotel-Water-Branding.png",
-  "https://www.notapetbottle.com/wp-content/uploads/2026/08/Not-A-Pet-Bottle-Natural-Mineral-Water-1000ml-Holding-in-Air.webp",
-  "https://www.notapetbottle.com/wp-content/uploads/2026/10/Eco-Friendly-Packaged-Drinking-Water-What-Businesses-Should-Know-Before-Choosing-a-Supplier.png",
-  "https://www.notapetbottle.com/wp-content/uploads/2026/08/Not-A-Pet-Bottle-Natural-Mineral-Water-1000ml-In-Community.webp"
+ "mode": "save",
+ "items": [
+  {
+   "id": 3613,
+   "src": "articles/out/microplastics-in-water-bottled-water-label-order.html",
+   "slug": "microplastics-in-water-bottled-water-label-order",
+   "title": "Microplastics in Water: What India’s Label Order Means",
+   "seo_title": "Microplastics in Water: India’s Bottled Water Label Order",
+   "meta": "A court has ordered microplastic warnings on bottled water sold in plastic or PET. What the order says, what is not settled, and what buyers should do.",
+   "keyword": "microplastics in water",
+   "excerpt": "A court has ordered microplastic warnings on bottled water sold in plastic or PET. What the order says, what is not settled, and what buyers should do.",
+   "categories": [
+    1
+   ],
+   "image_file": "articles/img/microplastics-bottled-water-india-shelf.webp",
+   "image_alt": "Rows of clear water bottles with white caps on a shop shelf",
+   "status": "publish"
+  }
  ]
 }
